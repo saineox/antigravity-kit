@@ -38,7 +38,7 @@
     "hooks/plugin/gemini-extension.template.json": "cf6e333575fa642ff2b7715edeb5a46d2c8ee0a08b761fadc123e7bb5c13192c",
     "hooks/sync-global-plugins.mjs": "b037446a44e1fcca91fd18f349f783698b579c8b25b6810350450d5a9d99b100",
     "hooks/sync-mcp.mjs": "b56963054f34cf56b63ef9bc0e4c7cedd88a49b808c682a5341e61b8ec5db05f",
-    "hooks/tests/antigravity.test.mjs": "5e40131265749f54347470a6462dbfdf51ccef0a69165baf008b0b87443dbd5a",
+    "hooks/tests/antigravity.test.mjs": "aa25a00dedac9a34d6dd2d36096255c337b13a1d5e60bfb68af3627196bc840a",
     "hooks/validate-tool-call.mjs": "c8f0be06e8697efbfe3a2e614a3bed1a6e12c714e3faef72ca31c5fbe168e857",
     "mcp_config.json": "cb41a099a03068860be9da7cc94c8eb9914f84d487cd8f8c1fffd7d021ff7688",
     "memory/MEMORY.md": "3dbf379f595081d35482fb08b6afc80b00917173b54e618cf4e93ad4f8c3cfeb",

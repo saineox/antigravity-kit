@@ -7,6 +7,7 @@ import test from 'node:test';
 
 import {diagnose} from '../antigravity-doctor.mjs';
 import {buildPlugin} from '../build-plugin.mjs';
+import {applyPluginSync, planPluginSync} from '../sync-global-plugins.mjs';
 import {evaluateCommand, extractCommand} from '../validate-tool-call.mjs';
 import {planSync} from '../sync-mcp.mjs';
 
@@ -77,4 +78,35 @@ test('plugin builder creates manifest, commands, skills, and hook', () => {
   const secondInventory = fs.readFileSync(path.join(output, 'PLUGIN_CONTENTS.json'), 'utf8');
   assert.equal(secondInventory, firstInventory);
   fs.rmSync(temporary, {recursive: true, force: true});
+});
+
+test('global plugin sync installs modular skill packs without rules or memory', () => {
+  const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-kit-global-'));
+  try {
+    const plan = planPluginSync({root, target: temporary, pack: 'all'});
+    assert.equal(plan.packs.length, 2);
+    assert.equal(fs.existsSync(path.join(temporary, 'personal-core')), false);
+
+    const written = applyPluginSync(plan);
+    assert.equal(written.length, 2);
+    for (const pack of written) {
+      const manifest = JSON.parse(fs.readFileSync(path.join(pack.destination, 'plugin.json'), 'utf8'));
+      assert.equal(manifest.name, pack.id);
+      assert.ok(fs.existsSync(path.join(pack.destination, 'skills')));
+      assert.equal(fs.existsSync(path.join(pack.destination, 'rules')), false);
+      assert.equal(fs.existsSync(path.join(pack.destination, 'memory')), false);
+    }
+
+    const exportDir = path.join(temporary, 'portable-bundle');
+    const cli = spawnSync(
+      process.execPath,
+      [path.join(root, '.agents/hooks/sync-global-plugins.mjs'), '--root', root, '--pack', 'core', '--export', exportDir],
+      {encoding: 'utf8'}
+    );
+    assert.equal(cli.status, 0);
+    assert.ok(fs.existsSync(path.join(exportDir, 'personal-core', 'skills', 'bash-linux', 'SKILL.md')));
+    assert.equal(fs.existsSync(path.join(exportDir, 'personal-sre-devops')), false);
+  } finally {
+    fs.rmSync(temporary, {recursive: true, force: true});
+  }
 });
