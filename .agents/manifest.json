@@ -267,7 +267,7 @@
           "context-compression": "^1.1.0",
           "coordinator-mode": "^1.0.0",
           "lint-and-validate": "^1.0.0",
-          "memory-system": "^1.0.0",
+          "memory-system": "^1.1.0",
           "parallel-agents": "^1.0.0",
           "plan-writing": "^1.0.0",
           "powershell-windows": "^1.0.0",
@@ -941,7 +941,7 @@
       ],
       "path": "skills/memory-system/SKILL.md",
       "scripts": [],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "mobile-design": {
       "allowedTools": [

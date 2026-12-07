@@ -3,7 +3,7 @@ name: memory-system
 description: Persistent cross-session memory management. Enables agents to remember user preferences, project conventions, and past decisions across different sessions using a structured MEMORY.md index and topic files.
 when_to_use: "When the user says 'remember this', 'save this for later', 'don't forget', or when starting a new session and needing to recall past context. Also when /remember workflow is invoked."
 allowed-tools: Read, Write, Grep, Glob
-version: 1.0.0
+version: 1.1.0
 effort: low
 ---
 
@@ -169,6 +169,12 @@ At the start of every session:
 
 3. Exception: If user asks "what do you remember?" → recite relevant memories.
 ```
+
+### Per-Workspace Isolation & Lazy Initialization
+
+- **Never bundle memory globally:** Keep global plugins strictly for skills, never `.agents/memory/`. Cross-repo memories waste context tokens and pollute unrelated projects.
+- **Lazy creation only:** Do not create `.agents/memory/` in new or uninitialized workspaces until `/remember` is explicitly invoked.
+- **Keep third-party repos clean:** When taking private notes inside an external repository, ignore `.agents/memory/` locally in `.git/info/exclude` instead of modifying tracked `.gitignore`.
 
 ---
 

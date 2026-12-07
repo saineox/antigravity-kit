@@ -179,7 +179,7 @@
     "skills/lint-and-validate/scripts/type_coverage.py": "442f1559edd31dcd320eaaf2ecfc03d2e99f0dc8c42b7fd3ae5c3263073c7993",
     "skills/linux-virtualization-correlator/SKILL.md": "06e4341725facaec515bda98c46f34ddbfe2a9d8895fc462a7703d70fa8d4898",
     "skills/mcp-builder/SKILL.md": "28a677abc684028d02453a17c459940eb3a2e2580d619439bb9c7ceb8a96af2f",
-    "skills/memory-system/SKILL.md": "254851310ee683726451095715cefd9d3182b760f950b37ff9ec1e38fb016f96",
+    "skills/memory-system/SKILL.md": "001d0abb8cb936e921087fe49849c16dfc325acdac5d40e9fbcbcb14c4e2d66a",
     "skills/mobile-design/SKILL.md": "8ecbbfe0b7db716c750210fa2ca9476eadc39d15d0bab57c57ed2546cdb28745",
     "skills/mobile-design/decision-trees.md": "ed7e218bdd40a6d6614974acf4d54772bc6384536d747ac7e4f378870388b0d3",
     "skills/mobile-design/mobile-backend.md": "b46b4c0d122de115ed85a8ea814c898cebecb6338f58008b8ce23f28d136dcb2",
@@ -279,6 +279,6 @@
     "workflows/verify.md": "1e61c259ad2ec631693242725fdfab7a4476675493109c5eb5ccd093be015173"
   },
   "kitVersion": "2026.8.31",
-  "manifestSha256": "5b2edc2eddfe14ca96cc43c9bc1112bb8e1da00a65e46eba790876a5d2a0b288",
+  "manifestSha256": "c3256d6725fbab8251721ad826a7213e79b2d71b7a3878844a4b13575f16296c",
   "schemaVersion": "1.0.0"
 }
