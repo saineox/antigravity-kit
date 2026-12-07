@@ -1374,7 +1374,7 @@
           "verify-changes"
         ]
       },
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     "deploy": {
       "artifactOutputs": [
@@ -1409,6 +1409,21 @@
           "simplify-code",
           "clean-code",
           "verify-changes"
+        ]
+      },
+      "version": "1.0.0"
+    },
+    "investigate": {
+      "artifactOutputs": [
+        "investigation-report"
+      ],
+      "path": "workflows/investigate.md",
+      "requires": {
+        "agents": [
+          "debugger"
+        ],
+        "skills": [
+          "systematic-debugging"
         ]
       },
       "version": "1.0.0"

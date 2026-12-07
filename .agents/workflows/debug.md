@@ -1,7 +1,7 @@
 ---
 name: debug
 description: Unified debugging command with progressive layered triage, empirical verification, and a 2-pass circuit breaker.
-version: 1.1.0
+version: 1.2.0
 requires_agents: debugger
 requires_skills: systematic-debugging, verify-changes
 artifact_outputs: root-cause, fix-summary, verification-report, escalation-report
@@ -35,6 +35,8 @@ Before loading deep domain knowledge, classify failure signals from provided log
 ---
 
 ### Layer 1: Systematic Investigation (Hypothesis Formulation)
+> **Handoff Shortcut:** If invoked immediately after an approved `/investigate` report (e.g., *"go for debug and fix"*), ingest the confirmed root cause and chosen solution directly and proceed to **Layer 2** without repeating read-only triage.
+
 1. **Gather Evidence**: Extract exact stack traces, exit codes, recent git diffs, and configuration state.
 2. **Form Ordered Hypotheses**: Formulate 2-3 prioritized root-cause hypotheses based strictly on observed facts.
 3. **Progressive Reference Loading**: If deeper schema definitions or failure catalogs are needed, load **at most one** targeted reference document.

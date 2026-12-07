@@ -171,7 +171,7 @@ Plugin installation is optional; the repository-native `.agents/` workspace rema
 | --- | ---: | --- |
 | Agents | 20 | Domain specialist and orchestration role definitions |
 | Skills | 47 | Progressive domain knowledge and executable validation helpers |
-| Workflows | 13 | Repeatable slash-command procedures |
+| Workflows | 14 | Repeatable slash-command procedures |
 | Rules | 6 | Workspace-wide routing, safety, design, and coding constraints |
 | Memory topics | 4 required topics plus index | Durable project conventions, decisions, preferences, and feedback |
 
@@ -192,6 +192,7 @@ npm run check:agents
 | `/debug` | Progressive layered triage, empirical verification, and 2-pass circuit breaker |
 | `/deploy` | Execute production pre-flight checks and deployment workflow |
 | `/enhance` | Safely modify an existing codebase |
+| `/investigate` | Read-only root-cause analysis & effectiveness % scoring before fixing |
 | `/orchestrate` | Plan, obtain approval, delegate to specialists, and verify |
 | `/plan` | Create a detailed implementation plan with automated 10-point `plan-review` gate |
 | `/preview` | Manage local preview servers |
@@ -207,13 +208,13 @@ Workflows are designed to chain forward cleanly across the full software and inf
 ```text
 /brainstorm ──► /plan (plan-review) ──► /create or /enhance ──► /test ──► /verify ──► /deploy ──► /remember
                                                                    │
-                                                                   ▼ (Failures)
-                                                                /debug (max_iterations: 2)
+                                                                   ▼ (Failures / Prod Incident)
+                                                             /investigate (read-only) ──► /debug (max_iterations: 2)
 ```
 
 - **Discovery & Architecture:** Start with `/brainstorm` for Socratic exploration, then `/plan` for structured task breakdown.
 - **Implementation & Coordination:** Use `/create` for new modules, `/enhance` for existing code, or `/coordinate` for parallel multi-agent tasks.
-- **Verification & Bounded Debugging:** Always validate with `/test` and `/verify` before `/deploy`. When issues arise, `/debug` performs zero-overhead signal triage and enforces a strict 2-pass circuit breaker (`max_iterations: 2`) before escalating.
+- **Verification & Bounded Debugging:** Always validate with `/test` and `/verify` before `/deploy`. For production, DevOps, or pipeline incidents where you want diagnosis first, run `/investigate` (strictly read-only with effectiveness % scoring) and then hand off to `/debug` (`max_iterations: 2`) only after approving a solution.
 - **Persistent Memory:** Use `/remember` to record durable conventions, architectural decisions, and resolved incident patterns into `.agents/memory/`.
 
 ## Enterprise SRE & Infrastructure Capabilities

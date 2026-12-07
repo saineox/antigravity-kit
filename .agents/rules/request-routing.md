@@ -93,8 +93,8 @@ When auto-applying an agent, inform the user:
    ▼
 [ Run Tests: /test ] ──► [ Live Proof: /verify ] ──► [ Production: /deploy ] ──► [ Remember: /remember ]
          │
-         ▼ (Failures)
-[ Triage & Fix: /debug ] ──► (Verify Fix) ──► [ /test ]
+         ▼ (Failures / Prod Incident)
+[ Investigate (Read-Only): /investigate ] ──(on approval)──► [ Triage & Fix: /debug ] ──► [ /test ]
 ```
 
 ### 🎯 Intent-to-Workflow Decision Matrix
@@ -107,6 +107,7 @@ When auto-applying an agent, inform the user:
 | "Refactor", "improve", "add field", "style UI", modify existing code | `/enhance` | Domain specialist (`frontend`, `backend`, etc.) | ➔ `/test` |
 | "Cross-domain initiative", "multi-phase project", full execution | `/orchestrate` | `orchestrator` + domain specialists | ➔ `/test` or `/verify` |
 | "Run in parallel", "distribute tasks", multiple agents/threads | `/coordinate` | `coordinator` + `coordinator-mode` | ➔ `/verify` |
+| "Investigate", "root cause only", "don't fix yet", "why did pipeline/prod fail" | `/investigate` | `debugger` / SRE + `systematic-debugging` | ➔ `/debug` (on approval) |
 | "Bug", "error", "failing test", "incident", "CrashLoopBackOff", 500 | `/debug` | `debugger` + `systematic-debugging`, `verify-changes` | ➔ `/test` or `/verify` |
 | "Run test suite", "check unit tests", "integration tests", "coverage" | `/test` | `test-engineer` + `testing-patterns`, `tdd-workflow` | ➔ `/verify` or `/deploy` |
 | "Prove it works", "verify live", empirical execution check | `/verify` | `debugger` / `test-engineer` + `verify-changes` | ➔ `/deploy` |

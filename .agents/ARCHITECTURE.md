@@ -10,7 +10,7 @@ AG Kit is a modular Antigravity workspace system consisting of:
 
 - **22 Specialist Agents** — role-based AI personas and orchestration roles;
 - **61 Skills** — domain knowledge modules with progressive conditional loading;
-- **13 Workflows** — slash-command procedures;
+- **14 Workflows** — slash-command procedures;
 - **6 Rules** — workspace routing, coding, design, safety, and quick-reference constraints;
 - **Antigravity runtime layer** — contract, native hook, MCP helper, plugin builder, Doctor, schemas, and tests.
 
@@ -271,7 +271,7 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 
 ---
 
-## 🔄 Workflows (13)
+## 🔄 Workflows (14)
 
 Slash command procedures. Invoke with `/command`.
 
@@ -283,6 +283,7 @@ Slash command procedures. Invoke with `/command`.
 | `/debug`         | Progressive triage, verification & circuit breaker |
 | `/deploy`        | Deploy application                             |
 | `/enhance`       | Improve existing code                          |
+| `/investigate`   | Read-only root cause & effectiveness % scoring  |
 | `/orchestrate`   | Multi-agent coordination                       |
 | `/plan`          | Task breakdown                                 |
 | `/preview`       | Preview changes                                |
@@ -303,7 +304,8 @@ flowchart LR
     create --> verify["/verify"]
     orchestrate --> verify
     enhance["/enhance"] --> verify
-    debug["/debug"] --> verify
+    investigate["/investigate"] -->|approved| debug["/debug"]
+    debug --> verify
     debug --> test["/test"]
     test --> deploy["/deploy"]
     verify -->|pass| deploy
@@ -419,7 +421,7 @@ For command details and prerequisites, see [scripts/README.md](scripts/README.md
 | ------------------- | --------------------------------- |
 | **Total Agents**    | 22 (1 major upgrade in 2026.5.13) |
 | **Total Skills**    | 61                                |
-| **Total Workflows** | 13 (+2 new in 2026.5.13)          |
+| **Total Workflows** | 14 (+3 new)                       |
 | **Toolkit Utilities** | 7 user-facing + 2 internal modules |
 | **Antigravity Utilities** | 4 runtime utilities              |
 | **Total Skill Scripts** | 18                              |

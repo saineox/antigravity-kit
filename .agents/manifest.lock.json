@@ -1,7 +1,7 @@
 {
   "$schema": "schemas/manifest-lock.schema.json",
   "components": {
-    "ARCHITECTURE.md": "839a07b04528a4f979d6f6b46b33c962350c9dde7ea4a4eb01be14af14c28297",
+    "ARCHITECTURE.md": "44ff110941a60213be8bcff39672af6f65a03bbd67666955be00eb7c4914dcf5",
     "CHANGELOG.md": "c29cb325d278be44ad662d91c86c180cf01c05d008f77cf4b3f0bd42de8c46f8",
     "README.md": "d6a29fbc3367f5ab5739f84bad71710879119d1b697b6a18943dcdad5e2ec654",
     "VERSION": "94bc11e2a5617c66e6d2f849e14be6579c44c90d0f985d80ce4dc96dff46fa94",
@@ -51,7 +51,7 @@
     "rules/core-protocol.md": "647becf363128a82e65ed9628f9ab82b0142692825b7f94f0e264ad6d1cacba2",
     "rules/design-rules.md": "73ee8f120e85939d04a7153bd7d2336cfb7d3025c9c6fc4b9003eca97e3f228b",
     "rules/quick-reference.md": "f077e962ea7ad1a5afc51efca8f3d27c68b895398e0f0f153c118a9cb635593c",
-    "rules/request-routing.md": "415d32d3e65f8ef9c128b2913b36f8755e6050c9bb579a0cae0808f27305c36b",
+    "rules/request-routing.md": "1e573f674e1ef26f5f21e8855b8f93189718a0ab94388f15eb83f5224f2f49f0",
     "rules/universal-rules.md": "8f03f437aa32909f473573c75754b671cb47344de82a18c4f8926db6a41c2388",
     "schemas/component-frontmatter.schema.json": "8fed5bf3e4b374589b48a95086d864d186424202ef011d39a698e475089fef7e",
     "schemas/manifest-lock.schema.json": "0f55921773dca0e66aa814ecb78e1414a28a907d401bc3b948755323a4213dc0",
@@ -267,9 +267,10 @@
     "workflows/brainstorm.md": "2e50b7e185b41a3497429ebf392edba9758b01bf2e6ecd5407166e42a8dd8ee7",
     "workflows/coordinate.md": "5c40e94f1aa086d68b608adda3c40a2cae54aa5cfa16f429ce1ac10740e04333",
     "workflows/create.md": "2ed15ac1dd24bbe3d267393e38ea019a189a295ec717daecd575765caf870909",
-    "workflows/debug.md": "0a473dc666d86de0e2da850eb6004864fcf32c53ceae462ad8e0f778a200d97c",
+    "workflows/debug.md": "1e54cd85a19c2392e3f97fa020dc1b384c4d2f2ba10e9d401054a9d99f3d846b",
     "workflows/deploy.md": "4bec5c397d9ed81be3f5c4452bf077f844d71a8c7fed7773d918fcf17dd0d19b",
     "workflows/enhance.md": "db8e8fcafaf2a7dedd994c7c2a1c708b5b6cb984334eabce71ae3cdf01079781",
+    "workflows/investigate.md": "41b97516c5d49756ab1431fceedc6a0df07e77ce2bb264aab57755b7e9505e38",
     "workflows/orchestrate.md": "b860632423a51e679bd6a35dda23c1df7a5aeb83738b003ce793fbabb78e5f2d",
     "workflows/plan.md": "f38e39e8adedba91790bc140457f9307ca3e8d5c44fc0b12a7999cc2d5b66d03",
     "workflows/preview.md": "94f948c78916a473838a04b15860b9490b25c2a8b39f0d211f63884ec33a8bd1",
@@ -279,6 +280,6 @@
     "workflows/verify.md": "1e61c259ad2ec631693242725fdfab7a4476675493109c5eb5ccd093be015173"
   },
   "kitVersion": "2026.8.31",
-  "manifestSha256": "a8a7196aff32cc2641c491418a83d8d43a3b013a75183d9be725bed091ca15ee",
+  "manifestSha256": "23a5f6d6cf53b41943416176ffe424ef36d43986171ded351c5f3b88468fc52e",
   "schemaVersion": "1.0.0"
 }
