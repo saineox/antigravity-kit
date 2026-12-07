@@ -763,6 +763,17 @@
       ],
       "version": "1.0.0"
     },
+    "github-contribution": {
+      "allowedTools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "path": "skills/github-contribution/SKILL.md",
+      "scripts": [],
+      "version": "1.0.0"
+    },
     "i18n-localization": {
       "allowedTools": [
         "Read",
