@@ -133,7 +133,7 @@
           "architecture": "^1.0.0",
           "brainstorming": "^1.1.0",
           "clean-code": "^2.0.0",
-          "plan-writing": "^1.0.0",
+          "plan-writing": "^1.1.0",
           "systematic-debugging": "^1.0.0"
         }
       },
@@ -269,7 +269,7 @@
           "lint-and-validate": "^1.0.0",
           "memory-system": "^1.1.0",
           "parallel-agents": "^1.0.0",
-          "plan-writing": "^1.0.0",
+          "plan-writing": "^1.1.0",
           "powershell-windows": "^1.0.0",
           "verify-changes": "^1.0.0"
         }
@@ -332,7 +332,7 @@
         "skills": {
           "brainstorming": "^1.1.0",
           "clean-code": "^2.0.0",
-          "plan-writing": "^1.0.0"
+          "plan-writing": "^1.1.0"
         }
       },
       "tools": [
@@ -350,7 +350,7 @@
         "skills": {
           "brainstorming": "^1.1.0",
           "clean-code": "^2.0.0",
-          "plan-writing": "^1.0.0"
+          "plan-writing": "^1.1.0"
         }
       },
       "tools": [
@@ -369,7 +369,7 @@
           "app-builder": "^1.1.0",
           "brainstorming": "^1.1.0",
           "clean-code": "^2.0.0",
-          "plan-writing": "^1.0.0"
+          "plan-writing": "^1.1.0"
         }
       },
       "tools": [
@@ -1081,7 +1081,7 @@
       ],
       "path": "skills/plan-writing/SKILL.md",
       "scripts": [],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "powershell-windows": {
       "allowedTools": [

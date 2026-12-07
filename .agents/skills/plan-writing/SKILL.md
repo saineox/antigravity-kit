@@ -3,7 +3,7 @@ name: plan-writing
 description: Structured task planning with clear breakdowns, dependencies, and verification criteria. Use when implementing features, refactoring, or any multi-step work.
 when_to_use: "When creating structured task plans, breaking down features into tasks, or defining verification criteria. Use with /plan workflow."
 allowed-tools: Read, Glob, Grep
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Plan Writing
@@ -110,10 +110,20 @@ This skill provides a framework for breaking down work into clear, actionable ta
 
 ---
 
+### Principle 6: Native-First & Zero Duplicate Dependencies
+
+- **Reuse OS & Runtime Built-ins First:** Prefer Windows PowerShell, Python stdlib, Node `node:*`, or already-installed dependencies in `package.json` / `pyproject.toml` before introducing external downloads.
+- **Avoid Duplicate Libraries:** Never install a second utility package when an equivalent capability already exists in the repo.
+- **Declare Resource Profile:** State whether the plan is `Lightweight`, `Moderate`, or `Heavy` and note any new external installs.
+
+---
+
 ## Plan Structure (Flexible, Not Fixed!)
 
 ```
 # [Task Name]
+
+**Resource Profile:** Lightweight | Moderate | Heavy (Native / Existing / New Downloads)
 
 ## Goal
 One sentence: What are we building/fixing?
