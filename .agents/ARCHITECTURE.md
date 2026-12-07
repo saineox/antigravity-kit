@@ -9,7 +9,7 @@
 AG Kit is a modular Antigravity workspace system consisting of:
 
 - **22 Specialist Agents** — role-based AI personas and orchestration roles;
-- **60 Skills** — domain knowledge modules with progressive conditional loading;
+- **61 Skills** — domain knowledge modules with progressive conditional loading;
 - **13 Workflows** — slash-command procedures;
 - **6 Rules** — workspace routing, coding, design, safety, and quick-reference constraints;
 - **Antigravity runtime layer** — contract, native hook, MCP helper, plugin builder, Doctor, schemas, and tests.
@@ -52,7 +52,7 @@ Any managed change without registry regeneration fails validation and CI. Google
 ├── manifest.lock.json        # Generated integrity lock
 ├── DEPENDENCY_GRAPH.md       # Generated workflow → agent → skill graph
 ├── agent/                    # 22 specialist role definitions
-├── skills/                   # 60 progressive skills
+├── skills/                   # 61 progressive skills
 ├── workflows/                # 13 slash-command procedures
 ├── rules/                    # 6 workspace constraints
 ├── memory/                   # Persistent project context
@@ -124,7 +124,7 @@ Specialist AI personas for different domains.
 
 ---
 
-## 🧩 Skills (60)
+## 🧩 Skills (61)
 
 Modular knowledge domains that agents can load on-demand based on task context. Each skill has a `when_to_use` frontmatter field for conditional/intelligent loading.
 
@@ -267,6 +267,7 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 | `systematic-debugging`    | Troubleshooting           |
 | `intelligent-routing`     | Request → agent routing   |
 | `github-contribution`     | Atomic commits & PR flow  |
+| `gemini-cli-development`  | Gemini CLI schema & concurrency rules |
 
 ---
 
@@ -417,7 +418,7 @@ For command details and prerequisites, see [scripts/README.md](scripts/README.md
 | Metric              | Value                             |
 | ------------------- | --------------------------------- |
 | **Total Agents**    | 22 (1 major upgrade in 2026.5.13) |
-| **Total Skills**    | 60                                |
+| **Total Skills**    | 61                                |
 | **Total Workflows** | 13 (+2 new in 2026.5.13)          |
 | **Toolkit Utilities** | 7 user-facing + 2 internal modules |
 | **Antigravity Utilities** | 4 runtime utilities              |

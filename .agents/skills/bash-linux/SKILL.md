@@ -3,7 +3,7 @@ name: bash-linux
 description: Bash/Linux terminal patterns. Critical commands, piping, error handling, scripting. Use when working on macOS or Linux systems.
 when_to_use: "When working on macOS or Linux systems, writing bash scripts, or using terminal commands. NOT for Windows/PowerShell environments."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Bash Linux Patterns
@@ -195,6 +195,13 @@ cleanup() {
 }
 trap cleanup EXIT
 ```
+
+---
+
+## 11. Remote & Non-Interactive Automation
+
+For scripts executed over SSH, CI/CD, or remote controllers (CRLF sanitization, non-root `SUDO_CMD` helpers, `SYSTEMD_PAGER=cat`, `mktemp` cleanup traps, and parallel `&` + `wait` host probes):
+- Read [references/remote-automation.md](references/remote-automation.md) on demand.
 
 ---
 

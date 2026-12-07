@@ -1,7 +1,7 @@
 {
   "$schema": "schemas/manifest-lock.schema.json",
   "components": {
-    "ARCHITECTURE.md": "172832eb4440fe00bbe6fea4fb80852e7f567c11a208c29bb7ba5af77bd64eb2",
+    "ARCHITECTURE.md": "5d2c0a0e6500da764c2700f0e3a662ec6ae22c44e9ca4e0e0b387dfb14ae7f18",
     "CHANGELOG.md": "c29cb325d278be44ad662d91c86c180cf01c05d008f77cf4b3f0bd42de8c46f8",
     "README.md": "d6a29fbc3367f5ab5739f84bad71710879119d1b697b6a18943dcdad5e2ec654",
     "VERSION": "94bc11e2a5617c66e6d2f849e14be6579c44c90d0f985d80ce4dc96dff46fa94",
@@ -110,7 +110,8 @@
     "skills/architecture/pattern-selection.md": "6bdc74d7900a0574057d7c03b79afa3bf35b9efc4bc719cf6e198575373b879d",
     "skills/architecture/patterns-reference.md": "264d0c372a6b5d2a7bba506a4dd4d74855f69298d4dabf1ae046d51f2f49bd9d",
     "skills/architecture/trade-off-analysis.md": "14a0ceb22e88af2d39b24f06a9095312aa04bc72e8980f244bf2b42f8260abaa",
-    "skills/bash-linux/SKILL.md": "63885db9a511e5975d5323a74a661d134528486400a11100bec5775d9ef79784",
+    "skills/bash-linux/SKILL.md": "59de1b1719b6521f417075d2c7f069cb4d58cb3e91c67a299a7e42058b733d46",
+    "skills/bash-linux/references/remote-automation.md": "d4380915176ca352d055bcf6962486b04f659ea5aa4dedcbe1f7dbfca8539d53",
     "skills/batch-operations/SKILL.md": "da8b913ac1f900e84baf4edb8767b5cb6be15786a71f16ccfd4fb15ca91d9ad2",
     "skills/behavioral-modes/SKILL.md": "b7c314b48af3e7f38ca0ad4ebb870f721e94778caea207996601896ccc66f47b",
     "skills/brainstorming/SKILL.md": "2094bb5967e78a296698057fc0634cd0146ac75ffc1a7b180f6065e009483542",
@@ -119,7 +120,7 @@
     "skills/clean-code/SKILL.md": "24acc3a81caeb7dd0572b1cedf6e10fbbbfaf23400cd1aed85a960437529eb91",
     "skills/code-review-checklist/SKILL.md": "07b20413aa0d000202b6582c6050121cd8520bef701cc050a636651900de4838",
     "skills/code-review-graph/SKILL.md": "9e59161bbd8b251f4bc2076299192f8e0d7d89c9e54a12e3c33057e7e8dcf63d",
-    "skills/context-compression/SKILL.md": "1165b2a4192249ce6597fbbeb61853f6e699f5de5f37addb75fa87326d5197b9",
+    "skills/context-compression/SKILL.md": "4c0829879ec4f7fb97b8a466175de9419663fde1e64133bad729349df42565f6",
     "skills/coordinator-mode/SKILL.md": "a3c074d5e87655cf34703f19fa7a8eefaeb4498e8017df4c73554d717d3ffc14",
     "skills/database-design/SKILL.md": "f1561bf94e3605673d4d5985012c8df94c5658b6f3852824847aa546c9c2c050",
     "skills/database-design/database-selection.md": "c68b0f3383da54379946951783f8c5586add6a8ca76c707b2b9885352d57efee",
@@ -151,6 +152,8 @@
     "skills/game-development/pc-games/SKILL.md": "739b244b02659ec53ca719bbdf8ac2684dbeeafc5d5ddac124ffa6407f10f5df",
     "skills/game-development/vr-ar/SKILL.md": "59ddbdecc4fa17e74c4747f5f02bd69edb8bffcd1cdc2866dd6a053e19bc139e",
     "skills/game-development/web-games/SKILL.md": "1431bf2f5a70b9e0b4a794edd0861bc6534074433d6f6025455e8b27384b65c3",
+    "skills/gemini-cli-development/SKILL.md": "6c7b0ed455fe477b23815f317e7ee30f70dee8fef31169e50f1b740ed491b941",
+    "skills/gemini-cli-development/references/schemas-and-concurrency.md": "37d1b2d8d52217cbab05d1c71af34fc0a647c759f90c5cd30fc2bdd2d7a7d14b",
     "skills/geo-fundamentals/SKILL.md": "d4ca6f9c889408bf5e35ae3f39377dbf60502bc754053623b6ea7f42190e4125",
     "skills/geo-fundamentals/scripts/geo_checker.py": "8731bf8ac07209f68fe2f5d2d61df7bb7dfb6cf6a7bb98d061424c0bfed8f78b",
     "skills/github-contribution/SKILL.md": "76515c15e8875ffab456e027a4792aaa484bd388f0141a009da0de48c5f30b03",
@@ -275,6 +278,6 @@
     "workflows/verify.md": "1e61c259ad2ec631693242725fdfab7a4476675493109c5eb5ccd093be015173"
   },
   "kitVersion": "2026.8.31",
-  "manifestSha256": "170aaf149672210d626c94d847b0cd8a896558b90d5e810287b9c3a63a4e9c01",
+  "manifestSha256": "5b2edc2eddfe14ca96cc43c9bc1112bb8e1da00a65e46eba790876a5d2a0b288",
   "schemaVersion": "1.0.0"
 }

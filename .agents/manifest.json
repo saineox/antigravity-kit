@@ -7,7 +7,7 @@
       "requires": {
         "skills": {
           "api-patterns": "^1.0.0",
-          "bash-linux": "^1.0.0",
+          "bash-linux": "^1.1.0",
           "clean-code": "^2.0.0",
           "database-design": "^1.0.0",
           "lint-and-validate": "^1.0.0",
@@ -89,7 +89,7 @@
       "path": "agent/devops-engineer.md",
       "requires": {
         "skills": {
-          "bash-linux": "^1.0.0",
+          "bash-linux": "^1.1.0",
           "clean-code": "^2.0.0",
           "deployment-procedures": "^1.0.0",
           "powershell-windows": "^1.0.0",
@@ -196,7 +196,7 @@
       "path": "agent/linux-infra-sre.md",
       "requires": {
         "skills": {
-          "bash-linux": "^1.0.0",
+          "bash-linux": "^1.1.0",
           "clean-code": "^2.0.0",
           "server-management": "^1.0.0",
           "systematic-debugging": "^1.0.0"
@@ -237,7 +237,7 @@
       "path": "agent/openshift-sre.md",
       "requires": {
         "skills": {
-          "bash-linux": "^1.0.0",
+          "bash-linux": "^1.1.0",
           "clean-code": "^2.0.0",
           "deployment-procedures": "^1.0.0",
           "server-management": "^1.0.0",
@@ -260,11 +260,11 @@
       "requires": {
         "skills": {
           "architecture": "^1.0.0",
-          "bash-linux": "^1.0.0",
+          "bash-linux": "^1.1.0",
           "behavioral-modes": "^1.0.0",
           "brainstorming": "^1.0.0",
           "clean-code": "^2.0.0",
-          "context-compression": "^1.0.0",
+          "context-compression": "^1.1.0",
           "coordinator-mode": "^1.0.0",
           "lint-and-validate": "^1.0.0",
           "memory-system": "^1.0.0",
@@ -627,7 +627,7 @@
       ],
       "path": "skills/bash-linux/SKILL.md",
       "scripts": [],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "batch-operations": {
       "allowedTools": [
@@ -712,7 +712,7 @@
       ],
       "path": "skills/context-compression/SKILL.md",
       "scripts": [],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "coordinator-mode": {
       "allowedTools": [
@@ -813,6 +813,18 @@
         "Bash"
       ],
       "path": "skills/game-development/SKILL.md",
+      "scripts": [],
+      "version": "1.0.0"
+    },
+    "gemini-cli-development": {
+      "allowedTools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Grep",
+        "Glob"
+      ],
+      "path": "skills/gemini-cli-development/SKILL.md",
       "scripts": [],
       "version": "1.0.0"
     },

@@ -3,7 +3,7 @@ name: context-compression
 description: Manage and compress conversation context in long sessions. Detect when context is growing large, summarize completed work phases, archive old findings while preserving key decisions. Prevents context degradation.
 when_to_use: "When a session has 20+ turns, when context feels repetitive, when the agent is losing track of earlier work, or when the user says 'summarize what we've done'. NOT for short sessions."
 allowed-tools: Read, Write, Grep
-version: 1.0.0
+version: 1.1.0
 effort: low
 ---
 
@@ -134,6 +134,16 @@ Use the Phase Summary format above.
 Keep to 100-300 tokens per completed phase.
 Include enough detail to resume work without re-reading.
 ```
+
+---
+
+## Architecture-Level Token Optimization
+
+Apply these three structural patterns when authoring skills, workflows, and agent prompts:
+
+1. **Slim Core + Tier-2 References:** Keep entry files (`SKILL.md`, `agent.md`) compact (< 200 lines) with core rules and routing only. Move bulky examples, error catalogs, and templates into `references/` and load on demand.
+2. **Frozen Prefix vs. Live Zone:** Keep thin routing pointers compact so always-loaded instruction prefixes stay stable while heavy procedural steps load dynamically on invocation.
+3. **Reversible Pointers:** Reference exact `file:line` spans, symbols, or diffs instead of pasting full files into conversation history so details remain retrievable without inflating context.
 
 ---
 
