@@ -9,7 +9,7 @@
 AG Kit is a modular Antigravity workspace system consisting of:
 
 - **22 Specialist Agents** — role-based AI personas and orchestration roles;
-- **47 Skills** — domain knowledge modules with progressive conditional loading;
+- **52 Skills** — domain knowledge modules with progressive conditional loading;
 - **13 Workflows** — slash-command procedures;
 - **6 Rules** — workspace routing, coding, design, safety, and quick-reference constraints;
 - **Antigravity runtime layer** — contract, native hook, MCP helper, plugin builder, Doctor, schemas, and tests.
@@ -52,7 +52,7 @@ Any managed change without registry regeneration fails validation and CI. Google
 ├── manifest.lock.json        # Generated integrity lock
 ├── DEPENDENCY_GRAPH.md       # Generated workflow → agent → skill graph
 ├── agent/                    # 22 specialist role definitions
-├── skills/                   # 47 progressive skills
+├── skills/                   # 52 progressive skills
 ├── workflows/                # 13 slash-command procedures
 ├── rules/                    # 6 workspace constraints
 ├── memory/                   # Persistent project context
@@ -124,9 +124,18 @@ Specialist AI personas for different domains.
 
 ---
 
-## 🧩 Skills (48)
+## 🧩 Skills (52)
 
 Modular knowledge domains that agents can load on-demand based on task context. Each skill has a `when_to_use` frontmatter field for conditional/intelligent loading.
+
+### OpenShift & Cloud-Native
+
+| Skill                | Description                                            |
+| -------------------- | ------------------------------------------------------ |
+| `openshift-platform` | OpenShift & K8s cluster, operator, and workload triage |
+| `openshift-gpu`      | NVIDIA GPU Operator, MIG slicing, and DCGM monitoring  |
+| `openshift-gitops`   | ArgoCD sync drift, Application CR, and GitOps workflows|
+| `openshift-ansible`  | Ansible Automation Platform (AAP/AWX) and playbooks    |
 
 ### Frontend & UI
 
@@ -390,7 +399,7 @@ For command details and prerequisites, see [scripts/README.md](scripts/README.md
 | Metric              | Value                             |
 | ------------------- | --------------------------------- |
 | **Total Agents**    | 22 (1 major upgrade in 2026.5.13) |
-| **Total Skills**    | 48                                |
+| **Total Skills**    | 52                                |
 | **Total Workflows** | 13 (+2 new in 2026.5.13)          |
 | **Toolkit Utilities** | 7 user-facing + 2 internal modules |
 | **Antigravity Utilities** | 4 runtime utilities              |
