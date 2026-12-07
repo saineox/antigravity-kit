@@ -567,6 +567,17 @@
   },
   "schemaVersion": "1.0.0",
   "skills": {
+    "ansible-automation": {
+      "allowedTools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "path": "skills/ansible-automation/SKILL.md",
+      "scripts": [],
+      "version": "1.0.0"
+    },
     "api-patterns": {
       "allowedTools": [
         "Read",
@@ -648,6 +659,17 @@
         "Grep"
       ],
       "path": "skills/brainstorming/SKILL.md",
+      "scripts": [],
+      "version": "1.0.0"
+    },
+    "cicd-architecture": {
+      "allowedTools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "path": "skills/cicd-architecture/SKILL.md",
       "scripts": [],
       "version": "1.0.0"
     },
@@ -806,6 +828,17 @@
       ],
       "version": "1.0.0"
     },
+    "github-contribution": {
+      "allowedTools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "path": "skills/github-contribution/SKILL.md",
+      "scripts": [],
+      "version": "1.0.0"
+    },
     "i18n-localization": {
       "allowedTools": [
         "Read",
@@ -828,6 +861,28 @@
       "scripts": [],
       "version": "1.1.0"
     },
+    "jenkins-pipeline": {
+      "allowedTools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "path": "skills/jenkins-pipeline/SKILL.md",
+      "scripts": [],
+      "version": "1.0.0"
+    },
+    "kvm-linux-virtualization": {
+      "allowedTools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "path": "skills/kvm-linux-virtualization/SKILL.md",
+      "scripts": [],
+      "version": "1.0.0"
+    },
     "lint-and-validate": {
       "allowedTools": [
         "Read",
@@ -840,6 +895,17 @@
         "skills/lint-and-validate/scripts/lint_runner.py",
         "skills/lint-and-validate/scripts/type_coverage.py"
       ],
+      "version": "1.0.0"
+    },
+    "linux-virtualization-correlator": {
+      "allowedTools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "path": "skills/linux-virtualization-correlator/SKILL.md",
+      "scripts": [],
       "version": "1.0.0"
     },
     "mcp-builder": {
@@ -950,6 +1016,17 @@
       "scripts": [],
       "version": "1.0.0"
     },
+    "openshift-tekton": {
+      "allowedTools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "path": "skills/openshift-tekton/SKILL.md",
+      "scripts": [],
+      "version": "1.0.0"
+    },
     "parallel-agents": {
       "allowedTools": [
         "Read",
@@ -1026,6 +1103,17 @@
         "Grep"
       ],
       "path": "skills/red-team-tactics/SKILL.md",
+      "scripts": [],
+      "version": "1.0.0"
+    },
+    "redhat-satellite-lifecycle": {
+      "allowedTools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "path": "skills/redhat-satellite-lifecycle/SKILL.md",
       "scripts": [],
       "version": "1.0.0"
     },

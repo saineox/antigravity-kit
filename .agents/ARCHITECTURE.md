@@ -9,7 +9,7 @@
 AG Kit is a modular Antigravity workspace system consisting of:
 
 - **22 Specialist Agents** — role-based AI personas and orchestration roles;
-- **52 Skills** — domain knowledge modules with progressive conditional loading;
+- **60 Skills** — domain knowledge modules with progressive conditional loading;
 - **13 Workflows** — slash-command procedures;
 - **6 Rules** — workspace routing, coding, design, safety, and quick-reference constraints;
 - **Antigravity runtime layer** — contract, native hook, MCP helper, plugin builder, Doctor, schemas, and tests.
@@ -52,7 +52,7 @@ Any managed change without registry regeneration fails validation and CI. Google
 ├── manifest.lock.json        # Generated integrity lock
 ├── DEPENDENCY_GRAPH.md       # Generated workflow → agent → skill graph
 ├── agent/                    # 22 specialist role definitions
-├── skills/                   # 52 progressive skills
+├── skills/                   # 60 progressive skills
 ├── workflows/                # 13 slash-command procedures
 ├── rules/                    # 6 workspace constraints
 ├── memory/                   # Persistent project context
@@ -124,7 +124,7 @@ Specialist AI personas for different domains.
 
 ---
 
-## 🧩 Skills (52)
+## 🧩 Skills (60)
 
 Modular knowledge domains that agents can load on-demand based on task context. Each skill has a `when_to_use` frontmatter field for conditional/intelligent loading.
 
@@ -136,6 +136,23 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 | `openshift-gpu`      | NVIDIA GPU Operator, MIG slicing, and DCGM monitoring  |
 | `openshift-gitops`   | ArgoCD sync drift, Application CR, and GitOps workflows|
 | `openshift-ansible`  | Ansible Automation Platform (AAP/AWX) and playbooks    |
+
+### Linux Infrastructure & Automation
+
+| Skill                             | Description                                            |
+| --------------------------------- | ------------------------------------------------------ |
+| `kvm-linux-virtualization`        | KVM/QEMU hypervisor, libvirt, and domain XML tuning    |
+| `linux-virtualization-correlator` | Cross-layer KVM host ↔ Satellite guest diagnostics     |
+| `redhat-satellite-lifecycle`      | Satellite 6, Capsule sync, and Content Views           |
+| `ansible-automation`              | Playbook design, dynamic facts, idempotency, and AWX   |
+
+### CI/CD Architecture & Pipelines
+
+| Skill               | Description                                            |
+| ------------------- | ------------------------------------------------------ |
+| `cicd-architecture` | Cross-domain CI/CD pipeline and delivery gate topology |
+| `jenkins-pipeline`  | Jenkins declarative pipelines and Groovy shared libs   |
+| `openshift-tekton`  | OpenShift Pipelines, PipelineRun, and triggers         |
 
 ### Frontend & UI
 
@@ -249,6 +266,7 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 | `performance-profiling`   | Web Vitals, optimization  |
 | `systematic-debugging`    | Troubleshooting           |
 | `intelligent-routing`     | Request → agent routing   |
+| `github-contribution`     | Atomic commits & PR flow  |
 
 ---
 
@@ -399,7 +417,7 @@ For command details and prerequisites, see [scripts/README.md](scripts/README.md
 | Metric              | Value                             |
 | ------------------- | --------------------------------- |
 | **Total Agents**    | 22 (1 major upgrade in 2026.5.13) |
-| **Total Skills**    | 52                                |
+| **Total Skills**    | 60                                |
 | **Total Workflows** | 13 (+2 new in 2026.5.13)          |
 | **Toolkit Utilities** | 7 user-facing + 2 internal modules |
 | **Antigravity Utilities** | 4 runtime utilities              |
