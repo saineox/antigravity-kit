@@ -193,7 +193,7 @@ npm run check:agents
 | `/deploy` | Execute production pre-flight checks and deployment workflow |
 | `/enhance` | Safely modify an existing codebase |
 | `/orchestrate` | Plan, obtain approval, delegate to specialists, and verify |
-| `/plan` | Create a detailed implementation plan with automated 8-point `plan-review` gate |
+| `/plan` | Create a detailed implementation plan with automated 10-point `plan-review` gate |
 | `/preview` | Manage local preview servers |
 | `/remember` | Save durable project information to memory |
 | `/status` | Summarize active work and blockers |

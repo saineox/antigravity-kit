@@ -1,7 +1,7 @@
 {
   "$schema": "schemas/manifest-lock.schema.json",
   "components": {
-    "ARCHITECTURE.md": "5d2c0a0e6500da764c2700f0e3a662ec6ae22c44e9ca4e0e0b387dfb14ae7f18",
+    "ARCHITECTURE.md": "839a07b04528a4f979d6f6b46b33c962350c9dde7ea4a4eb01be14af14c28297",
     "CHANGELOG.md": "c29cb325d278be44ad662d91c86c180cf01c05d008f77cf4b3f0bd42de8c46f8",
     "README.md": "d6a29fbc3367f5ab5739f84bad71710879119d1b697b6a18943dcdad5e2ec654",
     "VERSION": "94bc11e2a5617c66e6d2f849e14be6579c44c90d0f985d80ce4dc96dff46fa94",
@@ -235,7 +235,7 @@
     "skills/performance-profiling/SKILL.md": "91bd2041ab8447ad6fc6fa16d4e0e414adc2ee38e4df6fd27f1810e4e982ca0c",
     "skills/performance-profiling/scripts/bundle_analyzer.py": "f626e41febb7f56ac68e3870e1b53f3c85560ee3d5ac5b720fdfb0fbb353eccc",
     "skills/performance-profiling/scripts/lighthouse_audit.py": "45157873f60d7649b2224f90ddef6caa9f0f02848ab2e62af6adefecb6741067",
-    "skills/plan-review/SKILL.md": "fe06c2552cf17e303858dc93449d0cc61a326c75e7fb3a7b183522ae7a6ffc9c",
+    "skills/plan-review/SKILL.md": "b959604014136a840fb9dba4df3cda7a200570a43393fb0e7fbf06fe5ac8d0c8",
     "skills/plan-writing/SKILL.md": "82401c9d0b4fb7b54bc3ad0dad0718c3ea8dcc377c7141c1f2f40465d6775368",
     "skills/powershell-windows/SKILL.md": "a2e47e73f225ca24627e2d7109a9805acfeb4b59e8ac4c683ef8994dea8e432f",
     "skills/python-patterns/SKILL.md": "bab8eb299ef8f97bfdf8dc9d68a19ab1f84b9a1e86a852a84b7fa943d97cc2f6",
@@ -279,6 +279,6 @@
     "workflows/verify.md": "1e61c259ad2ec631693242725fdfab7a4476675493109c5eb5ccd093be015173"
   },
   "kitVersion": "2026.8.31",
-  "manifestSha256": "e06390f14274ed51487bcf9f9267e930db057eec49f1aa891e3610139c9426c5",
+  "manifestSha256": "a8a7196aff32cc2641c491418a83d8d43a3b013a75183d9be725bed091ca15ee",
   "schemaVersion": "1.0.0"
 }

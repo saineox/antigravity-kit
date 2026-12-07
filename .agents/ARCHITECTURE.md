@@ -212,7 +212,7 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 | `architecture`  | System design patterns     |
 | `plan-writing`  | Task planning, breakdown   |
 | `brainstorming` | Socratic questioning       |
-| `plan-review`   | 8-point plan critique & auto-improvement |
+| `plan-review`   | 10-point plan critique & weight gate |
 
 ### Mobile
 

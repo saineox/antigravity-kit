@@ -1,18 +1,18 @@
 ---
 name: plan-review
-description: Critique and review implementation plans using an 8-point checklist before presenting them to the user.
+description: Critique and review implementation plans using a 10-point checklist (including resource weight and dependency bloat) before presenting them to the user.
 when_to_use: "Use immediately after generating a plan to review and improve it before presenting. NOT for reviewing code or PRs."
 allowed-tools: Read, Glob, Grep
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Plan Review (Critic Skill)
 
 Use this skill to automatically review and improve plans before presenting them to the user.
 
-## Review Protocol (8-Point Checklist)
+## Review Protocol (10-Point Checklist)
 
-Evaluate the plan against these 8 criteria. A passing criterion gets 1 point.
+Evaluate the plan against these 10 criteria. A passing criterion gets 1 point.
 
 1. **Scope Realism**: Plan has < 15 tasks per phase. No "kitchen sink" PRs.
 2. **Agent Coverage**: All affected domains have assigned experts (e.g., security-auditor for auth).
@@ -22,13 +22,15 @@ Evaluate the plan against these 8 criteria. A passing criterion gets 1 point.
 6. **Dependency Awareness**: File dependencies are identified (per CODEBASE.md if applicable).
 7. **Tech Stack Consistency**: No conflicting libraries or patterns are introduced.
 8. **Completeness**: Plan has a clear start, deliverables, and done criteria.
+9. **Resource & Runtime Efficiency**: Reuses OS/runtime built-ins (Windows PowerShell, Python stdlib, Node `node:*`) and avoids heavy tooling for simple tasks.
+10. **Zero Duplicate Dependencies**: Avoids downloading redundant external packages when equivalent libraries already exist in the project.
 
 ## Scoring Rubric
 
-*   **Score 0-3 (🔴 CRITICAL GAPS)**: Plan needs major revision before presenting. DO NOT PRESENT. Rewrite the plan first.
-*   **Score 4-5 (🟡 IMPROVEMENT NEEDED)**: Plan has gaps. Auto-fix the obvious ones, add notes for the rest, then present.
-*   **Score 6-7 (🟢 GOOD)**: Minor suggestions. Present with notes.
-*   **Score 8 (⭐ EXCELLENT)**: Present as-is.
+* **Score 0-4 (🔴 CRITICAL GAPS)**: Plan needs major revision before presenting. DO NOT PRESENT. Rewrite the plan first.
+* **Score 5-7 (🟡 IMPROVEMENT NEEDED)**: Plan has gaps. Auto-fix the obvious ones, add notes for the rest, then present.
+* **Score 8-9 (🟢 GOOD)**: Minor suggestions. Present with notes.
+* **Score 10 (⭐ EXCELLENT)**: Present as-is.
 
 ## Anti-Pattern Detection
 
@@ -38,8 +40,13 @@ Ensure the plan does not contain these common anti-patterns:
 - **"Vague Verification"** — "Run tests" without specifying which tests or how
 - **"Missing Security"** — No mention of auth, validation, or secrets for user-facing features
 - **"Copy-Paste Steps"** — Identical task descriptions across different agents
+- **"Dependency Bloat"** — Installing new external libraries when native OS/stdlib tools or existing repo packages already solve the task
 
 ## Output Format
 
-When reviewing a plan, silently evaluate the 8 criteria and assign a score. Then present the final plan to the user along with its score and any remaining warnings.
+When reviewing a plan, silently evaluate the 10 criteria, assign a score (`X/10`), and determine the **Optimization Verdict**:
+- `Lightweight ✅` (Native / existing tools only, fast execution)
+- `Moderate ⚠️` (Minimal new dependencies, justified)
+- `Heavy ❌` (Significant downloads or runtime overhead — must justify or simplify first)
 
+Then present the final plan to the user along with its score, Optimization Verdict, and any remaining warnings.
