@@ -17,7 +17,9 @@ export const PLUGIN_PACKS = {
     description: 'Core cross-workspace skills (shell automation, context compression, plan review, contribution workflow, Gemini CLI guidelines, memory guidance).',
     skills: [
       'bash-linux',
+      'brainstorming',
       'context-compression',
+      'plan-writing',
       'plan-review',
       'github-contribution',
       'gemini-cli-development',
