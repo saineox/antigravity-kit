@@ -1,7 +1,7 @@
 {
   "$schema": "schemas/manifest-lock.schema.json",
   "components": {
-    "ARCHITECTURE.md": "bcf186c95b17578206ea1882e97fe82a0b8bacb59aad0afb43b9ebcf2a8b8c5e",
+    "ARCHITECTURE.md": "52a23f3fc2679e7de1d25b2980cbde05fa038f776db7d9c1eb0ca79e2ff37a8c",
     "CHANGELOG.md": "c29cb325d278be44ad662d91c86c180cf01c05d008f77cf4b3f0bd42de8c46f8",
     "README.md": "d6a29fbc3367f5ab5739f84bad71710879119d1b697b6a18943dcdad5e2ec654",
     "VERSION": "94bc11e2a5617c66e6d2f849e14be6579c44c90d0f985d80ce4dc96dff46fa94",
@@ -213,7 +213,7 @@
     "workflows/brainstorm.md": "2e50b7e185b41a3497429ebf392edba9758b01bf2e6ecd5407166e42a8dd8ee7",
     "workflows/coordinate.md": "5c40e94f1aa086d68b608adda3c40a2cae54aa5cfa16f429ce1ac10740e04333",
     "workflows/create.md": "2ed15ac1dd24bbe3d267393e38ea019a189a295ec717daecd575765caf870909",
-    "workflows/debug.md": "52c261f34a2c35a6c8e242f76d58e8853f1c69597ad468bc33c3254567d7eb87",
+    "workflows/debug.md": "0a473dc666d86de0e2da850eb6004864fcf32c53ceae462ad8e0f778a200d97c",
     "workflows/deploy.md": "4bec5c397d9ed81be3f5c4452bf077f844d71a8c7fed7773d918fcf17dd0d19b",
     "workflows/enhance.md": "db8e8fcafaf2a7dedd994c7c2a1c708b5b6cb984334eabce71ae3cdf01079781",
     "workflows/orchestrate.md": "b860632423a51e679bd6a35dda23c1df7a5aeb83738b003ce793fbabb78e5f2d",
@@ -225,6 +225,6 @@
     "workflows/verify.md": "1e61c259ad2ec631693242725fdfab7a4476675493109c5eb5ccd093be015173"
   },
   "kitVersion": "2026.8.31",
-  "manifestSha256": "b93ff4f69e7e21e22489c18f9582d9587d637ed37914c0c17c31ba0fbefbc79f",
+  "manifestSha256": "868efbf1edc187a99e25f2d888a20bfad19107f52bcd6283e5c9dc6de2c85105",
   "schemaVersion": "1.0.0"
 }
