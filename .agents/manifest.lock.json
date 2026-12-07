@@ -50,7 +50,7 @@
     "rules/core-protocol.md": "647becf363128a82e65ed9628f9ab82b0142692825b7f94f0e264ad6d1cacba2",
     "rules/design-rules.md": "73ee8f120e85939d04a7153bd7d2336cfb7d3025c9c6fc4b9003eca97e3f228b",
     "rules/quick-reference.md": "f077e962ea7ad1a5afc51efca8f3d27c68b895398e0f0f153c118a9cb635593c",
-    "rules/request-routing.md": "2e5e04fc7b500e77c41d3875e4cf3769c83243d78dc419e441b2944aceecbb4d",
+    "rules/request-routing.md": "415d32d3e65f8ef9c128b2913b36f8755e6050c9bb579a0cae0808f27305c36b",
     "rules/universal-rules.md": "8f03f437aa32909f473573c75754b671cb47344de82a18c4f8926db6a41c2388",
     "schemas/component-frontmatter.schema.json": "8fed5bf3e4b374589b48a95086d864d186424202ef011d39a698e475089fef7e",
     "schemas/manifest-lock.schema.json": "0f55921773dca0e66aa814ecb78e1414a28a907d401bc3b948755323a4213dc0",
@@ -225,6 +225,6 @@
     "workflows/verify.md": "1e61c259ad2ec631693242725fdfab7a4476675493109c5eb5ccd093be015173"
   },
   "kitVersion": "2026.8.31",
-  "manifestSha256": "868efbf1edc187a99e25f2d888a20bfad19107f52bcd6283e5c9dc6de2c85105",
+  "manifestSha256": "dece24b155c3239aa738024bcbd020e5491eebaaf7feb5813659b5d9d5362f38",
   "schemaVersion": "1.0.0"
 }
