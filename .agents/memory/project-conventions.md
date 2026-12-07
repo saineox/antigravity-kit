@@ -1,7 +1,7 @@
 ---
 type: project
 created: 2026-05-25
-updated: 2026-07-12
+updated: 2026-12-07
 ---
 
 # Project Conventions
@@ -9,6 +9,8 @@ updated: 2026-07-12
 ## Git Workflow
 - Always create a new dedicated branch for major code changes.
 - Branch name format should follow: `feature/[task-slug]` or `fix/[bug-slug]`.
+- Keep `main` synced to `upstream/main`; maintain unified personal work on `personal`, and cherry-pick atomic commits onto clean `feat/*` branches from `main` for upstream PRs.
+- Prefer Lightweight-First solutions using OS/runtime built-ins (PowerShell, Python stdlib, Node `node:*`) and existing dependencies before adding external downloads.
 
 ## Supported AI platforms (AG Kit)
 - AG Kit **only supports Gemini CLI and Google Antigravity**.
