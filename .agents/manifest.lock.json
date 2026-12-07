@@ -115,7 +115,7 @@
     "skills/bash-linux/references/remote-automation.md": "d4380915176ca352d055bcf6962486b04f659ea5aa4dedcbe1f7dbfca8539d53",
     "skills/batch-operations/SKILL.md": "da8b913ac1f900e84baf4edb8767b5cb6be15786a71f16ccfd4fb15ca91d9ad2",
     "skills/behavioral-modes/SKILL.md": "b7c314b48af3e7f38ca0ad4ebb870f721e94778caea207996601896ccc66f47b",
-    "skills/brainstorming/SKILL.md": "2094bb5967e78a296698057fc0634cd0146ac75ffc1a7b180f6065e009483542",
+    "skills/brainstorming/SKILL.md": "4c40aaffcd160aa5fac7ffc55d1fa7dfe8294909375ba8a884721a17f336ec21",
     "skills/brainstorming/dynamic-questioning.md": "8b69822e3285fda8d451d20db84fd82781ab43c1dae378d74ce57247623d2d8c",
     "skills/cicd-architecture/SKILL.md": "2ab9734dadba1404461b3e2311a65929bb8f39e5929d69139f30985a9b98ed18",
     "skills/clean-code/SKILL.md": "24acc3a81caeb7dd0572b1cedf6e10fbbbfaf23400cd1aed85a960437529eb91",
@@ -279,6 +279,6 @@
     "workflows/verify.md": "1e61c259ad2ec631693242725fdfab7a4476675493109c5eb5ccd093be015173"
   },
   "kitVersion": "2026.8.31",
-  "manifestSha256": "c3256d6725fbab8251721ad826a7213e79b2d71b7a3878844a4b13575f16296c",
+  "manifestSha256": "0383394cf58ff4031fef1ef2b2d113ddb6a31f3f1b477e3378ac215b58ab9cf7",
   "schemaVersion": "1.0.0"
 }

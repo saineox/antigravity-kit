@@ -131,7 +131,7 @@
       "requires": {
         "skills": {
           "architecture": "^1.0.0",
-          "brainstorming": "^1.0.0",
+          "brainstorming": "^1.1.0",
           "clean-code": "^2.0.0",
           "plan-writing": "^1.0.0",
           "systematic-debugging": "^1.0.0"
@@ -262,7 +262,7 @@
           "architecture": "^1.0.0",
           "bash-linux": "^1.1.0",
           "behavioral-modes": "^1.0.0",
-          "brainstorming": "^1.0.0",
+          "brainstorming": "^1.1.0",
           "clean-code": "^2.0.0",
           "context-compression": "^1.1.0",
           "coordinator-mode": "^1.0.0",
@@ -330,7 +330,7 @@
       "path": "agent/product-manager.md",
       "requires": {
         "skills": {
-          "brainstorming": "^1.0.0",
+          "brainstorming": "^1.1.0",
           "clean-code": "^2.0.0",
           "plan-writing": "^1.0.0"
         }
@@ -348,7 +348,7 @@
       "path": "agent/product-owner.md",
       "requires": {
         "skills": {
-          "brainstorming": "^1.0.0",
+          "brainstorming": "^1.1.0",
           "clean-code": "^2.0.0",
           "plan-writing": "^1.0.0"
         }
@@ -367,7 +367,7 @@
       "requires": {
         "skills": {
           "app-builder": "^1.1.0",
-          "brainstorming": "^1.0.0",
+          "brainstorming": "^1.1.0",
           "clean-code": "^2.0.0",
           "plan-writing": "^1.0.0"
         }
@@ -660,7 +660,7 @@
       ],
       "path": "skills/brainstorming/SKILL.md",
       "scripts": [],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "cicd-architecture": {
       "allowedTools": [

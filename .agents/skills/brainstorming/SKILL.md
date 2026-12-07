@@ -3,7 +3,7 @@ name: brainstorming
 description: Socratic questioning protocol + user communication. MANDATORY for complex requests, new features, or unclear requirements. Includes progress reporting and error handling.
 when_to_use: "When exploring options before implementation, clarifying requirements, or when the user needs creative problem-solving. Use with /brainstorm workflow."
 allowed-tools: Read, Glob, Grep
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Brainstorming & Communication Protocol
@@ -64,9 +64,10 @@ version: 1.0.0
 
 ```
 1. Parse request → Extract domain, features, scale indicators
-2. Identify decision points → Blocking vs. deferable
-3. Generate questions → Priority: P0 (blocking) > P1 (high-leverage) > P2 (nice-to-have)
-4. Format with trade-offs → What, Why, Options, Default
+2. Check available resources → Inspect existing package.json/deps and OS built-ins (PowerShell, Python stdlib, Node node:*)
+3. Identify decision points → Blocking vs. deferable
+4. Generate questions → Priority: P0 (blocking) > P1 (high-leverage) > P2 (nice-to-have)
+5. Format with trade-offs & footprint → What, Why, Weight (Lightweight/Heavy), Dependencies, Default
 ```
 
 ### Question Format (MANDATORY)
@@ -78,12 +79,12 @@ version: 1.0.0
 
 **Why This Matters:**
 - [Architectural consequence]
-- [Affects: cost/complexity/timeline/scale]
+- [Affects: cost/complexity/timeline/scale/resource footprint]
 
 **Options:**
-| Option | Pros | Cons | Best For |
-|--------|------|------|----------|
-| A | [+] | [-] | [Use case] |
+| Option | Weight | Dependencies | Pros | Cons | Best For |
+|--------|--------|--------------|------|------|----------|
+| A | Lightweight | Native / Existing | [+] | [-] | [Use case] |
 
 **If Not Specified:** [Default + rationale]
 ```
