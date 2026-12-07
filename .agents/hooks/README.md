@@ -97,6 +97,26 @@ agy plugin install ./dist/antigravity-plugin
 agy plugin list
 ```
 
+## Modular global skill plugins (cross-workspace)
+
+To share portable skills across all workspaces without duplicating always-on workspace rules or leaking project memory across repositories:
+
+```bash
+# Preview packs and destination (~/.gemini/config/plugins/)
+node .agents/hooks/sync-global-plugins.mjs --check
+
+# Install modular skill packs globally
+node .agents/hooks/sync-global-plugins.mjs --apply
+# or limit to one pack: --pack core | --pack sre
+```
+
+Both generated packs (`personal-core` and `personal-sre-devops`) exclude `.agents/rules/` and `.agents/memory/`. Memory remains strictly per-workspace in `<workspace>/.agents/memory/MEMORY.md` and is initialized lazily via `/remember`.
+
+### Copying to another machine
+
+- **Via Git (recommended):** Clone the repository branch on the target machine and run `node .agents/hooks/sync-global-plugins.mjs --apply`.
+- **Offline / portable archive:** Run `node .agents/hooks/sync-global-plugins.mjs --export ./dist/global-plugins-bundle`, copy the exported folders into `~/.gemini/config/plugins/` on the new machine, and transfer your machine-local `~/.gemini/GEMINI.md`, `~/.gitignore_global`, and any private local plugins separately.
+
 ## Security boundaries
 
 - No MCP configuration is copied to the home directory without explicit `--apply`.
