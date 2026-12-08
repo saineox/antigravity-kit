@@ -136,6 +136,7 @@ flowchart LR
   W_orchestrate -.-> S_coordinator_mode
   W_plan --> A_project_planner
   W_plan -.-> S_plan_writing
+  W_plan -.-> S_plan_review
   W_plan -.-> S_architecture
   W_preview --> A_frontend_specialist
   W_preview -.-> S_verify_changes
