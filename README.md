@@ -169,8 +169,8 @@ Plugin installation is optional; the repository-native `.agents/` workspace rema
 
 | Component | Count | Purpose |
 | --- | ---: | --- |
-| Agents | 20 | Domain specialist and orchestration role definitions |
-| Skills | 47 | Progressive domain knowledge and executable validation helpers |
+| Agents | 22 | Domain specialist and orchestration role definitions |
+| Skills | 61 | Progressive domain knowledge and executable validation helpers |
 | Workflows | 14 | Repeatable slash-command procedures |
 | Rules | 6 | Workspace-wide routing, safety, design, and coding constraints |
 | Memory topics | 4 required topics plus index | Durable project conventions, decisions, preferences, and feedback |
@@ -215,7 +215,33 @@ Workflows are designed to chain forward cleanly across the full software and inf
 - **Discovery & Architecture:** Start with `/brainstorm` for Socratic exploration, then `/plan` for structured task breakdown with a 10-point `plan-review` critic gate.
 - **Implementation & Coordination:** Use `/create` for new modules, `/enhance` for existing code, or `/coordinate` for parallel multi-agent tasks.
 - **Verification & Bounded Debugging:** Always validate with `/test` and `/verify` before `/deploy`. For production, DevOps, or pipeline incidents where you want diagnosis first, run `/investigate` (strictly read-only with effectiveness % scoring) and then hand off to `/debug` (`max_iterations: 2`) only after approving a solution.
-- **Persistent Memory & Global Sync:** Use `/remember` for per-workspace `.agents/memory/`. To enable `/` slash commands and portable Slim Core / SRE skills across *all* workspaces without workspace rule/memory bloat, run `node .agents/hooks/sync-global-plugins.mjs --apply` (`personal-core`, `personal-sre-devops`, `personal-workflows`).
+- **Persistent Memory & Global Sync:** Use `/remember` for per-workspace `.agents/memory/`. To enable cross-workspace `/` commands and portable Slim Core / SRE skills across *all* repositories without workspace rule/memory bloat, run `node .agents/hooks/sync-global-plugins.mjs --apply --clean-legacy` (`personal-core`, `personal-sre-devops`, and `w-`-prefixed `personal-workflows`).
+
+## Quick Decision Tables (Why & Native vs. Kit)
+
+### 1. Previous Baseline (`2026.8.31`) vs. Current Optimized Kit
+
+| Area | Previous Baseline (`2026.8.31`) | Current Optimized Kit (Recent Changes) | Why It Matters |
+|---|---|---|---|
+| **Baseline Token Footprint** | Monolithic `SKILL.md` / workflow bodies | **Slim Core + on-demand `references/` Tier-2** (`-30.7%` across core files; `-71%` lines in `coordinator-mode`) | Faster turns, lower context bloat, preserves deep references on demand |
+| **Multi-Agent Speed** | Forced `MIN 3 AGENTS` in `/orchestrate`; heavy model everywhere; sequential writes | **4-Tier Engine Selector**: `Direct` (0 subagents) → `invoke_subagent` (`Model: "flash"` reads, `Workspace: "share"` parallel writes) → `run_workflow` (`WORKSPACES`) → `/swarm` | Cuts coordination tax on small/coupled fixes while scaling safely on large tasks |
+| **Diagnostics & Safety** | `/debug` jumped straight to triage + mutation | **Read-only `/investigate` + Effectiveness % scoring** → conditional handoff to `/debug` | Safe root-cause triage & risk ranking before touching code/infra |
+| **Global Cross-Workspace Commands** | Workflows only worked inside `antigravity-kit` | **`personal-workflows` exported as `w-*`** (`/w-plan`, `/w-investigate`, `/w-debug`, `/w-orchestrate`) + `--clean-legacy` | Global `/` commands pop up in every workspace without colliding with Antigravity built-ins |
+| **Planning & Review** | Root plan path conflict; basic checklist | **10-point `plan-review` + hygiene + Adversarial Reality Check** + `.local_plans/plans/{YYYY-MM-DD}/` | Prevents dependency bloat, self-grading bias, and accidental plan commits |
+| **Windows Reliability** | `validate-tool-call.mjs` CLI test failed on Windows paths | Fixed with `pathToFileURL(path.resolve(...)).href` + `.antigravityignore` | `9/9` Antigravity hook tests & `17/17` Python toolkit tests pass on Windows & Linux |
+
+### 2. Antigravity Native Built-In Commands vs. AG Kit Workflows (`/w-*`)
+
+| Command / Surface | Origin | Execution Engine & Cost | Best Used For |
+|---|---|---|---|
+| `/plan` *(built-in)* | Antigravity Native | Native fast planning mode | Quick inline planning outside structured kit gates |
+| **`/w-plan`** *(or `/plan` in repo)* | AG Kit | `project-planner` + `plan-writing` + 10-pt `plan-review` Reality Check | Lightweight-First, non-duplicated implementation plans with explicit verification |
+| **`/w-investigate`** | AG Kit | **Strictly read-only** root-cause triage + **Effectiveness %** matrix | Production, DevOps, and CI/CD pipeline diagnosis before approving `/w-debug` |
+| **`/w-coordinate`** | AG Kit | Coordinator synthesis + `Model: "flash"` readers + `Workspace: "share"` writers | Multi-file bugs/designs needing research synthesis before edits |
+| **`/w-orchestrate`** | AG Kit | Formal Phase 1 approval gate + minimum effective specialists + `security_scan.py` / `lint_runner.py` | Regulated multi-domain SDLC features needing plan approval & exit verification |
+| `/run-workflow` *(built-in)* | Antigravity Native | Python `parallel()`, `pipeline()`, `WORKSPACES` scripts | Bulk `5+` file loops or multi-project automation with typed schemas |
+| `/swarm` / `/teamwork` *(built-in)* | Antigravity Native | Shared board (`swarm`, `post_message`, `swarm_wait`, verifiers) — *Quota Heavy* | Large decoupled vertical slices when explicitly running an autonomous team |
+| `/schedule` / `/compact` / `/browser` | Antigravity Native | Built-in timers/cron, context compaction, Chrome DevTools subagent | Recurring background jobs, freeing context window, live browser QA |
 
 ## Enterprise SRE & Infrastructure Capabilities
 
