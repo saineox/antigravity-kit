@@ -221,27 +221,31 @@ Workflows are designed to chain forward cleanly across the full software and inf
 
 ### 1. Previous Baseline (`2026.8.31`) vs. Current Optimized Kit
 
-| Area | Previous Baseline (`2026.8.31`) | Current Optimized Kit (Recent Changes) | Why It Matters |
+| Area | Previous Baseline (`2026.8.31`) | Current Optimized Kit (Recent Changes) | Winner & Why |
 |---|---|---|---|
-| **Baseline Token Footprint** | Monolithic `SKILL.md` / workflow bodies | **Slim Core + on-demand `references/` Tier-2** (`-30.7%` across core files; `-71%` lines in `coordinator-mode`) | Faster turns, lower context bloat, preserves deep references on demand |
-| **Multi-Agent Speed** | Forced `MIN 3 AGENTS` in `/orchestrate`; heavy model everywhere; sequential writes | **4-Tier Engine Selector**: `Direct` (0 subagents) → `invoke_subagent` (`Model: "flash"` reads, `Workspace: "share"` parallel writes) → `run_workflow` (`WORKSPACES`) → `/swarm` | Cuts coordination tax on small/coupled fixes while scaling safely on large tasks |
-| **Diagnostics & Safety** | `/debug` jumped straight to triage + mutation | **Read-only `/investigate` + Effectiveness % scoring** → conditional handoff to `/debug` | Safe root-cause triage & risk ranking before touching code/infra |
-| **Global Cross-Workspace Commands** | Workflows only worked inside `antigravity-kit` | **`personal-workflows` exported as `w-*`** (`/w-plan`, `/w-investigate`, `/w-debug`, `/w-orchestrate`) + `--clean-legacy` | Global `/` commands pop up in every workspace without colliding with Antigravity built-ins |
-| **Planning & Review** | Root plan path conflict; basic checklist | **10-point `plan-review` + hygiene + Adversarial Reality Check** + `.local_plans/plans/{YYYY-MM-DD}/` | Prevents dependency bloat, self-grading bias, and accidental plan commits |
-| **Windows Reliability** | `validate-tool-call.mjs` CLI test failed on Windows paths | Fixed with `pathToFileURL(path.resolve(...)).href` + `.antigravityignore` | `9/9` Antigravity hook tests & `17/17` Python toolkit tests pass on Windows & Linux |
+| **Baseline Token Footprint** | Monolithic `SKILL.md` / workflow bodies | **Slim Core + on-demand `references/` Tier-2** (`-30.7%` across core files; `-75.6%` lines in `coordinator-mode`) | **⭐ Optimized Kit** — Faster turns, lower context bloat, deep references still loaded on demand |
+| **Multi-Agent Speed** | Forced `MIN 3 AGENTS` in `/orchestrate`; heavy model everywhere; sequential writes | **4-Tier Engine Selector**: `Direct` (0 subagents) → `invoke_subagent` (`Model: "flash"` reads, `Workspace: "share"` parallel writes) → `run_workflow` (`WORKSPACES`) → `/swarm` | **⭐ Optimized Kit** — Eliminates coordination lag on 1–3 coupled files while parallelizing safely on large tasks |
+| **Diagnostics & Safety** | `/debug` jumped straight to triage + mutation | **Read-only `/investigate` + Effectiveness % scoring** → conditional handoff to `/debug` | **⭐ Optimized Kit** — Proves root cause & ranks fix effectiveness before mutating prod/code |
+| **Global Cross-Workspace Commands** | Workflows only worked inside `antigravity-kit` | **`personal-workflows` exported as `w-*`** (`/w-plan`, `/w-investigate`, `/w-debug`, `/w-orchestrate`) + `--clean-legacy` | **⭐ Optimized Kit** — Global `/` commands appear in every workspace without colliding with Antigravity built-ins |
+| **Planning & Review** | Root plan path conflict; basic checklist | **10-point `plan-review` + hygiene + Adversarial Reality Check** + `.local_plans/plans/{YYYY-MM-DD}/` | **⭐ Optimized Kit** — Prevents dependency bloat, self-grading bias, and accidental plan commits |
+| **Windows Reliability** | `validate-tool-call.mjs` CLI test failed on Windows paths | Fixed with `pathToFileURL(path.resolve(...)).href` + `.antigravityignore` | **⭐ Optimized Kit** — `9/9` Antigravity hook tests & `17/17` Python toolkit tests pass cleanly |
+
+> **Verdict (Table 1): ⭐ Current Optimized Kit wins every metric** — ~31–75% smaller core files, verified `0`-error Windows+Linux tests, safer read-only diagnosis, and zero global command collisions.
 
 ### 2. Antigravity Native Built-In Commands vs. AG Kit Workflows (`/w-*`)
 
-| Command / Surface | Origin | Execution Engine & Cost | Best Used For |
-|---|---|---|---|
-| `/plan` *(built-in)* | Antigravity Native | Native fast planning mode | Quick inline planning outside structured kit gates |
-| **`/w-plan`** *(or `/plan` in repo)* | AG Kit | `project-planner` + `plan-writing` + 10-pt `plan-review` Reality Check | Lightweight-First, non-duplicated implementation plans with explicit verification |
-| **`/w-investigate`** | AG Kit | **Strictly read-only** root-cause triage + **Effectiveness %** matrix | Production, DevOps, and CI/CD pipeline diagnosis before approving `/w-debug` |
-| **`/w-coordinate`** | AG Kit | Coordinator synthesis + `Model: "flash"` readers + `Workspace: "share"` writers | Multi-file bugs/designs needing research synthesis before edits |
-| **`/w-orchestrate`** | AG Kit | Formal Phase 1 approval gate + minimum effective specialists + `security_scan.py` / `lint_runner.py` | Regulated multi-domain SDLC features needing plan approval & exit verification |
-| `/run-workflow` *(built-in)* | Antigravity Native | Python `parallel()`, `pipeline()`, `WORKSPACES` scripts | Bulk `5+` file loops or multi-project automation with typed schemas |
-| `/swarm` / `/teamwork` *(built-in)* | Antigravity Native | Shared board (`swarm`, `post_message`, `swarm_wait`, verifiers) — *Quota Heavy* | Large decoupled vertical slices when explicitly running an autonomous team |
-| `/schedule` / `/compact` / `/browser` | Antigravity Native | Built-in timers/cron, context compaction, Chrome DevTools subagent | Recurring background jobs, freeing context window, live browser QA |
+| Command / Surface | Origin | Execution Engine & Cost | Best Used For | Recommended Pick |
+|---|---|---|---|---|
+| `/plan` *(built-in)* | Antigravity Native | Fast inline native planning (no 10-pt critic) | Quick throwaway / casual task breakdown | Casual tasks only |
+| **`/w-plan`** *(or `/plan` in repo)* | AG Kit | `project-planner` + `plan-writing` + 10-pt `plan-review` + Reality Check | Structured feature/infra plans needing lightweight, non-bloated design | **⭐ BEST for Planning** |
+| **`/w-investigate`** | AG Kit | **Strictly read-only** root-cause triage + **Effectiveness %** matrix | Prod, DevOps, or pipeline incidents before changing anything | **⭐ BEST for Diagnosis** |
+| **`/w-coordinate`** | AG Kit | Coordinator synthesis + `Model: "flash"` readers + `Workspace: "share"` writers | Multi-file bugs/features needing fast research synthesis before edits | **⭐ BEST Default Multi-Agent** |
+| **`/w-orchestrate`** | AG Kit | Phase 1 plan approval + minimum effective specialists + `security_scan.py` / `lint_runner.py` | Regulated multi-domain SDLC features needing formal audit/approval | **⭐ BEST for Governed SDLC** |
+| **`/run-workflow`** *(built-in)* | Antigravity Native | Python `parallel()`, `pipeline()`, `WORKSPACES` scripts | Repetitive `5+` file loops or multi-repo automation (`WORKSPACES`) | **⭐ BEST for Bulk / Multi-Repo** |
+| `/swarm` / `/teamwork` *(built-in)* | Antigravity Native | Shared board (`swarm`, `post_message`, `swarm_wait`, verifiers) — *Quota Heavy* | Huge decoupled vertical slices when explicitly running an autonomous team | Heavy team builds only |
+| `/schedule` / `/compact` / `/browser` | Antigravity Native | Cron/timers, context compaction, Chrome DevTools subagent | Recurring background jobs, freeing tokens, live browser UI verification | Built-in utilities |
+
+> **Verdict (Table 2): ⭐ Hybrid AG Kit + Antigravity Native (`Option A` / `/w-*` + `flash` + `Workspace: "share"` + `run_workflow`) is BEST.** Pure native `/swarm`/`/teamwork` burns quota and adds board latency on normal tasks, while pure legacy AG Kit missed `flash`, `share`, and cross-repo `/` commands — combining `/w-*` workflows on top of Antigravity's fast native primitives delivers both structured quality and low latency.
 
 ## Enterprise SRE & Infrastructure Capabilities
 
