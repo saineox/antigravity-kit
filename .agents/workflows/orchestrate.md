@@ -1,7 +1,7 @@
 ---
 name: orchestrate
-description: Coordinate multiple agents for complex tasks requiring multi-domain expertise.
-version: 1.1.0
+description: Right-sized multi-agent SDLC orchestration with planning approval, native parallel isolation, and verification gates.
+version: 1.2.0
 requires_agents: orchestrator
 requires_skills: parallel-agents, coordinator-mode
 artifact_outputs: task-graph, coordination-status, final-synthesis
@@ -11,109 +11,47 @@ artifact_outputs: task-graph, coordination-status, final-synthesis
 
 Task: $ARGUMENTS
 
-## Minimum Agent Requirement
+## 1. Right-Sized Engine & Specialist Gate
 
-**MINIMUM 3 DIFFERENT AGENTS.** Fewer than 3 is delegation, not orchestration. Verify `invoked_agents >= 3` before completing.
+Choose the **minimum effective specialist set** (never spawn idle agents to hit an arbitrary quota; coupled 1–2 file fixes route to a single specialist directly):
 
-### Agent Selection Matrix
-
-| Task | Minimum Agents |
-|------|----------------|
-| Web App | `frontend-specialist`, `backend-specialist`, `test-engineer` |
-| API | `backend-specialist`, `security-auditor`, `test-engineer` |
-| UI/Design | `frontend-specialist`, `seo-specialist`, `performance-optimizer` |
-| Database | `database-architect`, `backend-specialist`, `security-auditor` |
-| Full Stack | `project-planner`, `frontend-specialist`, `backend-specialist`, `devops-engineer` |
-| Infra/SRE | `linux-infra-sre`, `openshift-sre`, `devops-engineer` |
-| Debug | `debugger`, `explorer-agent`, `test-engineer` |
-| Security | `security-auditor`, `penetration-tester`, `devops-engineer` |
+| Domain Scope | Core Specialists (Minimum Effective) |
+|---|---|
+| Web App / API | `backend-specialist`, `frontend-specialist` or `security-auditor`, `test-engineer` |
+| Database + API | `database-architect`, `backend-specialist`, `test-engineer` |
+| Infra / SRE | `linux-infra-sre` or `openshift-sre`, `devops-engineer` |
+| Complex Incident | `debugger`, domain SRE or `test-engineer` |
+| Security Hardening | `security-auditor`, domain specialist, `test-engineer` |
 
 See [ARCHITECTURE.md](../ARCHITECTURE.md) for the live agent inventory and [request-routing.md](../rules/request-routing.md) for domain routing rules.
 
-## Pre-Flight Mode Check
+## 2. Native Execution Optimization (`coordinator-mode` Tiering)
 
-| Mode | Task | Action |
-|------|------|--------|
-| `plan` | Any | Proceed planning-first |
-| `edit` | Simple | Proceed directly |
-| `edit` | Complex | Ask to switch to plan mode |
-| `ask` | Any | Ask to switch to edit/plan mode |
+- **Read-Parallel (`Model: "flash"`):** Run discovery/audit subagents concurrently (`inherit` workspace, fast `flash` model) instead of slow heavy models.
+- **Disjoint Parallel Writes (`Workspace: "share"`):** Concurrent authors are allowed across strictly disjoint files using `Workspace: "share"` (isolated working copies sharing `.git`); sequentialize edits that share a file or manifest (`Foundation -> Core -> Polish`).
+- **Bulk / Multi-Repo Fan-Out (`run_workflow`):** For `5+` independent items or multi-folder `WORKSPACES`, use Python `parallel()` / `pipeline()` with typed schemas instead of chatty multi-agent loops.
+- **Explicit `/swarm` Only:** Reserve shared-board `/swarm` strictly for massive independent builds when requested.
 
-## Strict 2-Phase Orchestration
+## 3. Strict 2-Phase SDLC Flow
 
-### Phase 1: Planning (Sequential — No Parallel Agents)
+### Phase 1: Planning (Sequential)
+1. Invoke `project-planner` (optional `flash` `explorer-agent` lookup).
+2. Save plan to `.local_plans/plans/{YYYY-MM-DD}/{NNN}-{slug}.md` (fallback `{task-slug}.md` in project root).
+3. **Checkpoint:** Report plan path and ask `Approve plan? (Y/N)`. Never mutate files before approval.
 
-1. Invoke `project-planner` (optional `explorer-agent`). No other agents run here.
-2. Save plan to configured workspace/global plan-storage path first (e.g., `.local_plans/plans/{YYYY-MM-DD}/{NNN}-{slug}.md`); fallback `{task-slug}.md` in project root.
-3. **Checkpoint:** Stop, report plan path, ask `Approve plan? (Y/N)`. Never enter Phase 2 without explicit approval.
+### Phase 2: Execution & Domain Tie-Breaker
+1. **Read-Parallel** (`flash`) → **Write-Isolated** (`Workspace: "share"` on disjoint paths, or sequential on shared state) → **Verify-Parallel** (`flash` lint + security + tests).
+2. **Tie-Breaker Authority:** SRE/Infra governs network/boundaries; Backend/Frontend governs layer syntax; `security-auditor` holds veto on auth/secrets.
+3. **Mandatory Context in Briefs:** Goal, Socratic decisions, touched files from prior steps, and active plan path.
 
-### Phase 2: Implementation
-
-Execute in three ordered stages:
-
-1. **Read-Parallel:** Audit/discovery agents run concurrently without mutating files.
-2. **Write-Sequential (File Mutation Exclusivity):** Only ONE agent edits any file per turn. Parallel writes are allowed ONLY across strictly disjoint file sets (Foundation -> Core -> Polish).
-3. **Verify-Parallel:** Lint, security scan, and test agents run concurrently after writes finish.
-
-### Domain Tie-Breaker Protocol
-
-When specialists conflict on a shared interface, the domain authority governs its layer:
-
-- **SRE/Infra:** network routing and security boundaries
-- **Backend/Frontend:** implementation syntax in its layer
-- **`security-auditor`:** veto on unsafe auth or secrets
-- Record every ruling in the Orchestration Report
-
-## Mandatory Context Passing
-
-Every subagent call MUST include:
-
-1. **Original User Request:** Verbatim prompt
-2. **Decisions Made:** Socratic Q&A answers
-3. **Previous Agent Work:** Completed work and touched files
-4. **Current Plan State:** Active plan path and phase
-
-## Mandatory Verification Scripts
+## 4. Verification Scripts & Exit Gate
 
 ```bash
 python .agents/skills/vulnerability-scanner/scripts/security_scan.py .
 python .agents/skills/lint-and-validate/scripts/lint_runner.py .
 ```
 
-## Output Format
-
-```markdown
-## Orchestration Report
-- **Task:** [summary] | **Mode:** [mode] | **Plan:** [path]
-
-### Agents Invoked (MIN 3)
-| # | Agent | Focus | Status |
-|---|-------|-------|--------|
-| 1 | project-planner | Plan | PASS |
-| 2 | backend-specialist | Core | PASS |
-| 3 | test-engineer | Tests | PASS |
-
-### Verification & Rulings
-- **Scripts:** security_scan.py, lint_runner.py
-- **Domain Rulings:** [rulings or None]
-- **Findings:** [1-line per agent]
-
-### Deliverables & Summary
-- [ ] Plan approved | [ ] Implemented | [ ] Verified
-[One-paragraph synthesis]
-```
-
-## Exit Gate
-
-Before marking orchestration complete, verify:
-
-1. `invoked_agents >= 3`
-2. `security_scan.py` and `lint_runner.py` executed
-3. Orchestration Report generated with agents and rulings
-
-If any check fails, invoke missing agents or run scripts first.
-
----
+Before completing, verify: *(1)* plan was approved, *(2)* minimum effective specialists completed cleanly, *(3)* `security_scan.py` & `lint_runner.py` passed, and *(4)* concise Orchestration Report covers agents, domain rulings, and deliverables.
 
 ## Next Step
 
