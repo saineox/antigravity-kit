@@ -1,0 +1,11 @@
+# Keep Antigravity workspace indexing and coordinator context lean
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+__pycache__/
+.pytest_cache/
+.venv/
+*.zip
