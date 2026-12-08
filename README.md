@@ -246,6 +246,16 @@ Workflows are designed to chain forward cleanly across the full software and inf
 
 > **Verdict (Table 2): ⭐ Hybrid AG Kit + Antigravity Native (`/w-*` + `flash` + `Workspace: "share"` + `run_workflow`) is BEST.** Antigravity's built-in `/plan` is omitted because it lacks a `plan-review` critic and Reality Check, and built-in `/swarm`/`/teamwork` burn quota and add board latency on everyday tasks — pairing `/w-*` governance with Antigravity's fast native engines gives 10/10 quality at low latency.
 
+### 3. Coordinator Mode (`/w-coordinate`) vs. Orchestrator Mode (`/w-orchestrate`)
+
+| Decision Factor | Coordinator Mode (`/w-coordinate`) | Orchestrator Mode (`/w-orchestrate`) | Recommended Pick |
+|---|---|---|---|
+| **Core Workflow** | Research (`flash`) → Coordinator Synthesis → Isolated Execution (`share`) → Verify (`flash`) | Phase 1 `/w-plan` + `Approve Y/N` → Phase 2 Read // → Write (`share`) → Verify // + scripts | Depends on governance need |
+| **Human Plan Checkpoint?** | ❌ No (runs straight through once goal is clear) | ✅ **Yes** (pauses after Phase 1 plan for `Y/N` approval) | **`/w-coordinate`** for speed; **`/w-orchestrate`** for control |
+| **Security & Lint Exit Gate** | Relevant verification tests | ✅ Mandatory `security_scan.py` + `lint_runner.py` | **`/w-orchestrate`** for regulated/prod changes |
+| **Conflict Resolution** | Coordinator owns synthesis & `file:line` specs | Explicit **Domain Tie-Breaker** (SRE vs. Backend vs. `security-auditor` veto) | **`/w-orchestrate`** for cross-domain teams |
+| **Best Used For** | Unclear multi-file bugs, rapid research + parallel fixes | New features, API/DB/UI + DevOps architecture, security-sensitive SDLC delivery | *(For `1–3` coupled files, skip both and run directly)* |
+
 ## Enterprise SRE & Infrastructure Capabilities
 
 Alongside full-stack application engineering, AG Kit supports progressive, safety-gated SRE and DevOps workflows:
