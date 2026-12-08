@@ -67,6 +67,12 @@ export const PLUGIN_PACKS = {
       'test',
       'verify'
     ]
+  },
+  domain: {
+    id: 'personal-domain-skills',
+    sourceType: 'all-remaining-skills',
+    description: 'All remaining AG Kit specialist domain skills (backend, frontend, architecture, coordinator-mode, parallel-agents, testing, security, deployment, languages, etc.).',
+    skills: []
   }
 };
 
@@ -129,13 +135,24 @@ export function planPluginSync({
     throw new Error(`Skills directory not found: ${skillsRoot}`);
   }
   const selectedKeys = pack === 'all' ? Object.keys(PLUGIN_PACKS) : [pack];
+  const assignedSkills = new Set([
+    ...PLUGIN_PACKS.core.skills,
+    ...PLUGIN_PACKS.sre.skills
+  ]);
   const packs = selectedKeys.map(key => {
     const spec = PLUGIN_PACKS[key];
     const sourceType = spec.sourceType || 'skills';
     const included = [];
     const exported = [];
     const missing = [];
-    for (const entry of spec.skills) {
+    let entries = spec.skills;
+    if (sourceType === 'all-remaining-skills') {
+      entries = fs.readdirSync(skillsRoot, {withFileTypes: true})
+        .filter(d => d.isDirectory() && !assignedSkills.has(d.name) && fs.existsSync(path.join(skillsRoot, d.name, 'SKILL.md')))
+        .map(d => d.name)
+        .sort();
+    }
+    for (const entry of entries) {
       if (sourceType === 'workflows') {
         const wfFile = path.join(workflowsRoot, `${entry}.md`);
         if (fs.existsSync(wfFile)) {

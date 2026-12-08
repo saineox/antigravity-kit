@@ -88,11 +88,11 @@ test('global plugin sync installs modular skill packs without rules or memory', 
     fs.mkdirSync(path.join(legacySkills, 'old-skill'), {recursive: true});
 
     const plan = planPluginSync({root, target: pluginsDir, pack: 'all', cleanLegacy: true});
-    assert.equal(plan.packs.length, 3);
+    assert.equal(plan.packs.length, 4);
     assert.equal(fs.existsSync(path.join(pluginsDir, 'personal-core')), false);
 
     const written = applyPluginSync(plan);
-    assert.equal(written.length, 3);
+    assert.equal(written.length, 4);
     assert.equal(fs.existsSync(legacySkills), false);
     for (const pack of written) {
       const manifest = JSON.parse(fs.readFileSync(path.join(pack.destination, 'plugin.json'), 'utf8'));
@@ -101,6 +101,10 @@ test('global plugin sync installs modular skill packs without rules or memory', 
       assert.equal(fs.existsSync(path.join(pack.destination, 'rules')), false);
       assert.equal(fs.existsSync(path.join(pack.destination, 'memory')), false);
     }
+
+    assert.ok(fs.existsSync(path.join(pluginsDir, 'personal-domain-skills', 'skills', 'coordinator-mode', 'SKILL.md')));
+    assert.ok(fs.existsSync(path.join(pluginsDir, 'personal-domain-skills', 'skills', 'testing-patterns', 'SKILL.md')));
+    assert.equal(fs.existsSync(path.join(pluginsDir, 'personal-domain-skills', 'skills', 'bash-linux')), false);
 
     const investigateSkill = fs.readFileSync(
       path.join(pluginsDir, 'personal-workflows', 'skills', 'w-investigate', 'SKILL.md'),

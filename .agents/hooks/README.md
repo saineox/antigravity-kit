@@ -107,10 +107,10 @@ node .agents/hooks/sync-global-plugins.mjs --check
 
 # Install modular skill and workflow packs globally (clean-replacing old plugin dirs)
 node .agents/hooks/sync-global-plugins.mjs --apply --clean-legacy
-# options: --pack core | --pack sre | --pack workflows | --workflow-prefix w- (default)
+# options: --pack core | --pack sre | --pack domain | --pack workflows | --workflow-prefix w- (default)
 ```
 
-All generated packs (`personal-core`, `personal-sre-devops`, and `personal-workflows`) exclude `.agents/rules/` and `.agents/memory/`. Exported workflows are prefixed with `w-` (`/w-plan`, `/w-investigate`, `/w-debug`, `/w-orchestrate`, `/w-coordinate`, `/w-brainstorm`, etc.) so they **never collide** with Antigravity built-in commands (`/plan`, `/swarm`, `/teamwork`, `/compact`), while preserving `.agents/workflows/*.md` as the single repo source of truth. Passing `--clean-legacy` removes any stale loose `~/.gemini/config/skills/` directory outside plugins without touching repository files. Memory remains strictly per-workspace in `<workspace>/.agents/memory/MEMORY.md` and is initialized lazily via `/remember`.
+All generated packs (`personal-core`, `personal-sre-devops`, `personal-domain-skills`, and `personal-workflows`) exclude `.agents/rules/` and `.agents/memory/`. Together `core` + `sre` + `domain` export **all** repository skills globally with zero duplicates, while `personal-workflows` exports workflows prefixed with `w-` (`/w-plan`, `/w-investigate`, `/w-debug`, `/w-orchestrate`, `/w-coordinate`, `/w-brainstorm`, etc.) so they **never collide** with Antigravity built-in commands (`/plan`, `/swarm`, `/teamwork`, `/compact`), preserving `.agents/workflows/*.md` as the single repo source of truth. Passing `--clean-legacy` removes any stale loose `~/.gemini/config/skills/` directory outside plugins without touching repository files. Memory remains strictly per-workspace in `<workspace>/.agents/memory/MEMORY.md` and is initialized lazily via `/remember`.
 
 ### Copying to another machine
 
