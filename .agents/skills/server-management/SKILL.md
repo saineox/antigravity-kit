@@ -1,163 +1,112 @@
 ---
 name: server-management
-description: Server management principles and decision-making. Process management, monitoring strategy, and scaling decisions. Teaches thinking, not commands.
-when_to_use: "When managing servers, configuring process managers (PM2), setting up monitoring, or planning scaling strategies."
+description: Server management principles. Process management, monitoring, scaling, and SRE fleet practices.
+when_to_use: "When managing servers, configuring process managers (PM2/systemd), monitoring, scaling, or running fleet operations."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Server Management
 
-> Server management principles for production operations.
-> **Learn to THINK, not memorize commands.**
+> Production server principles. **Learn to THINK, not memorize commands.**
 
 ---
 
-## 1. Process Management Principles
+## 1. Process Management
 
-### Tool Selection
+### Runtime Selection
 
-| Scenario | Tool |
-|----------|------|
-| **Node.js app** | PM2 (clustering, reload) |
-| **Any app** | systemd (Linux native) |
-| **Containers** | Docker/Podman |
-| **Orchestration** | Kubernetes, Docker Swarm |
+- **Node.js:** PM2 (clustering, reload)
+- **Linux native:** `systemd`
+- **Containers:** Docker / Podman
+- **Orchestration:** Kubernetes
 
-### Process Management Goals
+### Core Goals
 
-| Goal | What It Means |
-|------|---------------|
-| **Restart on crash** | Auto-recovery |
-| **Zero-downtime reload** | No service interruption |
-| **Clustering** | Use all CPU cores |
-| **Persistence** | Survive server reboot |
+- Auto-restart on crash
+- Zero-downtime reload
+- Multi-core clustering
+- Survive server reboot
 
 ---
 
-## 2. Monitoring Principles
+## 2. Monitoring & Logs
 
-### What to Monitor
+### Golden Signals
 
-| Category | Key Metrics |
-|----------|-------------|
-| **Availability** | Uptime, health checks |
-| **Performance** | Response time, throughput |
-| **Errors** | Error rate, types |
-| **Resources** | CPU, memory, disk |
+- **Availability:** Uptime, health probes
+- **Performance:** Latency, throughput
+- **Errors:** Rate and failure classes
+- **Resources:** CPU, memory, disk, inodes
 
-### Alert Severity Strategy
+### Alerts & Logs
 
-| Level | Response |
-|-------|----------|
-| **Critical** | Immediate action |
-| **Warning** | Investigate soon |
-| **Info** | Review daily |
-
-### Monitoring Tool Selection
-
-| Need | Options |
-|------|---------|
-| Simple/Free | PM2 metrics, htop |
-| Full observability | Grafana, Datadog |
-| Error tracking | Sentry |
-| Uptime | UptimeRobot, Pingdom |
+- **Severity:** Critical (immediate), Warning (soon), Info (daily)
+- **Logs:** Rotate (`logrotate`), structured JSON, proper levels, zero secrets
 
 ---
 
-## 3. Log Management Principles
+## 3. Scaling & Health Checks
 
-### Log Strategy
+### Scaling Triggers
 
-| Log Type | Purpose |
-|----------|---------|
-| **Application logs** | Debug, audit |
-| **Access logs** | Traffic analysis |
-| **Error logs** | Issue detection |
+- **High CPU** → Horizontal scale (add instances)
+- **High Memory** → Fix leaks first, then vertical scale
+- **Slow Response** → Profile before scaling
+- **Traffic Spikes** → Auto-scaling
 
-### Log Principles
+### Health Probes
 
-1. **Rotate logs** to prevent disk fill
-2. **Structured logging** (JSON) for parsing
-3. **Appropriate levels** (error/warn/info/debug)
-4. **No sensitive data** in logs
+- **Shallow:** HTTP 200 liveness
+- **Deep:** DB + critical dependency readiness
 
 ---
 
-## 4. Scaling Decisions
+## 4. Production SRE & Fleet Operations
 
-### When to Scale
-
-| Symptom | Solution |
-|---------|----------|
-| High CPU | Add instances (horizontal) |
-| High memory | Increase RAM or fix leak |
-| Slow response | Profile first, then scale |
-| Traffic spikes | Auto-scaling |
-
-### Scaling Strategy
-
-| Type | When to Use |
-|------|-------------|
-| **Vertical** | Quick fix, single instance |
-| **Horizontal** | Sustainable, distributed |
-| **Auto** | Variable traffic |
+1. **Kernel `boot_id` Reboot Confirmation:**
+   Verify `/proc/sys/kernel/random/boot_id` changed (`NEW != ORIG`), never TCP/SSH reconnects alone.
+2. **Elevated Dual-Probe Socket Inspection:**
+   Use `sudo ss -tanp` (names hidden without root/`CAP_NET_ADMIN`) + fallback port probing for root/eBPF daemons.
+3. **Dual-Profile Pre/Post-Migration Audits:**
+   Mark target-hypervisor agents (e.g., `qemu-guest-agent`) `[N/A]` pre-migration and `MANDATORY` post-migration.
+4. **Per-Endpoint Sliding-Window Throttling:**
+   Cap in-flight tasks per API, hypervisor, or bastion to avoid rate limits and resets.
+5. **On-the-Fly Session Health Guards:**
+   Probe and re-establish stale sockets/sessions dynamically before critical ops.
 
 ---
 
-## 5. Health Check Principles
+## 5. Security & Triage
 
-### What Constitutes Healthy
+### Security Baseline
 
-| Check | Meaning |
-|-------|---------|
-| **HTTP 200** | Service responding |
-| **Database connected** | Data accessible |
-| **Dependencies OK** | External services reachable |
-| **Resources OK** | CPU/memory not exhausted |
+- Key-only SSH (no password auth)
+- Minimal open firewall ports
+- Regular security patching
+- Secrets in env/vault, audit logging enabled
 
-### Health Check Implementation
+### Triage Order
 
-- Simple: Just return 200
-- Deep: Check all dependencies
-- Choose based on load balancer needs
-
----
-
-## 6. Security Principles
-
-| Area | Principle |
-|------|-----------|
-| **Access** | SSH keys only, no passwords |
-| **Firewall** | Only needed ports open |
-| **Updates** | Regular security patches |
-| **Secrets** | Environment vars, not files |
-| **Audit** | Log access and changes |
+1. Process state
+2. Error logs
+3. Disk / RAM / CPU
+4. Network / ports / DNS
+5. DB & upstream dependencies
 
 ---
 
-## 7. Troubleshooting Priority
+## 6. Anti-Patterns
 
-When something's wrong:
-
-1. **Check if running** (process status)
-2. **Check logs** (error messages)
-3. **Check resources** (disk, memory, CPU)
-4. **Check network** (ports, DNS)
-5. **Check dependencies** (database, APIs)
-
----
-
-## 8. Anti-Patterns
-
-| ❌ Don't | ✅ Do |
-|----------|-------|
-| Run as root | Use non-root user |
-| Ignore logs | Set up log rotation |
-| Skip monitoring | Monitor from day one |
-| Manual restarts | Auto-restart config |
-| No backups | Regular backup schedule |
+| Don't | Do |
+|---|---|
+| Run as root | Non-root service user |
+| Ignore log growth | Enforce `logrotate` |
+| Skip monitoring | Instrument day one |
+| Manual restarts | Auto-restart supervisor |
+| Trust TCP reboot | Verify kernel `boot_id` |
+| Skip backups | Automate & test restores |
 
 ---
 
-> **Remember:** A well-managed server is boring. That's the goal.
+> **Remember:** A well-managed server is boring. That is the goal.

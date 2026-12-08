@@ -1,243 +1,159 @@
 ---
 name: deployment-procedures
-description: Production deployment principles and decision-making. Safe deployment workflows, rollback strategies, and verification. Teaches thinking, not scripts.
-when_to_use: "When deploying to production, planning rollback strategies, or setting up CI/CD pipelines. Use with /deploy workflow."
+description: Production deployment principles. Safe workflows, rollbacks, sandbox promotion, and post-incident codification.
+when_to_use: "When deploying to production, promoting sandbox artifacts, planning rollbacks, or setting up CI/CD. Use with /deploy workflow."
 allowed-tools: Read, Glob, Grep, Bash
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Deployment Procedures
 
-> Deployment principles and decision-making for safe production releases.
-> **Learn to THINK, not memorize scripts.**
+> Safe production release principles.
+> **Understand WHY, then adapt to your platform.**
 
 ---
 
-## ⚠️ How to Use This Skill
+## 1. Platform & Rollback Map
 
-This skill teaches **deployment principles**, not bash scripts to copy.
-
-- Every deployment is unique
-- Understand the WHY behind each step
-- Adapt procedures to your platform
-
----
-
-## 1. Platform Selection
-
-### Decision Tree
-
-```
-What are you deploying?
-│
-├── Static site / JAMstack
-│   └── Vercel, Netlify, Cloudflare Pages
-│
-├── Simple web app
-│   ├── Managed → Railway, Render, Fly.io
-│   └── Control → VPS + PM2/Docker
-│
-├── Microservices
-│   └── Container orchestration
-│
-└── Serverless
-    └── Edge functions, Lambda
-```
-
-### Each Platform Has Different Procedures
-
-| Platform | Deployment Method |
-|----------|------------------|
-| **Vercel/Netlify** | Git push, auto-deploy |
-| **Railway/Render** | Git push or CLI |
-| **VPS + PM2** | SSH + manual steps |
-| **Docker** | Image push + orchestration |
-| **Kubernetes** | kubectl apply |
+| Platform | Deploy | Rollback |
+|---|---|---|
+| **Static** (Vercel, Netlify) | Git push auto-deploy | Redeploy prior commit |
+| **Managed** (Railway, Render) | Git push or CLI | Dashboard rollback |
+| **VPS / Linux** (PM2, systemd) | Promote + reload | Restore backup + restart |
+| **Containers** (Docker/Podman) | Push immutable tag | Deploy prior tag |
+| **Kubernetes / OpenShift** | `kubectl`/`oc` apply | `kubectl rollout undo` |
 
 ---
 
-## 2. Pre-Deployment Principles
+## 2. Pre-Deployment Verification
 
-### The 4 Verification Categories
+### Core Gates
 
-| Category | What to Check |
-|----------|--------------|
-| **Code Quality** | Tests passing, linting clean, reviewed |
-| **Build** | Production build works, no warnings |
-| **Environment** | Env vars set, secrets current |
-| **Safety** | Backup done, rollback plan ready |
-
-### Pre-Deployment Checklist
-
-- [ ] All tests passing
-- [ ] Code reviewed and approved
-- [ ] Production build successful
-- [ ] Environment variables verified
-- [ ] Database migrations ready (if any)
-- [ ] Rollback plan documented
-- [ ] Team notified
-- [ ] Monitoring ready
+- **Code Quality:** Tests pass, lint clean, peer-reviewed
+- **Build:** Clean production build, zero blocking warnings
+- **Environment:** Env vars, secrets, DB migrations verified
+- **Safety:** Backup taken, rollback documented, team notified
 
 ---
 
-## 3. Deployment Workflow Principles
-
-### The 5-Phase Process
+## 3. The 5-Phase Process
 
 ```
 1. PREPARE
-   └── Verify code, build, env vars
-
+   └── Verify tests, build, migrations, env vars
 2. BACKUP
-   └── Save current state before changing
-
+   └── Snapshot current state before mutating
 3. DEPLOY
-   └── Execute with monitoring open
-
+   └── Execute while watching logs & metrics
 4. VERIFY
-   └── Health check, logs, key flows
-
+   └── Check health, error logs, key flows, latency
 5. CONFIRM or ROLLBACK
-   └── All good? Confirm. Issues? Rollback.
+   └── Hold steady or rollback immediately
 ```
-
-### Phase Principles
-
-| Phase | Principle |
-|-------|-----------|
-| **Prepare** | Never deploy untested code |
-| **Backup** | Can't rollback without backup |
-| **Deploy** | Watch it happen, don't walk away |
-| **Verify** | Trust but verify |
-| **Confirm** | Have rollback trigger ready |
-
----
-
-## 4. Post-Deployment Verification
-
-### What to Verify
-
-| Check | Why |
-|-------|-----|
-| **Health endpoint** | Service is running |
-| **Error logs** | No new errors |
-| **Key user flows** | Critical features work |
-| **Performance** | Response times acceptable |
 
 ### Verification Window
 
-- **First 5 minutes**: Active monitoring
-- **15 minutes**: Confirm stable
-- **1 hour**: Final verification
-- **Next day**: Review metrics
+- **0–5 min:** Active log & health-endpoint watch
+- **15 min:** Confirm stability under live traffic
+- **1 hr:** Final latency & error-rate check
+- **Next day:** Review baseline trends
 
 ---
 
-## 5. Rollback Principles
+## 4. "Verify Twice" Sandbox → Production Promotion
 
-### When to Rollback
-
-| Symptom | Action |
-|---------|--------|
-| Service down | Rollback immediately |
-| Critical errors | Rollback |
-| Performance >50% degraded | Consider rollback |
-| Minor issues | Fix forward if quick |
-
-### Rollback Strategy by Platform
-
-| Platform | Rollback Method |
-|----------|----------------|
-| **Vercel/Netlify** | Redeploy previous commit |
-| **Railway/Render** | Rollback in dashboard |
-| **VPS + PM2** | Restore backup, restart |
-| **Docker** | Previous image tag |
-| **K8s** | kubectl rollout undo |
-
-### Rollback Principles
-
-1. **Speed over perfection**: Rollback first, debug later
-2. **Don't compound errors**: One rollback, not multiple changes
-3. **Communicate**: Tell team what happened
-4. **Post-mortem**: Understand why after stable
+1. **Timestamped Backup:**
+   Save active production artifact as `<name>.bak_<yyyyMMdd-HHmmss>`.
+2. **Promote + LF Normalize:**
+   Copy verified sandbox artifact and normalize to Unix LF (`\n`).
+3. **Static Syntax / Schema Gate:**
+   Validate the *promoted production path* (`bash -n`, linter, parser).
+4. **Re-Run Verification Suite:**
+   Execute automated checks against the production artifact before closing.
 
 ---
 
-## 6. Zero-Downtime Deployment
+## 5. Zero-Downtime Strategies
 
-### Strategies
-
-| Strategy | How It Works |
-|----------|--------------|
-| **Rolling** | Replace instances one by one |
-| **Blue-Green** | Switch traffic between environments |
-| **Canary** | Gradual traffic shift |
-
-### Selection Principles
-
-| Scenario | Strategy |
-|----------|----------|
-| Standard release | Rolling |
-| High-risk change | Blue-green (easy rollback) |
-| Need validation | Canary (test with real traffic) |
+- **Rolling:**
+  Replace instances one by one (standard releases)
+- **Blue-Green:**
+  Switch traffic between twin envs (instant rollback)
+- **Canary:**
+  Gradual traffic shift (live validation first)
 
 ---
 
-## 7. Emergency Procedures
+## 6. Rollback Principles
 
-### Service Down Priority
+### Triggers
 
-1. **Assess**: What's the symptom?
-2. **Quick fix**: Restart if unclear
-3. **Rollback**: If restart doesn't help
-4. **Investigate**: After stable
+- **Immediate rollback:** Service down, critical errors, or `> 50%` performance drop
+- **Fix forward:** Trivial, isolated minor issues only
 
-### Investigation Order
+### Execution Rules
 
-| Check | Common Issues |
-|-------|--------------|
-| **Logs** | Errors, exceptions |
-| **Resources** | Disk full, memory |
-| **Network** | DNS, firewall |
-| **Dependencies** | Database, APIs |
+1. **Speed over perfection:** Rollback first, debug later
+2. **Never compound errors:** One clean rollback, not ad-hoc patches
+3. **Communicate:** Notify stakeholders immediately
+4. **Post-mortem:** Analyze root cause once stable
 
 ---
 
-## 8. Anti-Patterns
+## 7. Emergency Triage Priority
 
-| ❌ Don't | ✅ Do |
-|----------|-------|
-| Deploy on Friday | Deploy early in week |
-| Rush deployment | Follow the process |
-| Skip staging | Always test first |
-| Deploy without backup | Backup before deploy |
-| Walk away after deploy | Monitor for 15+ min |
-| Multiple changes at once | One change at a time |
-
----
-
-## 9. Decision Checklist
-
-Before deploying:
-
-- [ ] **Platform-appropriate procedure?**
-- [ ] **Backup strategy ready?**
-- [ ] **Rollback plan documented?**
-- [ ] **Monitoring configured?**
-- [ ] **Team notified?**
-- [ ] **Time to monitor after?**
+1. **Assess** user symptom and blast radius
+2. **Stabilize** via restart (if transient) or rollback
+3. **Investigate in order:**
+   - Error logs & exceptions
+   - Resources (disk, RAM, CPU)
+   - Network (DNS, ports, firewall)
+   - Dependencies (DB, upstream APIs)
 
 ---
 
-## 10. Best Practices
+## 8. "Standards Permanence" (Post-Incident Codification)
 
-1. **Small, frequent deploys** over big releases
-2. **Feature flags** for risky changes
-3. **Automate** repetitive steps
-4. **Document** every deployment
-5. **Review** what went wrong after issues
-6. **Test rollback** before you need it
+Codify every non-trivial outage or platform trap permanently in docs, skills, or memory:
+
+- **The Trap:**
+  What failed and its symptom
+- **The Reality:**
+  Underlying OS, protocol, or runtime constraint
+- **The Mandate:**
+  Enforceable rule or check preventing recurrence
 
 ---
 
-> **Remember:** Every deployment is a risk. Minimize risk through preparation, not speed.
+## 9. Anti-Patterns
+
+| Don't | Do |
+|---|---|
+| Deploy late Friday | Ship early in week |
+| Skip staging or backup | Test staging & snapshot prod |
+| Walk away after deploy | Monitor 15+ minutes |
+| Bundle risky changes | Small, feature-flagged releases |
+| Leave rollback untested | Test rollback before incidents |
+
+---
+
+## 10. Decision Checklist
+
+- [ ] Platform-appropriate deploy & rollback ready?
+- [ ] Timestamped backup taken?
+- [ ] LF normalization + static syntax gate passed?
+- [ ] Monitoring open & team notified?
+- [ ] Post-incident lessons codified permanently?
+
+---
+
+## 11. Core Release Habits
+
+- Small, frequent deploys over massive releases
+- Feature flags for risky behavior changes
+- Automate repeatable release & check steps
+- Test rollback drills before incidents happen
+
+---
+
+> **Remember:** Minimize release risk through preparation, double verification, and permanent standards.
