@@ -10,4 +10,4 @@ Use the packaged AG Kit components as follows:
 6. The bundled MCP file is an example only. Never activate placeholder credentials.
 7. The bundled `PreToolUse` hook blocks only clearly destructive root-disk operations and does not replace Antigravity's native permission controls.
 
-Prefer the `orchestrate` or `coordinate` command for complex multi-domain work. Use at least three independent specialists only when their tasks can be separated cleanly, then synthesize and verify the result.
+Prefer `/investigate` for read-only root-cause triage before fixes, and use `orchestrate` or `coordinate` for multi-domain work — choosing the lightest effective specialist tier (`1-3` experts) and synthesizing before parallel edits. Reference agents as plain text without `@` prefixes.
