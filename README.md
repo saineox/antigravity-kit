@@ -236,16 +236,15 @@ Workflows are designed to chain forward cleanly across the full software and inf
 
 | Command / Surface | Origin | Execution Engine & Cost | Best Used For | Recommended Pick |
 |---|---|---|---|---|
-| `/plan` *(built-in)* | Antigravity Native | Fast inline native planning (no 10-pt critic) | Quick throwaway / casual task breakdown | Casual tasks only |
-| **`/w-plan`** *(or `/plan` in repo)* | AG Kit | `project-planner` + `plan-writing` + 10-pt `plan-review` + Reality Check | Structured feature/infra plans needing lightweight, non-bloated design | **⭐ BEST for Planning** |
+| **`/w-plan`** *(or `/plan` in repo)* | AG Kit | `project-planner` + `plan-writing` + 10-pt `plan-review` + Reality Check *(built-in `/plan` excluded — lacks reviewer)* | All structured implementation planning | **⭐ BEST (Only Plan Command)** |
 | **`/w-investigate`** | AG Kit | **Strictly read-only** root-cause triage + **Effectiveness %** matrix | Prod, DevOps, or pipeline incidents before changing anything | **⭐ BEST for Diagnosis** |
-| **`/w-coordinate`** | AG Kit | Coordinator synthesis + `Model: "flash"` readers + `Workspace: "share"` writers | Multi-file bugs/features needing fast research synthesis before edits | **⭐ BEST Default Multi-Agent** |
-| **`/w-orchestrate`** | AG Kit | Phase 1 plan approval + minimum effective specialists + `security_scan.py` / `lint_runner.py` | Regulated multi-domain SDLC features needing formal audit/approval | **⭐ BEST for Governed SDLC** |
+| **`/w-coordinate`** | AG Kit | Research synthesis + `Model: "flash"` readers + `Workspace: "share"` writers *(no plan pause)* | Multi-file bugs/refactors needing fast research synthesis before edits | **⭐ BEST for Fast Execution** |
+| **`/w-orchestrate`** | AG Kit | Phase 1 `/w-plan` + `Approve Y/N` gate + minimum specialists + `security_scan.py` / `lint_runner.py` | New features / multi-domain architecture needing reviewed plan + security/lint audit | **⭐ BEST for Governed SDLC** |
 | **`/run-workflow`** *(built-in)* | Antigravity Native | Python `parallel()`, `pipeline()`, `WORKSPACES` scripts | Repetitive `5+` file loops or multi-repo automation (`WORKSPACES`) | **⭐ BEST for Bulk / Multi-Repo** |
 | `/swarm` / `/teamwork` *(built-in)* | Antigravity Native | Shared board (`swarm`, `post_message`, `swarm_wait`, verifiers) — *Quota Heavy* | Huge decoupled vertical slices when explicitly running an autonomous team | Heavy team builds only |
 | `/schedule` / `/compact` / `/browser` | Antigravity Native | Cron/timers, context compaction, Chrome DevTools subagent | Recurring background jobs, freeing tokens, live browser UI verification | Built-in utilities |
 
-> **Verdict (Table 2): ⭐ Hybrid AG Kit + Antigravity Native (`Option A` / `/w-*` + `flash` + `Workspace: "share"` + `run_workflow`) is BEST.** Pure native `/swarm`/`/teamwork` burns quota and adds board latency on normal tasks, while pure legacy AG Kit missed `flash`, `share`, and cross-repo `/` commands — combining `/w-*` workflows on top of Antigravity's fast native primitives delivers both structured quality and low latency.
+> **Verdict (Table 2): ⭐ Hybrid AG Kit + Antigravity Native (`/w-*` + `flash` + `Workspace: "share"` + `run_workflow`) is BEST.** Antigravity's built-in `/plan` is omitted because it lacks a `plan-review` critic and Reality Check, and built-in `/swarm`/`/teamwork` burn quota and add board latency on everyday tasks — pairing `/w-*` governance with Antigravity's fast native engines gives 10/10 quality at low latency.
 
 ## Enterprise SRE & Infrastructure Capabilities
 
