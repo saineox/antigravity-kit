@@ -3,161 +3,108 @@ name: plan-writing
 description: Structured task planning with clear breakdowns, dependencies, and verification criteria. Use when implementing features, refactoring, or any multi-step work.
 when_to_use: "When creating structured task plans, breaking down features into tasks, or defining verification criteria. Use with /plan workflow."
 allowed-tools: Read, Glob, Grep
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Plan Writing
 
-> Source: obra/superpowers
+> Concise, actionable, verifiable task plans. **NO fixed templates — tailor each plan.**
 
-## Overview
-This skill provides a framework for breaking down work into clear, actionable tasks with verification criteria.
+---
 
-## Task Breakdown Principles
+## 1. Task Breakdown Rules
 
-### 1. Small, Focused Tasks
-- Each task should take 2-5 minutes
+### Small, Focused Tasks
+
+- 5–10 actionable tasks max (2–5 min each)
 - One clear outcome per task
-- Independently verifiable
+- Split any plan longer than 1 page
 
-### 2. Clear Verification
-- How do you know it's done?
-- What can you check/test?
-- What's the expected output?
+### Clear Verification
 
-### 3. Logical Ordering
-- Dependencies identified
-- Parallel work where possible
-- Critical path highlighted
-- **Phase X: Verification is always LAST**
+- Define exact proof (command, status code, UI check)
+- Never write vague checks ("verify it works")
 
-### 4. Dynamic Naming in Project Root
-- Plan files are saved as `{task-slug}.md` in the PROJECT ROOT
-- Name derived from task (e.g., "add auth" → `auth-feature.md`)
-- **NEVER** inside `.agents/`, `docs/`, or temp folders
+### Logical Ordering
 
-## Planning Principles (NOT Templates!)
+- Identify dependencies and parallel tracks
+- Highlight the critical path
+- **Verification is always LAST**
 
-> 🔴 **NO fixed templates. Each plan is UNIQUE to the task.**
+### Plan File Path & Dynamic Naming
 
-### Principle 1: Keep It SHORT
-
-| ❌ Wrong | ✅ Right |
-|----------|----------|
-| 50 tasks with sub-sub-tasks | 5-10 clear tasks max |
-| Every micro-step listed | Only actionable items |
-| Verbose descriptions | One-line per task |
-
-> **Rule:** If plan is longer than 1 page, it's too long. Simplify.
+- Honor workspace/global plan-storage rules **first** (e.g., `.local_plans/plans/{YYYY-MM-DD}/{NNN}-{slug}.md`)
+- Fall back to `{task-slug}.md` in the **project root** when no dedicated rule is configured
+- **NEVER** store plans inside `.agents/` or `/tmp`
 
 ---
 
-### Principle 2: Be SPECIFIC, Not Generic
+## 2. Six Planning Principles
 
-| ❌ Wrong | ✅ Right |
-|----------|----------|
-| "Set up project" | "Run `npx create-next-app`" |
-| "Add authentication" | "Install next-auth, create `/api/auth/[...nextauth].ts`" |
-| "Style the UI" | "Add Tailwind classes to `Header.tsx`" |
-
-> **Rule:** Each task should have a clear, verifiable outcome.
-
----
-
-### Principle 3: Dynamic Content Based on Project Type
-
-**For NEW PROJECT:**
-- What tech stack? (decide first)
-- What's the MVP? (minimal features)
-- What's the file structure?
-
-**For FEATURE ADDITION:**
-- Which files are affected?
-- What dependencies needed?
-- How to verify it works?
-
-**For BUG FIX:**
-- What's the root cause?
-- What file/line to change?
-- How to test the fix?
+1. **Keep It Short:** One concise line per task; skip micro-steps.
+2. **Be Specific:** Name exact files, symbols, and commands.
+3. **Adapt by Work Type:**
+   - **New Project:** Tech stack → MVP → file layout
+   - **Feature:** Affected files → dependencies → verification
+   - **Bug Fix:** Root cause → file/line change → regression test
+4. **Project-Specific Scripts Only:**
+   - Frontend: `ux_audit.py`, `accessibility_checker.py`
+   - Backend: `api_validator.py`, `security_scan.py`
+   - Mobile: `mobile_audit.py`
+   - Database: `schema_validator.py`
+   - Only include scripts matching touched layers
+5. **Simple Empirical Verification:**
+   - Direct checks (`curl localhost:3000/health` → `200`, `npm test` passes)
+6. **Native-First & Zero Duplicate Dependencies:**
+   - Reuse OS/runtime built-ins (PowerShell, Python stdlib, Node `node:*`) first
+   - Reuse existing repo packages; never add duplicate libraries
+   - Declare **Resource Profile:** `Lightweight` | `Moderate` | `Heavy`
 
 ---
 
-### Principle 4: Scripts Are Project-Specific
+## 3. Plan Hygiene & Portability
 
-> 🔴 **DO NOT copy-paste script commands. Choose based on project type.**
-
-| Project Type | Relevant Scripts |
-|--------------|------------------|
-| Frontend/React | `ux_audit.py`, `accessibility_checker.py` |
-| Backend/API | `api_validator.py`, `security_scan.py` |
-| Mobile | `mobile_audit.py` |
-| Database | `schema_validator.py` |
-| Full-stack | Mix of above based on what you touched |
-
-**Wrong:** Adding all scripts to every plan
-**Right:** Only scripts relevant to THIS task
+- **No Secrets / Internal Topology:** Never embed real tokens, secrets, internal FQDNs, or corporate IPs. Use `<PLACEHOLDER>` or RFC 5737 examples (`192.0.2.10`, `bastion.example.internal`).
+- **NTFS-Safe Filenames:** Avoid `:`, `*`, `?`, `"`, `<`, `>`, `|` in filenames and timestamps (use `2026-10-12_14-05`).
 
 ---
 
-### Principle 5: Verification is Simple
+## 4. Minimal Plan Structure
 
-| ❌ Wrong | ✅ Right |
-|----------|----------|
-| "Verify the component works correctly" | "Run `npm run dev`, click button, see toast" |
-| "Test the API" | "curl localhost:3000/api/users returns 200" |
-| "Check styles" | "Open browser, verify dark mode toggle works" |
-
----
-
-### Principle 6: Native-First & Zero Duplicate Dependencies
-
-- **Reuse OS & Runtime Built-ins First:** Prefer Windows PowerShell, Python stdlib, Node `node:*`, or already-installed dependencies in `package.json` / `pyproject.toml` before introducing external downloads.
-- **Avoid Duplicate Libraries:** Never install a second utility package when an equivalent capability already exists in the repo.
-- **Declare Resource Profile:** State whether the plan is `Lightweight`, `Moderate`, or `Heavy` and note any new external installs.
-
----
-
-## Plan Structure (Flexible, Not Fixed!)
-
-```
+```markdown
 # [Task Name]
 
-**Resource Profile:** Lightweight | Moderate | Heavy (Native / Existing / New Downloads)
+**Resource Profile:** Lightweight | Moderate | Heavy (Native / Existing / New)
 
 ## Goal
-One sentence: What are we building/fixing?
+One sentence: What are we building or fixing?
 
 ## Tasks
-- [ ] Task 1: [Specific action] → Verify: [How to check]
-- [ ] Task 2: [Specific action] → Verify: [How to check]
-- [ ] Task 3: [Specific action] → Verify: [How to check]
+- [ ] Task 1: [Specific action] → Verify: [Exact check]
+- [ ] Task 2: [Specific action] → Verify: [Exact check]
+- [ ] Task 3: [Verification] → Verify: [Expected output]
 
 ## Done When
-- [ ] [Main success criteria]
+- [ ] [Primary acceptance criteria]
 
 ## Notes
-[Any important considerations]
+[Risks, edge cases, or rollback notes]
 ```
 
-> **That's it.** No phases, no sub-sections unless truly needed.
-> Keep it minimal. Add complexity only when required.
+---
+
+## 5. Quick Checklist
+
+- [ ] 1-sentence Goal
+- [ ] ≤10 specific, verifiable tasks
+- [ ] Native-First Resource Profile declared
+- [ ] Secret/FQDN/NTFS filename hygiene verified
+- [ ] Mark `[x]` as tasks complete
 
 ---
 
-## Best Practices (Quick Reference)
-
-1. **Start with goal** - What are we building/fixing?
-2. **Max 10 tasks** - If more, break into multiple plans
-3. **Each task verifiable** - Clear "done" criteria
-4. **Project-specific** - No copy-paste templates
-5. **Update as you go** - Mark `[x]` when complete
-
----
-
-## When to Use
+## 6. When to Use
 
 - New project from scratch
-- Adding a feature
-- Fixing a bug (if complex)
-- Refactoring multiple files
+- Multi-file feature or refactor
+- Complex bug investigation & fix

@@ -1,7 +1,7 @@
 ---
 name: debug
 description: Unified debugging command with progressive layered triage, empirical verification, and a 2-pass circuit breaker.
-version: 1.2.0
+version: 1.3.0
 requires_agents: debugger
 requires_skills: systematic-debugging, verify-changes
 artifact_outputs: root-cause, fix-summary, verification-report, escalation-report
@@ -31,6 +31,7 @@ Before loading deep domain knowledge, classify failure signals from provided log
 | Pod, CrashLoopBackOff, OOMKilled, SCC, RBAC, PVC, Route, ClusterOperator, GPU | OpenShift & Kubernetes | `@openshift-sre` + `openshift-platform` |
 | KVM, libvirt, virsh, QEMU, domain XML, hugepages, Satellite, Capsule, Content View | Linux Virtualization & Satellite | `@linux-infra-sre` + `kvm-linux-virtualization` |
 | PipelineRun, TaskRun, Jenkinsfile, Shared Library, webhook, ArgoCD drift | CI/CD & GitOps | `@devops-engineer` + `cicd-architecture` |
+| SSH, bastion, ProxyCommand, ControlMaster, MaxSessions, sshpass, CRLF, xargs, shell fleet script | SSH / Bastion / Shell Fleet Automation | `@linux-infra-sre` / `@devops-engineer` + `bash-linux` Tier-2 refs |
 
 ---
 
@@ -97,7 +98,7 @@ Never assume a fix works based on code inspection alone. Every fix must be prove
 ## 🔍 Debug: [Issue Title]
 
 ### 1. Triage & Classification
-- **Domain:** [Application | Backend/DB | OpenShift/K8s | Virtualization | CI/CD]
+- **Domain:** [Application | Backend/DB | OpenShift/K8s | Virtualization | CI/CD | SSH/Shell Automation]
 - **Target Specialist:** `@[agent-name]`
 - **Signal Summary:** [Key signals matched]
 

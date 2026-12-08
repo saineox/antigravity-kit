@@ -1,9 +1,9 @@
 ---
 name: plan
 description: Create project plan using project-planner agent. No code writing - only plan file generation.
-version: 1.0.0
+version: 1.1.0
 requires_agents: project-planner
-requires_skills: plan-writing, architecture
+requires_skills: plan-writing, plan-review, architecture
 artifact_outputs: implementation-plan
 ---
 
@@ -11,91 +11,52 @@ artifact_outputs: implementation-plan
 
 $ARGUMENTS
 
----
+## Critical Rules
 
-## 🔴 CRITICAL RULES
-
-1. **NO CODE WRITING** - This command creates plan file only
-2. **Use project-planner agent** - NOT AG Kit Agent's native Plan mode
-3. **Socratic Gate** - Ask clarifying questions before planning
-4. **Dynamic Naming** - Plan file named based on task
-
----
+1. **NO CODE WRITING** — Plan file only.
+2. **Use `project-planner`** — Run Phase -1 (Context Check) and Phase 0 (Socratic Gate).
+3. **Plan Path** — Configured plan-storage path first (`.local_plans/plans/{YYYY-MM-DD}/{NNN}-{slug}.md`), fallback `{task-slug}.md` in project root.
+4. **Critic Gate (`plan-review`)** — Run 10-point checklist, Adversarial Reality Check, and Resource Profile (`Lightweight | Moderate | Heavy`) before presenting.
 
 ## Task
 
-Use the `project-planner` agent with this context:
+Invoke `project-planner` with:
 
-```
+```text
 CONTEXT:
-- User Request: $ARGUMENTS
+- Request: $ARGUMENTS
 - Mode: PLANNING ONLY (no code)
-- Output: {task-slug}.md in project root (dynamic naming)
+- Path: Configured plan-storage path first (fallback: {task-slug}.md)
 
-NAMING RULES:
-1. Extract 2-3 key words from request
-2. Lowercase, hyphen-separated
-3. Max 30 characters
-4. Example: "e-commerce cart" → ecommerce-cart.md
-
-RULES:
-1. Follow project-planner.md Phase -1 (Context Check)
-2. Follow project-planner.md Phase 0 (Socratic Gate)
-3. Create {slug}.md with task breakdown
-4. DO NOT write any code files
-5. REPORT the exact file name created
+STEPS:
+1. Phase -1 (Context Check) & Phase 0 (Socratic Gate)
+2. Author plan via `plan-writing` (tasks, agents, Phase X checks)
+3. Audit via `plan-review` (10-point + Reality Check + Resource Profile)
+4. Resolve Critic gaps, save plan, report exact path
 ```
-
----
 
 ## Expected Output
 
 | Deliverable | Location |
 |-------------|----------|
-| Project Plan | `{task-slug}.md` in project root |
-| Task Breakdown | Inside plan file |
-| Agent Assignments | Inside plan file |
-| Verification Checklist | Phase X in plan file |
-
----
+| Plan File | Configured path or `{task-slug}.md` |
+| Tasks & Agents | Inside plan |
+| Critic & Profile | Inside plan |
+| Verification | Phase X in plan |
 
 ## After Planning
 
-Tell user:
-```
-[OK] Plan created: {slug}.md in project root
+Report path and wait for approval:
+
+```text
+[OK] Plan reviewed & saved: <plan-path>
+Resource Profile: <Lightweight | Moderate | Heavy>
 
 Next steps:
-- Review the plan
-- Run `/create` to start implementation
-- Or modify plan manually
+- Approve to implement
+- Or request revisions
 ```
 
----
+## Next Step
 
-## Naming Examples
-
-| Request | Plan File |
-|---------|-----------|
-| `/plan e-commerce site with cart` | `ecommerce-cart.md` |
-| `/plan mobile app for fitness` | `fitness-app.md` |
-| `/plan add dark mode feature` | `dark-mode.md` |
-| `/plan fix authentication bug` | `auth-fix.md` |
-| `/plan SaaS dashboard` | `saas-dashboard.md` |
-
----
-
-## Usage
-
-```
-/plan e-commerce site with cart
-/plan mobile app for fitness tracking
-/plan SaaS dashboard with analytics
-```
-
----
-
-## 🔗 Next Step
-
-After the plan is reviewed and approved:
-→ Run `/create` (or `/orchestrate` for multi-agent execution) to implement the approved plan.
+After approval, run `/create` or `/orchestrate`.

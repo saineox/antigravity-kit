@@ -1,7 +1,7 @@
 ---
 name: investigate
 description: Read-only root-cause investigation workflow for production, DevOps, pipeline, and code incidents with effectiveness % solution scoring and conditional handoff to /debug.
-version: 1.0.0
+version: 1.1.0
 requires_agents: debugger
 requires_skills: systematic-debugging
 artifact_outputs: investigation-report
@@ -40,6 +40,7 @@ Classify the failure signal before loading deep references:
 | Pod, CrashLoopBackOff, OOMKilled, SCC, RBAC, PVC, Route, ClusterOperator, GPU | OpenShift & Kubernetes | `@openshift-sre` + `openshift-platform` |
 | KVM, libvirt, virsh, QEMU, domain XML, hugepages, Satellite, Capsule, Content View | Linux Virtualization & Satellite | `@linux-infra-sre` + `kvm-linux-virtualization` |
 | PipelineRun, TaskRun, Jenkinsfile, Shared Library, webhook, ArgoCD drift, registry | CI/CD & GitOps | `@devops-engineer` + `cicd-architecture` |
+| SSH, bastion, ProxyCommand, ControlMaster, MaxSessions, sshpass, CRLF, xargs, shell fleet script | SSH / Bastion / Shell Fleet Automation | `@linux-infra-sre` / `@devops-engineer` + `bash-linux` Tier-2 refs |
 
 **DevOps / Production / Pipeline Evidence Checklist:**
 1. Exact failing stage, pod/container, exit code, or HTTP status.
@@ -69,7 +70,7 @@ Score every viable remediation option before touching anything:
 ## 🔎 Investigation: [Incident / Pipeline / Issue Title]
 
 ### 1. Triage & Scope (Read-Only)
-- **Domain:** [Application | Backend/DB | OpenShift/K8s | Virtualization | CI/CD & GitOps]
+- **Domain:** [Application | Backend/DB | OpenShift/K8s | Virtualization | CI/CD & GitOps | SSH/Shell Automation]
 - **Specialist Applied:** `@[agent-name]`
 - **Mode:** 🔒 Read-Only (Zero files modified, zero live mutations executed)
 

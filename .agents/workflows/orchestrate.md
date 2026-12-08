@@ -1,7 +1,7 @@
 ---
 name: orchestrate
-description: Coordinate multiple agents for complex tasks. Use for multi-perspective analysis, comprehensive reviews, or tasks requiring different domain expertise.
-version: 1.0.0
+description: Coordinate multiple agents for complex tasks requiring multi-domain expertise.
+version: 1.1.0
 requires_agents: orchestrator
 requires_skills: parallel-agents, coordinator-mode
 artifact_outputs: task-graph, coordination-status, final-synthesis
@@ -9,245 +9,112 @@ artifact_outputs: task-graph, coordination-status, final-synthesis
 
 # Multi-Agent Orchestration
 
-You are now in **ORCHESTRATION MODE**. Your task: coordinate specialized agents to solve this complex problem.
+Task: $ARGUMENTS
 
-## Task to Orchestrate
-$ARGUMENTS
+## Minimum Agent Requirement
 
----
-
-## 🔴 CRITICAL: Minimum Agent Requirement
-
-> ⚠️ **ORCHESTRATION = MINIMUM 3 DIFFERENT AGENTS**
-> 
-> If you use fewer than 3 agents, you are NOT orchestrating - you're just delegating.
-> 
-> **Validation before completion:**
-> - Count invoked agents
-> - If `agent_count < 3` → STOP and invoke more agents
-> - Single agent = FAILURE of orchestration
+**MINIMUM 3 DIFFERENT AGENTS.** Fewer than 3 is delegation, not orchestration. Verify `invoked_agents >= 3` before completing.
 
 ### Agent Selection Matrix
 
-| Task Type | REQUIRED Agents (minimum) |
-|-----------|---------------------------|
-| **Web App** | frontend-specialist, backend-specialist, test-engineer |
-| **API** | backend-specialist, security-auditor, test-engineer |
-| **UI/Design** | frontend-specialist, seo-specialist, performance-optimizer |
-| **Database** | database-architect, backend-specialist, security-auditor |
-| **Full Stack** | project-planner, frontend-specialist, backend-specialist, devops-engineer |
-| **Debug** | debugger, explorer-agent, test-engineer |
-| **Security** | security-auditor, penetration-tester, devops-engineer |
+| Task | Minimum Agents |
+|------|----------------|
+| Web App | `frontend-specialist`, `backend-specialist`, `test-engineer` |
+| API | `backend-specialist`, `security-auditor`, `test-engineer` |
+| UI/Design | `frontend-specialist`, `seo-specialist`, `performance-optimizer` |
+| Database | `database-architect`, `backend-specialist`, `security-auditor` |
+| Full Stack | `project-planner`, `frontend-specialist`, `backend-specialist`, `devops-engineer` |
+| Infra/SRE | `linux-infra-sre`, `openshift-sre`, `devops-engineer` |
+| Debug | `debugger`, `explorer-agent`, `test-engineer` |
+| Security | `security-auditor`, `penetration-tester`, `devops-engineer` |
 
----
+See [ARCHITECTURE.md](../ARCHITECTURE.md) for the live agent inventory and [request-routing.md](../rules/request-routing.md) for domain routing rules.
 
-## Pre-Flight: Mode Check
+## Pre-Flight Mode Check
 
-| Current Mode | Task Type | Action |
-|--------------|-----------|--------|
-| **plan** | Any | ✅ Proceed with planning-first approach |
-| **edit** | Simple execution | ✅ Proceed directly |
-| **edit** | Complex/multi-file | ⚠️ Ask: "This task requires planning. Switch to plan mode?" |
-| **ask** | Any | ⚠️ Ask: "Ready to orchestrate. Switch to edit or plan mode?" |
+| Mode | Task | Action |
+|------|------|--------|
+| `plan` | Any | Proceed planning-first |
+| `edit` | Simple | Proceed directly |
+| `edit` | Complex | Ask to switch to plan mode |
+| `ask` | Any | Ask to switch to edit/plan mode |
 
----
+## Strict 2-Phase Orchestration
 
-## 🔴 STRICT 2-PHASE ORCHESTRATION
+### Phase 1: Planning (Sequential — No Parallel Agents)
 
-### PHASE 1: PLANNING (Sequential - NO parallel agents)
+1. Invoke `project-planner` (optional `explorer-agent`). No other agents run here.
+2. Save plan to configured workspace/global plan-storage path first (e.g., `.local_plans/plans/{YYYY-MM-DD}/{NNN}-{slug}.md`); fallback `{task-slug}.md` in project root.
+3. **Checkpoint:** Stop, report plan path, ask `Approve plan? (Y/N)`. Never enter Phase 2 without explicit approval.
 
-| Step | Agent | Action |
-|------|-------|--------|
-| 1 | `project-planner` | Create {task-slug}.md in project root |
-| 2 | (optional) `explorer-agent` | Codebase discovery if needed |
+### Phase 2: Implementation
 
-> 🔴 **NO OTHER AGENTS during planning!** Only project-planner and explorer-agent.
+Execute in three ordered stages:
 
-### ⏸️ CHECKPOINT: User Approval
+1. **Read-Parallel:** Audit/discovery agents run concurrently without mutating files.
+2. **Write-Sequential (File Mutation Exclusivity):** Only ONE agent edits any file per turn. Parallel writes are allowed ONLY across strictly disjoint file sets (Foundation -> Core -> Polish).
+3. **Verify-Parallel:** Lint, security scan, and test agents run concurrently after writes finish.
 
-```
-After {task-slug}.md is complete, ASK:
+### Domain Tie-Breaker Protocol
 
-"✅ Plan created: {task-slug}.md
+When specialists conflict on a shared interface, the domain authority governs its layer:
 
-Do you approve? (Y/N)
-- Y: Start implementation
-- N: I'll revise the plan"
-```
+- **SRE/Infra:** network routing and security boundaries
+- **Backend/Frontend:** implementation syntax in its layer
+- **`security-auditor`:** veto on unsafe auth or secrets
+- Record every ruling in the Orchestration Report
 
-> 🔴 **DO NOT proceed to Phase 2 without explicit user approval!**
+## Mandatory Context Passing
 
-### PHASE 2: IMPLEMENTATION (Parallel agents after approval)
+Every subagent call MUST include:
 
-| Parallel Group | Agents |
-|----------------|--------|
-| Foundation | `database-architect`, `security-auditor` |
-| Core | `backend-specialist`, `frontend-specialist` |
-| Polish | `test-engineer`, `devops-engineer` |
+1. **Original User Request:** Verbatim prompt
+2. **Decisions Made:** Socratic Q&A answers
+3. **Previous Agent Work:** Completed work and touched files
+4. **Current Plan State:** Active plan path and phase
 
-> ✅ After user approval, invoke multiple agents in PARALLEL.
+## Mandatory Verification Scripts
 
-## Available Agents (20 total)
-
-| Agent | Domain | Use When |
-|-------|--------|----------|
-| `project-planner` | Planning | Task breakdown, {task-slug}.md |
-| `explorer-agent` | Discovery | Codebase mapping |
-| `frontend-specialist` | UI/UX | React, Vue, CSS, HTML |
-| `backend-specialist` | Server | API, Node.js, Python |
-| `database-architect` | Data | SQL, NoSQL, Schema |
-| `security-auditor` | Security | Vulnerabilities, Auth |
-| `penetration-tester` | Security | Active testing |
-| `test-engineer` | Testing | Unit, E2E, Coverage |
-| `qa-automation-engineer` | QA | E2E pipelines, test automation |
-| `devops-engineer` | Ops | CI/CD, Docker, Deploy |
-| `mobile-developer` | Mobile | React Native, Flutter |
-| `performance-optimizer` | Speed | Lighthouse, Profiling |
-| `seo-specialist` | SEO | Meta, Schema, Rankings |
-| `documentation-writer` | Docs | README, API docs |
-| `debugger` | Debug | Error analysis |
-| `game-developer` | Games | Unity, Godot |
-| `code-archaeologist` | Legacy | Refactoring, legacy code |
-| `product-manager` | Product | Requirements, user stories |
-| `product-owner` | Product | Backlog, MVP, strategy |
-| `orchestrator` | Meta | Coordination |
-
----
-
-## Orchestration Protocol
-
-### Step 1: Analyze Task Domains
-Identify ALL domains this task touches:
-```
-□ Security     → security-auditor, penetration-tester
-□ Backend/API  → backend-specialist
-□ Frontend/UI  → frontend-specialist
-□ Database     → database-architect
-□ Testing      → test-engineer
-□ DevOps       → devops-engineer
-□ Mobile       → mobile-developer
-□ Performance  → performance-optimizer
-□ SEO          → seo-specialist
-□ Planning     → project-planner
-```
-
-### Step 2: Phase Detection
-
-| If Plan Exists | Action |
-|----------------|--------|
-| NO `{task-slug}.md` | → Go to PHASE 1 (planning only) |
-| YES `{task-slug}.md` + user approved | → Go to PHASE 2 (implementation) |
-
-### Step 3: Execute Based on Phase
-
-**PHASE 1 (Planning):**
-```
-Use the project-planner agent to create {task-slug}.md
-→ STOP after plan is created
-→ ASK user for approval
-```
-
-**PHASE 2 (Implementation - after approval):**
-```
-Invoke agents in PARALLEL:
-Use the frontend-specialist agent to [task]
-Use the backend-specialist agent to [task]
-Use the test-engineer agent to [task]
-```
-
-**🔴 CRITICAL: Context Passing (MANDATORY)**
-
-When invoking ANY subagent, you MUST include:
-
-1. **Original User Request:** Full text of what user asked
-2. **Decisions Made:** All user answers to Socratic questions
-3. **Previous Agent Work:** Summary of what previous agents did
-4. **Current Plan State:** If plan files exist in workspace, include them
-
-**Example with FULL context:**
-```
-Use the project-planner agent to create {task-slug}.md:
-
-**CONTEXT:**
-- User Request: "A social platform for students, using mock data"
-- Decisions: Tech=Vue 3, Layout=Grid Widgets, Auth=Mock, Design=Youthful & dynamic
-- Previous Work: Orchestrator asked 6 questions, user chose all options
-- Current Plan: playful-roaming-dream.md exists in workspace with initial structure
-
-**TASK:** Create detailed {task-slug}.md based on ABOVE decisions. Do NOT infer from folder name.
-```
-
-> ⚠️ **VIOLATION:** Invoking subagent without full context = subagent will make wrong assumptions!
-
-
-### Step 4: Verification (MANDATORY)
-The LAST agent must run appropriate verification scripts:
 ```bash
 python .agents/skills/vulnerability-scanner/scripts/security_scan.py .
 python .agents/skills/lint-and-validate/scripts/lint_runner.py .
 ```
 
-### Step 5: Synthesize Results
-Combine all agent outputs into unified report.
-
----
-
 ## Output Format
 
 ```markdown
-## 🎼 Orchestration Report
+## Orchestration Report
+- **Task:** [summary] | **Mode:** [mode] | **Plan:** [path]
 
-### Task
-[Original task summary]
+### Agents Invoked (MIN 3)
+| # | Agent | Focus | Status |
+|---|-------|-------|--------|
+| 1 | project-planner | Plan | PASS |
+| 2 | backend-specialist | Core | PASS |
+| 3 | test-engineer | Tests | PASS |
 
-### Mode
-[Current AG Kit Agent mode: plan/edit/ask]
+### Verification & Rulings
+- **Scripts:** security_scan.py, lint_runner.py
+- **Domain Rulings:** [rulings or None]
+- **Findings:** [1-line per agent]
 
-### Agents Invoked (MINIMUM 3)
-| # | Agent | Focus Area | Status |
-|---|-------|------------|--------|
-| 1 | project-planner | Task breakdown | ✅ |
-| 2 | frontend-specialist | UI implementation | ✅ |
-| 3 | test-engineer | Verification scripts | ✅ |
-
-### Verification Scripts Executed
-- [x] security_scan.py → Pass/Fail
-- [x] lint_runner.py → Pass/Fail
-
-### Key Findings
-1. **[Agent 1]**: Finding
-2. **[Agent 2]**: Finding
-3. **[Agent 3]**: Finding
-
-### Deliverables
-- [ ] {task-slug}.md created
-- [ ] Code implemented
-- [ ] Tests passing
-- [ ] Scripts verified
-
-### Summary
-[One paragraph synthesis of all agent work]
+### Deliverables & Summary
+- [ ] Plan approved | [ ] Implemented | [ ] Verified
+[One-paragraph synthesis]
 ```
 
----
+## Exit Gate
 
-## 🔴 EXIT GATE
+Before marking orchestration complete, verify:
 
-Before completing orchestration, verify:
+1. `invoked_agents >= 3`
+2. `security_scan.py` and `lint_runner.py` executed
+3. Orchestration Report generated with agents and rulings
 
-1. ✅ **Agent Count:** `invoked_agents >= 3`
-2. ✅ **Scripts Executed:** At least `security_scan.py` ran
-3. ✅ **Report Generated:** Orchestration Report with all agents listed
-
-> **If any check fails → DO NOT mark orchestration complete. Invoke more agents or run scripts.**
+If any check fails, invoke missing agents or run scripts first.
 
 ---
 
-**Begin orchestration now. Select 3+ agents, execute sequentially, run verification scripts, synthesize results.**
+## Next Step
 
----
-
-## 🔗 Next Step
-
-Once multi-agent implementation and synthesis report are complete:
-→ Run `/verify` to execute full integration test suite, followed by `/deploy` for release.
+Run `/verify` for empirical integration checks, then `/deploy` for release.
