@@ -1,7 +1,7 @@
 ---
 type: reference
 created: 2026-08-31
-updated: 2026-08-31
+updated: 2026-12-08
 ---
 
 # Issues Resolved
@@ -34,3 +34,15 @@ Each resolved issue follows this standard structure:
 - **Root Cause:** Pinned dependencies (`@next/mdx: 16.2.10`) conflicted with updated `next` package version (`16.4.6`) in `package-lock.json`.
 - **Fix:** Aligned `@next/mdx` and `eslint-config-next` to `^16.4.6` in `web/package.json` and synchronized `package-lock.json`.
 - **Prevention Rule:** Always verify `npm ci` locally in `web/` after updating any npm package.
+
+## Issue 4: Windows ESM Entrypoint Mismatch in `validate-tool-call.mjs`
+- **Symptom:** `node --test .agents/hooks/tests/antigravity.test.mjs` fails on Windows (`hook process returns non-zero for blocked command`).
+- **Root Cause:** Checking `import.meta.url === \`file://${process.argv[1]}\`` breaks on Windows drive-letter backslash paths (`D:\...` vs `file:///D:/...`).
+- **Fix:** Normalize with `import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href`.
+- **Prevention Rule:** Never build raw `file://${process.argv[1]}` URLs in Node ESM scripts; always use `pathToFileURL(path.resolve(...)).href`.
+
+## Issue 5: Slash Commands Missing in Unrelated Workspaces
+- **Symptom:** Typing `/` commands like `/investigate` or `/debug` does not autocomplete in other repositories even when `personal-core` and `personal-sre-devops` global plugins are installed.
+- **Root Cause:** `.agents/workflows/*.md` files only load per-workspace, whereas Antigravity provides cross-workspace `/<name>` autocomplete for Skills installed inside global plugins (`~/.gemini/config/plugins/*/skills/*/SKILL.md`).
+- **Fix:** Added a `personal-workflows` pack in `.agents/hooks/sync-global-plugins.mjs` exporting `.agents/workflows/*.md` as global `SKILL.md` commands while keeping `.agents/workflows/` untouched as the single source of truth.
+- **Prevention Rule:** Re-run `node .agents/hooks/sync-global-plugins.mjs --apply` whenever workflows or global core/SRE skills change.
