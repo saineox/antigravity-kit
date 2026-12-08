@@ -83,12 +83,17 @@ test('plugin builder creates manifest, commands, skills, and hook', () => {
 test('global plugin sync installs modular skill packs without rules or memory', () => {
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-kit-global-'));
   try {
-    const plan = planPluginSync({root, target: temporary, pack: 'all'});
+    const pluginsDir = path.join(temporary, 'plugins');
+    const legacySkills = path.join(temporary, 'skills');
+    fs.mkdirSync(path.join(legacySkills, 'old-skill'), {recursive: true});
+
+    const plan = planPluginSync({root, target: pluginsDir, pack: 'all', cleanLegacy: true});
     assert.equal(plan.packs.length, 3);
-    assert.equal(fs.existsSync(path.join(temporary, 'personal-core')), false);
+    assert.equal(fs.existsSync(path.join(pluginsDir, 'personal-core')), false);
 
     const written = applyPluginSync(plan);
     assert.equal(written.length, 3);
+    assert.equal(fs.existsSync(legacySkills), false);
     for (const pack of written) {
       const manifest = JSON.parse(fs.readFileSync(path.join(pack.destination, 'plugin.json'), 'utf8'));
       assert.equal(manifest.name, pack.id);
@@ -98,10 +103,11 @@ test('global plugin sync installs modular skill packs without rules or memory', 
     }
 
     const investigateSkill = fs.readFileSync(
-      path.join(temporary, 'personal-workflows', 'skills', 'investigate', 'SKILL.md'),
+      path.join(pluginsDir, 'personal-workflows', 'skills', 'w-investigate', 'SKILL.md'),
       'utf8'
     );
-    assert.match(investigateSkill, /^---\nname: investigate\ndescription: /);
+    assert.match(investigateSkill, /^---\nname: w-investigate\ndescription: "\[AG Kit\] /);
+    assert.equal(fs.existsSync(path.join(pluginsDir, 'personal-workflows', 'skills', 'investigate')), false);
 
     const exportDir = path.join(temporary, 'portable-bundle');
     const cli = spawnSync(

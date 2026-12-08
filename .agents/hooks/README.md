@@ -105,12 +105,12 @@ To share portable skills across all workspaces without duplicating always-on wor
 # Preview packs and destination (~/.gemini/config/plugins/)
 node .agents/hooks/sync-global-plugins.mjs --check
 
-# Install modular skill and workflow packs globally
-node .agents/hooks/sync-global-plugins.mjs --apply
-# or limit to one pack: --pack core | --pack sre | --pack workflows
+# Install modular skill and workflow packs globally (clean-replacing old plugin dirs)
+node .agents/hooks/sync-global-plugins.mjs --apply --clean-legacy
+# options: --pack core | --pack sre | --pack workflows | --workflow-prefix w- (default)
 ```
 
-All generated packs (`personal-core`, `personal-sre-devops`, and `personal-workflows`) exclude `.agents/rules/` and `.agents/memory/`. Exporting workflows into `personal-workflows/skills/<name>/SKILL.md` gives native `/<command>` autocomplete across **every** workspace while preserving `.agents/workflows/*.md` as the single source of truth. Memory remains strictly per-workspace in `<workspace>/.agents/memory/MEMORY.md` and is initialized lazily via `/remember`.
+All generated packs (`personal-core`, `personal-sre-devops`, and `personal-workflows`) exclude `.agents/rules/` and `.agents/memory/`. Exported workflows are prefixed with `w-` (`/w-plan`, `/w-investigate`, `/w-debug`, `/w-orchestrate`, `/w-coordinate`, `/w-brainstorm`, etc.) so they **never collide** with Antigravity built-in commands (`/plan`, `/swarm`, `/teamwork`, `/compact`), while preserving `.agents/workflows/*.md` as the single repo source of truth. Passing `--clean-legacy` removes any stale loose `~/.gemini/config/skills/` directory outside plugins without touching repository files. Memory remains strictly per-workspace in `<workspace>/.agents/memory/MEMORY.md` and is initialized lazily via `/remember`.
 
 ### Copying to another machine
 
