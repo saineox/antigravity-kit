@@ -6,23 +6,27 @@ Pre-built, ready-to-install Gemini CLI extension generated from [`saineox/antigr
 
 ---
 
-## Copy-Paste Setup Commands (Online / Any Machine)
+## Copy-Paste Setup (Google Cloud Shell & All Machines)
 
-### 1. Install Extension (Auto-Updates From `gemini-extension` Branch)
+> **Why clone first?** Google Cloud Shell sets `GIT_CONFIG_SYSTEM`, which causes `gemini extensions install <url>` to fail with `Use of "GIT_CONFIG_SYSTEM" is not permitted`, and branch refs without a GitHub Release tag return `404` on release lookup. Cloning first + installing from local path works everywhere cleanly.
+
+### 1. Clone & Install (Recommended — Works in Cloud Shell, Linux, macOS, Windows)
 ```bash
-gemini extensions install https://github.com/saineox/antigravity-kit.git --ref gemini-extension --auto-update
+mkdir -p ~/extensions && git clone --depth 1 -b gemini-extension https://github.com/saineox/antigravity-kit.git ~/extensions/ag-kit
+gemini extensions install ~/extensions/ag-kit
 ```
+*(Or use `gemini extensions link ~/extensions/ag-kit` so `git -C ~/extensions/ag-kit pull` updates the extension live without re-installing.)*
 
 ### 2. Verify Installation
 ```bash
 gemini extensions list
 ```
-You should see **`ag-kit`** listed with auto-update enabled.
+You should see **`ag-kit`** listed.
 
 ### 3. Update or Uninstall Anytime
 ```bash
-# Manual update
-gemini extensions update ag-kit
+# Update (when installed via local clone)
+git -C ~/extensions/ag-kit pull && gemini extensions install ~/extensions/ag-kit
 
 # Uninstall
 gemini extensions uninstall ag-kit
