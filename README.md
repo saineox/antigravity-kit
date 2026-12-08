@@ -16,6 +16,11 @@ gemini extensions link ~/extensions/ag-kit
 gemini extensions list
 ```
 
+### How to Use After Linking
+- Start `gemini` in any project folder.
+- Type `/ag-kit:` for the `14` slash commands (`/ag-kit:investigate`, `/ag-kit:plan`, `/ag-kit:coordinate`, `/ag-kit:orchestrate`, `/ag-kit:debug`, `/ag-kit:verify`, `/ag-kit:test`).
+- Ask naturally to trigger any of the `61` skills or `22` specialist agents.
+
 ### Update or Uninstall Anytime
 ```bash
 # Live update (already linked)
@@ -24,6 +29,17 @@ git -C ~/extensions/ag-kit pull
 # Uninstall
 gemini extensions uninstall ag-kit
 ```
+
+---
+
+## Where It Runs (UI vs. CLI Surfaces)
+
+| Surface | Supported? | How to Use AG Kit There |
+|---|---|---|
+| **Antigravity IDE / Antigravity 2.0 UI** | ✅ **Yes** (via `~/.gemini/config/plugins/`) | Run `node .agents/hooks/sync-global-plugins.mjs --apply --clean-legacy` on `personal` to enable all `61` skills + `14` `/w-*` slash commands across every workspace. |
+| **Google Cloud Shell / Gemini CLI (`gemini`)** | ✅ **Yes** (via `gemini-extension` branch) | Clone `-b gemini-extension` and run `gemini extensions link ~/extensions/ag-kit`, then use `/ag-kit:*` commands and skills. |
+| **Cloud Shell Editor (Web IDE)** | ✅ **Yes** (integrated terminal) | Open Cloud Shell Editor and run `gemini` in the bottom terminal so editor and CLI share the same workspace. |
+| **Consumer Gemini Web App (`gemini.google.com`)** | ❌ **No** | Cannot load GitHub extensions, hooks, or local `SKILL.md` directories. *(Workaround: paste individual `SKILL.md` text into a custom Gem.)* |
 
 ---
 
