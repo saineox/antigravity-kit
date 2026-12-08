@@ -105,12 +105,12 @@ To share portable skills across all workspaces without duplicating always-on wor
 # Preview packs and destination (~/.gemini/config/plugins/)
 node .agents/hooks/sync-global-plugins.mjs --check
 
-# Install modular skill packs globally
+# Install modular skill and workflow packs globally
 node .agents/hooks/sync-global-plugins.mjs --apply
-# or limit to one pack: --pack core | --pack sre
+# or limit to one pack: --pack core | --pack sre | --pack workflows
 ```
 
-Both generated packs (`personal-core` and `personal-sre-devops`) exclude `.agents/rules/` and `.agents/memory/`. Memory remains strictly per-workspace in `<workspace>/.agents/memory/MEMORY.md` and is initialized lazily via `/remember`.
+All generated packs (`personal-core`, `personal-sre-devops`, and `personal-workflows`) exclude `.agents/rules/` and `.agents/memory/`. Exporting workflows into `personal-workflows/skills/<name>/SKILL.md` gives native `/<command>` autocomplete across **every** workspace while preserving `.agents/workflows/*.md` as the single source of truth. Memory remains strictly per-workspace in `<workspace>/.agents/memory/MEMORY.md` and is initialized lazily via `/remember`.
 
 ### Copying to another machine
 

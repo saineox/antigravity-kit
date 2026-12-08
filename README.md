@@ -212,10 +212,10 @@ Workflows are designed to chain forward cleanly across the full software and inf
                                                              /investigate (read-only) ──► /debug (max_iterations: 2)
 ```
 
-- **Discovery & Architecture:** Start with `/brainstorm` for Socratic exploration, then `/plan` for structured task breakdown.
+- **Discovery & Architecture:** Start with `/brainstorm` for Socratic exploration, then `/plan` for structured task breakdown with a 10-point `plan-review` critic gate.
 - **Implementation & Coordination:** Use `/create` for new modules, `/enhance` for existing code, or `/coordinate` for parallel multi-agent tasks.
 - **Verification & Bounded Debugging:** Always validate with `/test` and `/verify` before `/deploy`. For production, DevOps, or pipeline incidents where you want diagnosis first, run `/investigate` (strictly read-only with effectiveness % scoring) and then hand off to `/debug` (`max_iterations: 2`) only after approving a solution.
-- **Persistent Memory:** Use `/remember` to record durable conventions, architectural decisions, and resolved incident patterns into `.agents/memory/`.
+- **Persistent Memory & Global Sync:** Use `/remember` for per-workspace `.agents/memory/`. To enable `/` slash commands and portable Slim Core / SRE skills across *all* workspaces without workspace rule/memory bloat, run `node .agents/hooks/sync-global-plugins.mjs --apply` (`personal-core`, `personal-sre-devops`, `personal-workflows`).
 
 ## Enterprise SRE & Infrastructure Capabilities
 

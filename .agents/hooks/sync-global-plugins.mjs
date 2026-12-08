@@ -14,13 +14,16 @@ import {pathToFileURL} from 'node:url';
 export const PLUGIN_PACKS = {
   core: {
     id: 'personal-core',
-    description: 'Core cross-workspace skills (shell automation, context compression, plan review, contribution workflow, Gemini CLI guidelines, memory guidance).',
+    sourceType: 'skills',
+    description: 'Core cross-workspace skills (shell automation, context compression, planning, plan review, systematic debugging, verification, contribution workflow, Gemini CLI guidelines, memory guidance).',
     skills: [
       'bash-linux',
       'brainstorming',
       'context-compression',
       'plan-writing',
       'plan-review',
+      'systematic-debugging',
+      'verify-changes',
       'github-contribution',
       'gemini-cli-development',
       'memory-system'
@@ -28,6 +31,7 @@ export const PLUGIN_PACKS = {
   },
   sre: {
     id: 'personal-sre-devops',
+    sourceType: 'skills',
     description: 'Enterprise OpenShift, Kubernetes, Linux KVM, Red Hat Satellite, Ansible, Jenkins, and Tekton SRE skills.',
     skills: [
       'openshift-platform',
@@ -41,6 +45,27 @@ export const PLUGIN_PACKS = {
       'linux-virtualization-correlator',
       'redhat-satellite-lifecycle',
       'ansible-automation'
+    ]
+  },
+  workflows: {
+    id: 'personal-workflows',
+    sourceType: 'workflows',
+    description: 'Cross-workspace AG Kit slash-command skills exported from .agents/workflows/ (/investigate, /debug, /plan, /brainstorm, /orchestrate, /test, /verify, etc.).',
+    skills: [
+      'brainstorm',
+      'coordinate',
+      'create',
+      'debug',
+      'deploy',
+      'enhance',
+      'investigate',
+      'orchestrate',
+      'plan',
+      'preview',
+      'remember',
+      'status',
+      'test',
+      'verify'
     ]
   }
 };
@@ -69,6 +94,22 @@ function parseArgs(argv) {
   return options;
 }
 
+/** Extract frontmatter description and body from a workflow Markdown file. */
+function convertWorkflowToSkill(workflowText, workflowName) {
+  const normalized = workflowText.replace(/\r\n/g, '\n');
+  let description = `Run AG Kit /${workflowName} workflow`;
+  let body = normalized;
+  const fmMatch = normalized.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  if (fmMatch) {
+    const descLine = fmMatch[1].split('\n').find(line => line.startsWith('description:'));
+    if (descLine) {
+      description = descLine.slice('description:'.length).trim().replace(/^['"]|['"]$/g, '');
+    }
+    body = fmMatch[2].replace(/^\n+/, '');
+  }
+  return `---\nname: ${workflowName}\ndescription: ${JSON.stringify(description)}\n---\n\n${body}`;
+}
+
 /** Resolve which packs and skills exist on disk without reading rules or memory. */
 export function planPluginSync({
   root = process.cwd(),
@@ -76,32 +117,38 @@ export function planPluginSync({
   pack = 'all'
 } = {}) {
   const skillsRoot = path.join(root, '.agents', 'skills');
+  const workflowsRoot = path.join(root, '.agents', 'workflows');
   if (!fs.existsSync(skillsRoot)) {
     throw new Error(`Skills directory not found: ${skillsRoot}`);
   }
   const selectedKeys = pack === 'all' ? Object.keys(PLUGIN_PACKS) : [pack];
   const packs = selectedKeys.map(key => {
     const spec = PLUGIN_PACKS[key];
+    const sourceType = spec.sourceType || 'skills';
     const included = [];
     const missing = [];
-    for (const skill of spec.skills) {
-      const skillDir = path.join(skillsRoot, skill);
-      if (fs.existsSync(path.join(skillDir, 'SKILL.md'))) {
-        included.push(skill);
+    for (const entry of spec.skills) {
+      if (sourceType === 'workflows') {
+        const wfFile = path.join(workflowsRoot, `${entry}.md`);
+        if (fs.existsSync(wfFile)) included.push(entry);
+        else missing.push(entry);
       } else {
-        missing.push(skill);
+        const skillDir = path.join(skillsRoot, entry);
+        if (fs.existsSync(path.join(skillDir, 'SKILL.md'))) included.push(entry);
+        else missing.push(entry);
       }
     }
     return {
       key,
       id: spec.id,
+      sourceType,
       description: spec.description,
       destination: path.join(target, spec.id),
       included,
       missing
     };
   });
-  return {root, target, skillsRoot, packs};
+  return {root, target, skillsRoot, workflowsRoot, packs};
 }
 
 /** Write selected skill packs cleanly into the target directory. */
@@ -117,7 +164,14 @@ export function applyPluginSync(plan) {
     fs.writeFileSync(path.join(item.destination, 'plugin.json'), `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
 
     for (const skill of item.included) {
-      fs.cpSync(path.join(plan.skillsRoot, skill), path.join(skillsDest, skill), {recursive: true});
+      if (item.sourceType === 'workflows') {
+        const wfText = fs.readFileSync(path.join(plan.workflowsRoot, `${skill}.md`), 'utf8');
+        const skillOutDir = path.join(skillsDest, skill);
+        fs.mkdirSync(skillOutDir, {recursive: true});
+        fs.writeFileSync(path.join(skillOutDir, 'SKILL.md'), convertWorkflowToSkill(wfText, skill), 'utf8');
+      } else {
+        fs.cpSync(path.join(plan.skillsRoot, skill), path.join(skillsDest, skill), {recursive: true});
+      }
     }
     written.push({id: item.id, destination: item.destination, skillCount: item.included.length});
   }

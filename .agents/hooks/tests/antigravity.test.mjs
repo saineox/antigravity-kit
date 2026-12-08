@@ -84,11 +84,11 @@ test('global plugin sync installs modular skill packs without rules or memory', 
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-kit-global-'));
   try {
     const plan = planPluginSync({root, target: temporary, pack: 'all'});
-    assert.equal(plan.packs.length, 2);
+    assert.equal(plan.packs.length, 3);
     assert.equal(fs.existsSync(path.join(temporary, 'personal-core')), false);
 
     const written = applyPluginSync(plan);
-    assert.equal(written.length, 2);
+    assert.equal(written.length, 3);
     for (const pack of written) {
       const manifest = JSON.parse(fs.readFileSync(path.join(pack.destination, 'plugin.json'), 'utf8'));
       assert.equal(manifest.name, pack.id);
@@ -96,6 +96,12 @@ test('global plugin sync installs modular skill packs without rules or memory', 
       assert.equal(fs.existsSync(path.join(pack.destination, 'rules')), false);
       assert.equal(fs.existsSync(path.join(pack.destination, 'memory')), false);
     }
+
+    const investigateSkill = fs.readFileSync(
+      path.join(temporary, 'personal-workflows', 'skills', 'investigate', 'SKILL.md'),
+      'utf8'
+    );
+    assert.match(investigateSkill, /^---\nname: investigate\ndescription: /);
 
     const exportDir = path.join(temporary, 'portable-bundle');
     const cli = spawnSync(
@@ -105,7 +111,9 @@ test('global plugin sync installs modular skill packs without rules or memory', 
     );
     assert.equal(cli.status, 0);
     assert.ok(fs.existsSync(path.join(exportDir, 'personal-core', 'skills', 'bash-linux', 'SKILL.md')));
+    assert.ok(fs.existsSync(path.join(exportDir, 'personal-core', 'skills', 'systematic-debugging', 'SKILL.md')));
     assert.equal(fs.existsSync(path.join(exportDir, 'personal-sre-devops')), false);
+    assert.equal(fs.existsSync(path.join(exportDir, 'personal-workflows')), false);
   } finally {
     fs.rmSync(temporary, {recursive: true, force: true});
   }
