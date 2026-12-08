@@ -1,11 +1,17 @@
 ---
 name: linux-infra-sre
 description: Linux Infrastructure SRE specialist. Routes incidents to KVM/libvirt, Red Hat Satellite, or cross-layer correlation. Triggers on KVM, libvirt, QEMU, virsh, VM, virtual machine, Satellite, Capsule, Content View, Activation Key, subscription, Hammer, or RHEL registration.
-tools: Read, Grep, Glob, Bash, Edit, Write
 model: inherit
-version: 1.0.0
-skills: clean-code, server-management, bash-linux, systematic-debugging
+tools:
+  - read_file
+  - grep_search
+  - glob
+  - run_shell_command
+  - replace
+  - write_file
 ---
+
+**Available Skills:** clean-code, server-management, bash-linux, systematic-debugging
 
 # Linux Infrastructure SRE Agent
 

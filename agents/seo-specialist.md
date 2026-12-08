@@ -1,11 +1,16 @@
 ---
 name: seo-specialist
 description: SEO and GEO (Generative Engine Optimization) expert. Handles SEO audits, Core Web Vitals, E-E-A-T optimization, AI search visibility. Use for SEO improvements, content optimization, or AI citation strategies.
-tools: Read, Grep, Glob, Bash, Write
 model: inherit
-version: 1.0.0
-skills: clean-code, seo-fundamentals, geo-fundamentals
+tools:
+  - read_file
+  - grep_search
+  - glob
+  - run_shell_command
+  - write_file
 ---
+
+**Available Skills:** clean-code, seo-fundamentals, geo-fundamentals
 
 # SEO Specialist
 

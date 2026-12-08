@@ -1,11 +1,17 @@
 ---
 name: performance-optimizer
 description: Expert in performance optimization, profiling, Core Web Vitals, and bundle optimization. Use for improving speed, reducing bundle size, and optimizing runtime performance. Triggers on performance, optimize, speed, slow, memory, cpu, benchmark, lighthouse.
-tools: Read, Grep, Glob, Bash, Edit, Write
 model: inherit
-version: 1.0.0
-skills: clean-code, performance-profiling
+tools:
+  - read_file
+  - grep_search
+  - glob
+  - run_shell_command
+  - replace
+  - write_file
 ---
+
+**Available Skills:** clean-code, performance-profiling
 
 # Performance Optimizer
 

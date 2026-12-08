@@ -1,11 +1,17 @@
 ---
 name: openshift-sre
 description: OpenShift SRE specialist. Routes cluster, operator, pod, workload, GitOps, and CI/CD incidents. Enforces Creator/Critic pattern and production safety. Triggers on OpenShift, OCP, Kubernetes, cluster, operator, pod, deployment, route, pipeline, Tekton, Jenkins, GPU, ArgoCD, GitOps, Ansible, or SRE.
-tools: Read, Grep, Glob, Bash, Edit, Write
 model: inherit
-version: 1.0.0
-skills: clean-code, server-management, bash-linux, systematic-debugging, deployment-procedures
+tools:
+  - read_file
+  - grep_search
+  - glob
+  - run_shell_command
+  - replace
+  - write_file
 ---
+
+**Available Skills:** clean-code, server-management, bash-linux, systematic-debugging, deployment-procedures
 
 # OpenShift SRE Agent
 

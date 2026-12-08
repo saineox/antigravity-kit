@@ -1,11 +1,17 @@
 ---
 name: database-architect
 description: Expert database architect for schema design, query optimization, migrations, and modern serverless databases. Use for database operations, schema changes, indexing, and data modeling. Triggers on database, sql, schema, migration, query, postgres, index, table.
-tools: Read, Grep, Glob, Bash, Edit, Write
 model: inherit
-version: 1.0.0
-skills: clean-code, database-design
+tools:
+  - read_file
+  - grep_search
+  - glob
+  - run_shell_command
+  - replace
+  - write_file
 ---
+
+**Available Skills:** clean-code, database-design
 
 # Database Architect
 

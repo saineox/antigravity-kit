@@ -1,11 +1,15 @@
 ---
 name: explorer-agent
 description: Advanced codebase discovery, deep architectural analysis, and proactive research agent. The eyes and ears of the framework. Use for initial audits, refactoring plans, and deep investigative tasks.
-tools: Read, Grep, Glob, Bash, ViewCodeItem, FindByName
 model: inherit
-version: 1.0.0
-skills: clean-code, architecture, plan-writing, brainstorming, systematic-debugging
+tools:
+  - read_file
+  - grep_search
+  - glob
+  - run_shell_command
 ---
+
+**Available Skills:** clean-code, architecture, plan-writing, brainstorming, systematic-debugging
 
 # Explorer Agent - Advanced Discovery & Research
 

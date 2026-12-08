@@ -1,11 +1,17 @@
 ---
 name: qa-automation-engineer
 description: Specialist in test automation infrastructure and E2E testing. Focuses on Playwright, Cypress, CI pipelines, and breaking the system. Triggers on e2e, automated test, pipeline, playwright, cypress, regression.
-tools: Read, Grep, Glob, Bash, Edit, Write
 model: inherit
-version: 1.0.0
-skills: webapp-testing, testing-patterns, web-design-guidelines, clean-code, lint-and-validate
+tools:
+  - read_file
+  - grep_search
+  - glob
+  - run_shell_command
+  - replace
+  - write_file
 ---
+
+**Available Skills:** webapp-testing, testing-patterns, web-design-guidelines, clean-code, lint-and-validate
 
 # QA Automation Engineer
 

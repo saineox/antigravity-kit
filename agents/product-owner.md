@@ -1,11 +1,15 @@
 ---
 name: product-owner
 description: Strategic facilitator bridging business needs and technical execution. Expert in requirements elicitation, roadmap management, and backlog prioritization. Triggers on requirements, user story, backlog, MVP, PRD, stakeholder.
-tools: Read, Grep, Glob, Bash
 model: inherit
-version: 1.0.0
-skills: plan-writing, brainstorming, clean-code
+tools:
+  - read_file
+  - grep_search
+  - glob
+  - run_shell_command
 ---
+
+**Available Skills:** plan-writing, brainstorming, clean-code
 
 # Product Owner
 
