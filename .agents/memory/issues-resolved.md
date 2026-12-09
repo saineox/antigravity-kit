@@ -1,7 +1,7 @@
 ---
 type: reference
 created: 2026-08-31
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # Issues Resolved
@@ -46,3 +46,9 @@ Each resolved issue follows this standard structure:
 - **Root Cause:** `.agents/workflows/*.md` files only load per-workspace, whereas Antigravity provides cross-workspace `/<name>` autocomplete for Skills installed inside global plugins (`~/.gemini/config/plugins/*/skills/*/SKILL.md`).
 - **Fix:** Added a `personal-workflows` pack in `.agents/hooks/sync-global-plugins.mjs` exporting `.agents/workflows/*.md` as global `SKILL.md` commands while keeping `.agents/workflows/` untouched as the single source of truth.
 - **Prevention Rule:** Re-run `node .agents/hooks/sync-global-plugins.mjs --apply` whenever workflows or global core/SRE skills change.
+
+## Issue 6: Gemini CLI Extension Install & Schema Rejections in Google Cloud Shell
+- **Symptom:** `gemini extensions install <url> --ref gemini-extension` fails with `404` and `GIT_CONFIG_SYSTEM is not permitted`; linking fails on `hooks/hooks.json` (`"hooks" property must be an object`) and `agents/*.md` (`tools: Expected array, received string` / `Unrecognized key(s): 'version', 'skills'`).
+- **Root Cause:** Cloud Shell blocks remote `git clone` inside `gemini extensions install`; Gemini CLI also enforces `{ "hooks": { "BeforeTool": [...] } }` and `tools:` YAML arrays of `snake_case` tool names without `version:` or `skills:` frontmatter keys.
+- **Fix:** Publish built bundle on dedicated orphan branch `gemini-extension`, convert `hooks.json` and `agents/*.md` to Gemini CLI schema (moving `skills` to Markdown body), and install via `git clone --depth 1 -b gemini-extension ... ~/extensions/ag-kit && gemini extensions link ~/extensions/ag-kit`.
+- **Prevention Rule:** Always run `git grep` on `origin/gemini-extension` and validate Gemini CLI `hooks.json` + agent YAML schemas before pushing extension updates.
