@@ -1,7 +1,7 @@
 {
   "$schema": "schemas/manifest-lock.schema.json",
   "components": {
-    "ARCHITECTURE.md": "44ff110941a60213be8bcff39672af6f65a03bbd67666955be00eb7c4914dcf5",
+    "ARCHITECTURE.md": "c8c71ca5e806bc54bcdbd858a596f68db781aee622de81065793a89bab2557c0",
     "CHANGELOG.md": "c29cb325d278be44ad662d91c86c180cf01c05d008f77cf4b3f0bd42de8c46f8",
     "README.md": "d6a29fbc3367f5ab5739f84bad71710879119d1b697b6a18943dcdad5e2ec654",
     "VERSION": "94bc11e2a5617c66e6d2f849e14be6579c44c90d0f985d80ce4dc96dff46fa94",
@@ -119,6 +119,7 @@
     "skills/behavioral-modes/SKILL.md": "b7c314b48af3e7f38ca0ad4ebb870f721e94778caea207996601896ccc66f47b",
     "skills/brainstorming/SKILL.md": "4c40aaffcd160aa5fac7ffc55d1fa7dfe8294909375ba8a884721a17f336ec21",
     "skills/brainstorming/dynamic-questioning.md": "8b69822e3285fda8d451d20db84fd82781ab43c1dae378d74ce57247623d2d8c",
+    "skills/chrome-extension-fixing/SKILL.md": "735c311823f88b384625765a81540190f72595d2f1fd9aa4defc6864b63ee92c",
     "skills/cicd-architecture/SKILL.md": "2ab9734dadba1404461b3e2311a65929bb8f39e5929d69139f30985a9b98ed18",
     "skills/clean-code/SKILL.md": "24acc3a81caeb7dd0572b1cedf6e10fbbbfaf23400cd1aed85a960437529eb91",
     "skills/code-review-checklist/SKILL.md": "07b20413aa0d000202b6582c6050121cd8520bef701cc050a636651900de4838",
@@ -283,6 +284,6 @@
     "workflows/verify.md": "1e61c259ad2ec631693242725fdfab7a4476675493109c5eb5ccd093be015173"
   },
   "kitVersion": "2026.8.31",
-  "manifestSha256": "9a6fec7759e3e573ddb0ea81aabefa3b867af0d2bd7d9e0fab511edf35dd6309",
+  "manifestSha256": "33bbb7d8f711b952a1d6f1365450c06cf0dc0a55b4c606f97271932fbdbacfcc",
   "schemaVersion": "1.0.0"
 }

@@ -9,7 +9,7 @@
 AG Kit is a modular Antigravity workspace system consisting of:
 
 - **22 Specialist Agents** — role-based AI personas and orchestration roles;
-- **61 Skills** — domain knowledge modules with progressive conditional loading;
+- **62 Skills** — domain knowledge modules with progressive conditional loading;
 - **14 Workflows** — slash-command procedures;
 - **6 Rules** — workspace routing, coding, design, safety, and quick-reference constraints;
 - **Antigravity runtime layer** — contract, native hook, MCP helper, plugin builder, Doctor, schemas, and tests.
@@ -52,7 +52,7 @@ Any managed change without registry regeneration fails validation and CI. Google
 ├── manifest.lock.json        # Generated integrity lock
 ├── DEPENDENCY_GRAPH.md       # Generated workflow → agent → skill graph
 ├── agent/                    # 22 specialist role definitions
-├── skills/                   # 61 progressive skills
+├── skills/                   # 62 progressive skills
 ├── workflows/                # 13 slash-command procedures
 ├── rules/                    # 6 workspace constraints
 ├── memory/                   # Persistent project context
@@ -124,7 +124,7 @@ Specialist AI personas for different domains.
 
 ---
 
-## 🧩 Skills (61)
+## 🧩 Skills (62)
 
 Modular knowledge domains that agents can load on-demand based on task context. Each skill has a `when_to_use` frontmatter field for conditional/intelligent loading.
 
@@ -164,6 +164,7 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 | `web-design-guidelines` | Web UI audit - 100+ rules for accessibility, UX, performance (Vercel) |
 | `tailwind-patterns`     | Tailwind CSS v4 utilities                                             |
 | `frontend-design`       | UI/UX patterns, design systems                                        |
+| `chrome-extension-fixing` | Migrate/harden MV2 Chrome extensions (incl. Native Messaging) to MV3 |
 
 ### Backend & API
 
@@ -420,7 +421,7 @@ For command details and prerequisites, see [scripts/README.md](scripts/README.md
 | Metric              | Value                             |
 | ------------------- | --------------------------------- |
 | **Total Agents**    | 22 (1 major upgrade in 2026.5.13) |
-| **Total Skills**    | 61                                |
+| **Total Skills**    | 62                                |
 | **Total Workflows** | 14 (+3 new)                       |
 | **Toolkit Utilities** | 7 user-facing + 2 internal modules |
 | **Antigravity Utilities** | 4 runtime utilities              |

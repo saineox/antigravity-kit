@@ -662,6 +662,19 @@
       "scripts": [],
       "version": "1.1.0"
     },
+    "chrome-extension-fixing": {
+      "allowedTools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "path": "skills/chrome-extension-fixing/SKILL.md",
+      "scripts": [],
+      "version": "1.0.0"
+    },
     "cicd-architecture": {
       "allowedTools": [
         "Read",
