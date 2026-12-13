@@ -29,10 +29,11 @@ First understand **where** this request fits:
 
 | Context | Question Focus |
 |---------|----------------|
-| **Greenfield** (new project) | Foundation decisions: stack, hosting, scale |
-| **Feature Addition** | Integration points, existing patterns, breaking changes |
-| **Refactor** | Why refactor? Performance? Maintainability? What's broken? |
-| **Debug** | Symptoms → Root cause → Reproduction path |
+| **Greenfield** (new project) | Foundation decisions: stack, hosting, scale, prod-safety defaults |
+| **Brownfield / Feature Addition** | Working Baseline (`Must-Preserve`), callers/shared state, additive isolation vs. shared edit, non-destructive verification |
+| **Mixed State (Broken Old + Working New)** | Exact divergence point, Characterization ("Golden Master") test for working new code before touching shared helpers |
+| **Refactor** | Why refactor? Characterization tests first? Rollback boundary? |
+| **Debug** | Symptoms → Root cause → Safe isolated repro → Dual-side regression check |
 
 ### 3. Minimum Viable Questions
 
@@ -336,6 +337,38 @@ Based on your Instagram clone request:
 | DM | Defer to v2 | N/A |
 
 **Scope:** MVP covers the must-haves above; Video and DM deferred to v2.
+```
+
+### Brownfield, Mixed-State & Production Safety
+
+| Question | Why It Matters | Trade-offs |
+|---|---|---|
+| **Additive Wrapper / Strangler Fig or Shared-Core Edit?** | Wrapper/new flag preserves working older & newer callers with zero risk to untouched paths; shared edit fixes duplication but risks ping-pong breakage | +Zero regression vs. +Maintainability |
+| **Characterization ("Golden Master") Test First?** | Captures exact working behavior of older + newer functions before any edit so ping-pong breaks fail immediately | +Confidence vs. +10 min upfront |
+| **Main-Program CLI / API Compatibility?** | Keeps existing flags, exit codes, and response shapes intact; new behavior opts in via subcommand or safe default | +Prod safety vs. -Clean-slate API |
+| **Safe Verification Sandbox Target?** | `--dry-run`, `--check`, `-WhatIf`, temp dir, or staging mock avoids mutating live data/configs during `/verify` | +Prod safety vs. -Mock setup |
+
+---
+
+## 🧱 Example 2: Brownfield Mixed-State ("Broken Old + Working New")
+
+```markdown
+USER REQUEST: "Old CSV export fails on Unicode, while new JSON export works. Fix CSV and add --dry-run."
+
+STEP 0 (Baseline Map — Observed):
+- Working (Must-Preserve): `export_json()` at `exporter.py:88`, CLI default flags
+- Broken Target: `export_csv()` at `exporter.py:42` (ASCII open without `encoding="utf-8"`)
+- Shared Coupling: `load_records()` at `exporter.py:15` (used by BOTH `export_csv` and `export_json`)
+
+## 🔴 CRITICAL DECISIONS
+### 1. **Isolation Strategy (Protect Working `export_json`)**
+**Question:** Should we fix encoding strictly inside `export_csv()` or modify shared `load_records()`?
+**Options:**
+| Option | Weight | Existing Impact | Prod Safety | Best For |
+|---|---|---|---|---|
+| **A: Fix `export_csv()` only + add Golden Master test for `export_json()`** | Lightweight | Zero touch on `load_records()` / `export_json()` | Temp dir test + `--dry-run` preview | Preserving working new feature |
+| **B: Refactor `load_records()` for both** | Lightweight | Shared-core edit (risks `export_json()` contract) | Needs dual-side test first | Long-term DRY cleanup |
+**If Not Specified:** Option A (zero regression risk on working `export_json()`, verified in temp dir).
 ```
 
 ---

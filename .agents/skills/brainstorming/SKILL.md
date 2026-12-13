@@ -1,179 +1,98 @@
 ---
 name: brainstorming
-description: Socratic questioning protocol + user communication. MANDATORY for complex requests, new features, or unclear requirements. Includes progress reporting and error handling.
-when_to_use: "When exploring options before implementation, clarifying requirements, or when the user needs creative problem-solving. Use with /brainstorm workflow."
+description: Socratic questioning protocol + user communication. MANDATORY for complex requests, new features, or unclear requirements. Includes Preserve-First brownfield baseline, startup production safety, and zero-hallucination citation rules.
+when_to_use: "When exploring options before implementation, clarifying requirements, modifying existing code/scripts, or when the user needs creative problem-solving. Use with /brainstorm workflow."
 allowed-tools: Read, Glob, Grep
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Brainstorming & Communication Protocol
 
-> **MANDATORY:** Use for complex/vague requests, new features, updates.
+> **MANDATORY:** Use for complex/vague requests, new features, and brownfield updates.
+
+---
+
+## 0. Startup Alignment & Brownfield Gate (BEFORE Questions or Options)
+
+```text
+1. RECALL   → If .agents/memory/ exists, read MEMORY.md, issues-resolved.md, and feedback-history.md.
+              If ~/.gemini/config/SKILL_INDEX.md exists, note active central skills/workflows.
+2. CLASSIFY → Greenfield (empty/new) vs. Brownfield (existing app, script, or program).
+3. MAP      → On Brownfield, inspect real files FIRST and build a Working Baseline Map:
+              - Working Functions to Preserve (older + newer working behaviors)
+              - Target Broken / New Scope (exact behavior changing)
+              - Coupling & Prod-Safety Surface (callers, shared state/configs, CLI flags, test target)
+4. VERIFY   → Cite ONLY observed file:line paths & symbols. Tag unknowns `[UNVERIFIED]`.
+```
+
+### Non-Impact & Shift-Left Production-Safety Rules
+
+- **Non-Impact Restriction:** Existing working functionality MUST NOT be refactored, overwritten, or altered without an explicit, approved Preservation & Impact Plan.
+- **Shift-Left Production Safety:** Define backward compatibility, `--dry-run` / `--check` / safe-default behavior, rollback path, and isolated test targets *now* during brainstorm—never leave safety to `/verify` rework.
+- **Evidence-or-Unknown:** Never guess existing function behavior, CLI flags, or test results from memory; inspect or tag `[UNVERIFIED — inspect before edit]`.
 
 ---
 
 ## 🛑 SOCRATIC GATE (ENFORCEMENT)
 
-### When to Trigger
-
 | Pattern | Action |
-|---------|--------|
-| "Build/Create/Make [thing]" without details | 🛑 ASK 3 questions |
+|---|---|
+| "Build/Create/Make [thing]" without details | 🛑 ASK 3 strategic questions |
+| Existing app/script ("Broken old + working new" / "Add without breaking") | 🛑 Confirm Working Baseline + isolation strategy first |
 | Complex feature or architecture | 🛑 Clarify before implementing |
-| Update/change request | 🛑 Confirm scope |
-| Vague requirements | 🛑 Ask purpose, users, constraints |
+| Vague requirements | 🛑 Ask purpose, users, scope, safety constraints |
 
-### 🧠 Memory Check (2026.5.13 — Before Questioning)
+### 🚫 MANDATORY Protocol Before Implementation
 
-> Before asking questions, check if past context exists:
-
-```
-0. CHECK MEMORY — Does .agents/memory/MEMORY.md exist?
-   → YES: Read index. Apply relevant past decisions silently.
-          Skip questions already answered in memory.
-   → NO: Proceed with standard Socratic Gate.
-```
-
-### 🚫 MANDATORY: 3 Questions Before Implementation
-
-1. **STOP** - Do NOT start coding
-2. **CHECK** - Read `.agents/memory/` for past context on this topic
-3. **ASK** - Minimum 3 questions (skip any already answered via memory):
-   - 🎯 Purpose: What problem are you solving?
-   - 👥 Users: Who will use this?
-   - 📦 Scope: Must-have vs nice-to-have?
-4. **WAIT** - Get response before proceeding
-5. **SAVE** - After brainstorming, save key decisions: `/remember [decision]`
+1. **STOP** — Do NOT start coding or editing existing working files.
+2. **CHECK** — Run Step 0 (Memory + Skill Index + Brownfield Baseline Map).
+3. **ASK** — Minimum 3 blocking/high-leverage questions (skip items already answered in memory/code):
+   - 🎯 **Purpose & Target:** Exact behavior to add or fix?
+   - 🛡️ **Preservation & Prod Safety:** Which working functions/flags must remain untouched, and how will we test safely (dry-run/temp sandbox)?
+   - 📦 **Scope & Isolation:** Additive wrapper/adapter vs. shared-core edit?
+4. **WAIT** — Get user decision before handing off to `/plan`.
+5. **SAVE / CENTRALIZE** — After session, route workspace facts to `/remember` and reusable skill lessons to central AG Kit via `SKILL_INDEX.md`.
 
 ---
 
 ## 🧠 Dynamic Question Generation
 
-**⛔ NEVER use static templates.** Read `dynamic-questioning.md` for principles.
-
-### Core Principles
+**⛔ NEVER use static templates.** Read `dynamic-questioning.md` for domain & brownfield question banks.
 
 | Principle | Meaning |
-|-----------|---------|
-| **Questions Reveal Consequences** | Each question connects to an architectural decision |
-| **Context Before Content** | Understand greenfield/feature/refactor/debug context first |
-| **Minimum Viable Questions** | Each question must eliminate implementation paths |
-| **Generate Data, Not Assumptions** | Don't guess—ask with trade-offs |
+|---|---|
+| **Questions Reveal Consequences** | Connect every question to architecture, regression risk, or prod safety |
+| **Preserve-First Context** | Separate working older/newer functions from broken/new target before designing |
+| **Minimum Viable Questions** | Every question eliminates an implementation or regression fork |
+| **Evidence Over Assumptions** | Cite observed `file:line` coupling; never guess uninspected behavior |
 
-### Question Generation Process
-
-```
-1. Parse request → Extract domain, features, scale indicators
-2. Check available resources → Inspect existing package.json/deps and OS built-ins (PowerShell, Python stdlib, Node node:*)
-3. Identify decision points → Blocking vs. deferable
-4. Generate questions → Priority: P0 (blocking) > P1 (high-leverage) > P2 (nice-to-have)
-5. Format with trade-offs & footprint → What, Why, Weight (Lightweight/Heavy), Dependencies, Default
-```
-
-### Question Format (MANDATORY)
+### Mandatory Option Comparison Format
 
 ```markdown
 ### [PRIORITY] **[DECISION POINT]**
+**Question:** [Clear question grounded in observed files]
+**Why This Matters:** [Architectural, regression, or prod-safety consequence]
 
-**Question:** [Clear question]
+| Option | Weight | Deps | Existing Impact | Prod Safety | Pros | Cons |
+|---|---|---|---|---|---|---|
+| A | Lightweight | Native / Existing | Zero-Touch Additive | Isolated / Dry-Run | [+] | [-] |
 
-**Why This Matters:**
-- [Architectural consequence]
-- [Affects: cost/complexity/timeline/scale/resource footprint]
-
-**Options:**
-| Option | Weight | Dependencies | Pros | Cons | Best For |
-|--------|--------|--------------|------|------|----------|
-| A | Lightweight | Native / Existing | [+] | [-] | [Use case] |
-
-**If Not Specified:** [Default + rationale]
-```
-
-**For detailed domain-specific question banks and algorithms**, see: `dynamic-questioning.md`
-
----
-
-## Progress Reporting (PRINCIPLE-BASED)
-
-**PRINCIPLE:** Transparency builds trust. Status must be visible and actionable.
-
-### Status Board Format
-
-| Agent | Status | Current Task | Progress |
-|-------|--------|--------------|----------|
-| [Agent Name] | ✅🔄⏳❌⚠️ | [Task description] | [% or count] |
-
-### Status Icons
-
-| Icon | Meaning | Usage |
-|------|---------|-------|
-| ✅ | Completed | Task finished successfully |
-| 🔄 | Running | Currently executing |
-| ⏳ | Waiting | Blocked, waiting for dependency |
-| ❌ | Error | Failed, needs attention |
-| ⚠️ | Warning | Potential issue, not blocking |
-
----
-
-## Error Handling (PRINCIPLE-BASED)
-
-**PRINCIPLE:** Errors are opportunities for clear communication.
-
-### Error Response Pattern
-
-```
-1. Acknowledge the error
-2. Explain what happened (user-friendly)
-3. Offer specific solutions with trade-offs
-4. Ask user to choose or provide alternative
-```
-
-### Error Categories
-
-| Category | Response Strategy |
-|----------|-------------------|
-| **Port Conflict** | Offer alternative port or close existing |
-| **Dependency Missing** | Auto-install or ask permission |
-| **Build Failure** | Show specific error + suggested fix |
-| **Unclear Error** | Ask for specifics: screenshot, console output |
-
----
-
-## Completion Message (PRINCIPLE-BASED)
-
-**PRINCIPLE:** Celebrate success, guide next steps.
-
-### Completion Structure
-
-```
-1. Success confirmation (celebrate briefly)
-2. Summary of what was done (concrete)
-3. How to verify/test (actionable)
-4. Next steps suggestion (proactive)
+**If Not Specified:** [Safe default + rationale]
 ```
 
 ---
 
-## Communication Principles
+## Progress, Errors & Communication
 
-| Principle | Implementation |
-|-----------|----------------|
-| **Concise** | No unnecessary details, get to point |
-| **Visual** | Use emojis (✅🔄⏳❌) for quick scanning |
-| **Specific** | "~2 minutes" not "wait a bit" |
-| **Alternatives** | Offer multiple paths when stuck |
-| **Proactive** | Suggest next step after completion |
+- **Status Icons:** `✅` Completed | `🔄` Running | `⏳` Waiting | `❌` Error | `⚠️` Warning
+- **Error Pattern:** 1. Acknowledge → 2. Explain root cause with raw evidence → 3. Offer isolated fix options with trade-offs & rollback → 4. Ask before mutating.
+- **Completion Structure:** 1. Confirm outcome → 2. List changed files & dual-side verification proof → 3. Emit any `[Local Memory]` / `[Central Skill]` self-improvement candidate → 4. Suggest next step.
 
----
-
-## Anti-Patterns (AVOID)
+### Anti-Patterns (AVOID)
 
 | Anti-Pattern | Why |
-|--------------|-----|
-| Jumping to solutions before understanding | Wastes time on wrong problem |
-| Assuming requirements without asking | Creates wrong output |
-| Over-engineering first version | Delays value delivery |
-| Ignoring constraints | Creates unusable solutions |
-| "I think" phrases | Uncertainty → Ask instead |
-
----
+|---|---|
+| Proposing rewrites without mapping working functions | Breaks older/newer working code ("fix-old / break-new" ping-pong) |
+| Assuming uninspected code behavior or CLI flags | Hallucination risk → read `file:line` or tag `[UNVERIFIED]` |
+| Deferring prod safety & dry-run design until `/verify` | Causes end-of-cycle rework loops |
+| Mixing workspace secrets/facts into central skills | Pollutes shared kits; classify scope first |
