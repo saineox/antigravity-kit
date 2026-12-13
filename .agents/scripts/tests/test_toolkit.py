@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -232,6 +233,37 @@ eval(user_input)
         }
         self.assertLessEqual(topics, {path.name for path in (TOOLKIT / "memory").glob("*.md")})
         self.assertLessEqual(len((TOOLKIT / "memory/MEMORY.md").read_text("utf-8").splitlines()), 200)
+
+    def test_session_manager_cli_and_polyglot_detection(self):
+        script = SCRIPTS / "session_manager.py"
+        help_res = subprocess.run([sys.executable, str(script), "--help"], capture_output=True, text=True)
+        self.assertEqual(0, help_res.returncode)
+        self.assertIn("Session Manager", help_res.stdout)
+
+        bad_res = subprocess.run([sys.executable, str(script), "invalid-cmd"], capture_output=True, text=True)
+        self.assertNotEqual(0, bad_res.returncode)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "app.py").write_text("print('ok')\n", "utf-8")
+            (root / "deploy.ps1").write_text("Write-Output 'ok'\n", "utf-8")
+            tests_dir = root / "tests"
+            tests_dir.mkdir()
+            (tests_dir / "test_app.py").write_text("def test_ok(): pass\n", "utf-8")
+
+            info_res = subprocess.run(
+                [sys.executable, str(script), "info", str(root)],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(0, info_res.returncode)
+            payload = json.loads(info_res.stdout)
+            self.assertEqual("brownfield", payload["type"])
+            self.assertIn("Python", payload["stack"])
+            self.assertIn("PowerShell", payload["stack"])
+            self.assertIn("app.py", payload["entrypoints"])
+            self.assertIn("tests/test_app.py", payload["test_paths"])
+            self.assertIn("python -m unittest", payload["suggested_verify"])
 
 
 if __name__ == "__main__":
