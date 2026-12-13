@@ -215,7 +215,7 @@ Workflows are designed to chain forward cleanly across the full software and inf
 - **Discovery & Architecture:** Start with `/brainstorm` for Socratic exploration, then `/plan` for structured task breakdown with a 10-point `plan-review` critic gate.
 - **Implementation & Coordination:** Use `/create` for new modules, `/enhance` for existing code, or `/coordinate` for parallel multi-agent tasks.
 - **Verification & Bounded Debugging:** Always validate with `/test` and `/verify` before `/deploy`. For production, DevOps, or pipeline incidents where you want diagnosis first, run `/investigate` (strictly read-only with effectiveness % scoring) and then hand off to `/debug` (`max_iterations: 2`) only after approving a solution.
-- **Persistent Memory & Global Sync:** Use `/remember` for per-workspace `.agents/memory/`. To enable cross-workspace `/` commands and portable Slim Core / SRE skills across *all* repositories without workspace rule/memory bloat, run `node .agents/hooks/sync-global-plugins.mjs --apply --clean-legacy` (`personal-core`, `personal-sre-devops`, and `w-`-prefixed `personal-workflows`).
+- **Persistent Memory & Centralized Skill Sync:** Use `/remember` for per-workspace `.agents/memory/` and the 3-way router to promote reusable skill improvements centrally. Run `node .agents/hooks/sync-global-plugins.mjs --apply --clean-legacy` to install `personal-core`, `personal-sre-devops`, `personal-domain-skills`, and `w-`-prefixed `personal-workflows` globally while auto-generating `~/.gemini/config/SKILL_INDEX.md`.
 
 ## Quick Decision Tables (Why & Native vs. Kit)
 
@@ -260,7 +260,7 @@ Workflows are designed to chain forward cleanly across the full software and inf
 
 | Surface | Supported? | How to Use AG Kit There |
 |---|---|---|
-| **Antigravity IDE / Antigravity 2.0 UI** | ✅ **Yes** (via `~/.gemini/config/plugins/`) | Run `node .agents/hooks/sync-global-plugins.mjs --apply --clean-legacy` to enable all `61` skills + `14` `/w-*` slash commands across every workspace. |
+| **Antigravity IDE / Antigravity 2.0 UI** | ✅ **Yes** (via `~/.gemini/config/plugins/`) | Run `node .agents/hooks/sync-global-plugins.mjs --apply --clean-legacy` to enable all `62` skills + `14` `/w-*` slash commands + `~/.gemini/config/SKILL_INDEX.md` across every workspace. |
 | **Google Cloud Shell / Gemini CLI (`gemini`)** | ✅ **Yes** (via `gemini-extension` branch) | Clone `-b gemini-extension` and run `gemini extensions link ~/extensions/ag-kit`, then use `/ag-kit:investigate`, `/ag-kit:plan`, `/ag-kit:coordinate`, etc. |
 | **Cloud Shell Editor (Web IDE)** | ✅ **Yes** (integrated terminal) | Open Cloud Shell Editor and run `gemini` in the bottom terminal so editor and CLI share the same workspace. |
 | **Consumer Gemini Web App (`gemini.google.com`)** | ❌ **No** | Cannot load GitHub extensions, hooks, or local `SKILL.md` directories. *(Workaround: paste individual `SKILL.md` text into a custom Gem.)* |

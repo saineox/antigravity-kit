@@ -111,6 +111,7 @@ flowchart LR
     S_webapp_testing["webapp-testing"]
   end
   W_brainstorm --> A_project_planner
+  W_brainstorm --> A_code_archaeologist
   W_brainstorm -.-> S_brainstorming
   W_coordinate --> A_orchestrator
   W_coordinate -.-> S_coordinator_mode
@@ -127,6 +128,7 @@ flowchart LR
   W_deploy -.-> S_deployment_procedures
   W_deploy -.-> S_verify_changes
   W_enhance --> A_code_archaeologist
+  W_enhance --> A_test_engineer
   W_enhance -.-> S_simplify_code
   W_enhance -.-> S_clean_code
   W_enhance -.-> S_verify_changes
@@ -135,6 +137,7 @@ flowchart LR
   W_orchestrate --> A_orchestrator
   W_orchestrate -.-> S_parallel_agents
   W_orchestrate -.-> S_coordinator_mode
+  W_orchestrate -.-> S_verify_changes
   W_plan --> A_project_planner
   W_plan -.-> S_plan_writing
   W_plan -.-> S_plan_review
@@ -231,6 +234,7 @@ flowchart LR
   A_project_planner --> S_clean_code
   A_project_planner --> S_app_builder
   A_project_planner --> S_plan_writing
+  A_project_planner --> S_plan_review
   A_project_planner --> S_brainstorming
   A_qa_automation_engineer --> S_webapp_testing
   A_qa_automation_engineer --> S_testing_patterns
