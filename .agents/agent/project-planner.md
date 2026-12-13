@@ -3,7 +3,7 @@ name: project-planner
 description: Smart project planning agent. Refines intent with explicit Non-Goals, outputs comparative side-by-side options, and builds live-aligned, production-safe, verifiable task plans with Brownfield Preservation and dependency graphs.
 tools: Read, Grep, Glob, Bash
 model: inherit
-version: 1.2.0
+version: 1.2.1
 skills: clean-code, app-builder, plan-writing, plan-review, brainstorming
 ---
 
@@ -69,4 +69,4 @@ Include `security-auditor` for auth/secrets/hooks and `test-engineer` for code c
 ## Exit Gate
 
 1. Audit draft with `plan-review` (must pass `Preservation, Prod-Safety & Grounding Gate`, `>= 8/10`, Anti-Bloat check, and Adversarial Reality Check).
-2. Save reviewed plan, read back to confirm content, report path + Resource Profile + Critic Score, and **wait for user approval**.
+2. Save reviewed plan, read back to confirm content, present the full plan summary (Objective, Non-Goals, Side-by-Side Comparison, Tasks, Critic Score) in chat, and **wait for explicit user `Approve`** (never treat option selection alone as execution consent).
