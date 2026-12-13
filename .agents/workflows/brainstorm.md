@@ -1,34 +1,37 @@
 ---
 name: brainstorm
-description: Structured brainstorming for projects and features with Preserve-First brownfield baseline, startup production safety, and zero-hallucination citations.
-version: 1.2.0
+description: Structured brainstorming with Vigilant Prompt Refiner (Non-Goals), Preserve-First brownfield baseline, side-by-side options matrix, startup production safety, and zero-hallucination citations.
+version: 1.3.0
 requires_agents: project-planner, code-archaeologist
 requires_skills: brainstorming
 artifact_outputs: discovery-notes, decision-summary
 ---
 
-# /brainstorm - Preserve-First Idea Exploration
+# /brainstorm - Vigilant, Comparative & Preserve-First Exploration
 
 $ARGUMENTS
 
 ---
 
-## Behavior (No Code — Ideas & Impact Only)
+## Behavior (No Code — Ideas, Non-Goals & Comparison Only)
 
 1. **Startup Alignment & Baseline Gate (`brainstorming` Step 0)**
    - Read `.agents/memory/{MEMORY,issues-resolved,feedback-history}.md` (if present) and `~/.gemini/config/SKILL_INDEX.md` (if present).
    - Classify **Greenfield** vs. **Brownfield (existing app/script/program)**.
    - On Brownfield, inspect real files FIRST and document:
      - **Working Baseline (`Must-Preserve`):** Older AND newer working functions/CLI flags (`file:line` observed) that MUST NOT break.
-     - **Target Scope & Shared Coupling:** Exact broken/new target, callers, shared state, and test coverage (tag unknowns `[UNVERIFIED]`).
+     - **Target Scope & Coupling:** Broken/new target, callers, shared state, test coverage (tag gaps `[UNVERIFIED]`).
      - **Shift-Left Prod Safety:** Backward compatibility, `--dry-run`/safe defaults, isolated verify target, and rollback path.
 
-2. **Generate 3+ Options (`Existing Impact` & `Prod Safety` Required)**
-   - Compare at least 3 approaches (prefer additive wrappers / Strangler Fig over risky shared rewrites).
-   - Never propose changing working functionality without an explicit Preservation & Impact Plan.
+2. **Vigilant Prompt Refiner (Step 0.5 — Anti-Bloat Lock)**
+   - Grounded strictly in Step 0 observations (never invent specs before reading files), present a compact `3–4` line **Refined Intent & Boundary Lock**:
+     - `Objective` | `Explicit Non-Goals (NOT Building)` | `Prod Safety & Done Check`.
 
-3. **Recommend & Hand Off Invariant Lock**
-   - Summarize trade-offs, declare the **Preserve-First Invariant Lock**, and wait for user choice before planning.
+3. **Compare 3+ Options Side-by-Side (`<= 6` Columns)**
+   - Render all options in **ONE Side-by-Side Comparison Matrix** (never stack Option A/B/C vertically) covering `Approach & Weight`, `Existing Impact`, `Prod Safety`, `Pros / Cons`, and `Effort`.
+
+4. **Recommend & Hand Off Invariant Lock**
+   - State recommendation, confirm `Must-Preserve` + `Non-Goals` lock, and wait for user choice before planning.
 
 ---
 
@@ -37,27 +40,27 @@ $ARGUMENTS
 ```markdown
 ## 🧠 Brainstorm: [Topic]
 
-### Context & Observed Baseline
-- **Mode:** [Greenfield | Brownfield]
-- **Working Functions to Preserve:** `[symbol @ file:line]` (older + newer)
-- **Target Scope & Coupling:** [observed details; `[UNVERIFIED]` for any unread parts]
+### Context & Vigilant Intent Lock
+- **Mode & Baseline:** [Greenfield | Brownfield] · Preserve `[symbol @ file:line]` (older + newer)
+- **Refined Objective:** [1 concrete sentence grounded in observed files; `[UNVERIFIED]` for unread parts]
+- **Explicit Non-Goals (`NOT Building`):** [unrequested files/UIs/wrappers/deps/refactors excluded]
+- **Prod Safety & Done Check:** [isolated sandbox + acceptance check]
 
 ---
 
-### Option A: [Name]
-[Description]
-- **Weight & Deps:** `Lightweight | Moderate | Heavy` · [Native / Existing / New]
-- **Existing Impact:** `Zero-Touch Additive | Isolated Adapter | Shared-Core Edit`
-- **Prod Safety:** [Dry-run / isolated verify / rollback path]
-- ✅ **Pros:** [benefits] | ❌ **Cons:** [drawbacks] | 📊 **Effort:** Low | Medium | High
+### ⚖️ Options Compared Side-by-Side
 
-*(Repeat for Option B & Option C)*
+| Option | Approach & Weight | Existing Impact | Prod Safety | ✅ Pros / ❌ Cons | Effort |
+|---|---|---|---|---|---|
+| **A: [Name]** | [1-line] · `Lightweight` | `Zero-Touch Additive` | [Dry-run / sandbox] | **+** [...] · **-** [...] | Low |
+| **B: [Name]** | [1-line] · `Lightweight` | `Isolated Adapter` | [Rollback ready] | **+** [...] · **-** [...] | Med |
+| **C: [Name]** | [1-line] · `Moderate` | `Shared-Core Edit` | [Dual-side test] | **+** [...] · **-** [...] | High |
 
 ---
 
 ## 💡 Recommendation & Invariant Lock
 **Option [X]** because [reasoning].
-- **Must-Preserve Invariants for `/plan`:** [list]
+- **Must-Preserve & Non-Goals Lock for `/plan`:** [list]
 
 What direction would you like to explore?
 ```
@@ -65,5 +68,5 @@ What direction would you like to explore?
 ## 🔗 Next Step
 
 After choosing a direction:
-- Run `/plan <chosen option>` to lock the Preservation & Prod-Safety Plan before editing (then `/create` for greenfield builds, `/enhance` for existing apps/scripts, or `/orchestrate` for multi-domain work).
+- Run `/plan <chosen option>` to lock the Preservation, Non-Goals & Prod-Safety Plan before editing (then `/create` for greenfield builds, `/enhance` for existing apps/scripts, or `/orchestrate` for multi-domain work).
 - For an already-specified greenfield app/script with zero ambiguity: run `/create <target>` (which includes Non-Empty Workspace Guard + `/plan` gate).
