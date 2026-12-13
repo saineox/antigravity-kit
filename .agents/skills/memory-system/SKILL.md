@@ -1,189 +1,55 @@
 ---
 name: memory-system
-description: Persistent cross-session memory management. Enables agents to remember user preferences, project conventions, and past decisions across different sessions using a structured MEMORY.md index and topic files.
-when_to_use: "When the user says 'remember this', 'save this for later', 'don't forget', or when starting a new session and needing to recall past context. Also when /remember workflow is invoked."
+description: Persistent cross-session memory management with startup feedback recall, lazy per-workspace isolation, and centralized skill evolution routing.
+when_to_use: "When the user says 'remember this', 'save this for later', 'don't forget', when starting a session needing past context, or when /remember is invoked."
 allowed-tools: Read, Write, Grep, Glob
-version: 1.1.0
+version: 1.2.0
 effort: low
 ---
 
-# Memory System — Persistent Cross-Session Memory
+# Memory System — Cross-Session Recall & Evolution Router
 
-> Enables agents to remember across sessions. Never re-discover what was already learned.
+> Never re-discover what was already learned, and never confuse local project memory with reusable global skills.
 
-## Overview
+## Architecture (Strictly Per-Workspace)
 
-The Memory System provides **persistent, searchable memory** that survives across sessions. Instead of re-explaining preferences, conventions, and past decisions every time, agents read a structured MEMORY.md index and topic files.
-
-**Token Impact:** +1,000 tokens to load index, but saves 3,000-10,000 tokens by eliminating re-discovery.
-
----
-
-## Architecture
-
-```
+```text
 .agents/memory/
-├── MEMORY.md              ← Lightweight index (max 200 lines)
-├── user-preferences.md    ← Topic file: user role, style, tools
-├── project-conventions.md ← Topic file: coding standards, patterns
-├── tech-decisions.md      ← Topic file: past architectural decisions
-├── feedback-history.md    ← Topic file: what user liked/disliked
-├── issues-resolved.md     ← Topic file: resolved bugs & root causes
-└── [topic-name].md        ← Additional topic files as needed
+├── MEMORY.md              ← Lightweight index (< 200 lines)
+├── user-preferences.md    ← Role, preferences, tools
+├── project-conventions.md ← Coding standards, git conventions
+├── tech-decisions.md      ← Past architectural decisions
+├── feedback-history.md    ← Corrective feedback (fed into startup checks)
+└── issues-resolved.md     ← Resolved bugs, root causes, prevention rules
 ```
 
----
-
-## MEMORY.md Index Format
-
-The index is a **lightweight pointer file** — short entries that reference topic files for details.
-
-**Rules:**
-- Maximum **200 lines** total
-- Each entry: **~150 characters max**
-- Format: `- [type] summary → topic-file.md`
-- Types: `[user]` `[feedback]` `[project]` `[reference]`
-
-**Example:**
-```markdown
-# Memory Index
-
-## User
-- [user] Prefers dark mode, uses Windows 11, PowerShell → user-preferences.md
-- [user] Senior DevOps engineer, 8 years experience → user-preferences.md
-- [user] Primary language: English, sometimes Turkish → user-preferences.md
-
-## Project
-- [project] Always use bun instead of npm → project-conventions.md
-- [project] Tailwind v4 preferred, no v3 → tech-decisions.md
-- [project] No purple/violet colors in UI → project-conventions.md
-
-## Feedback
-- [feedback] User likes concise responses, no filler → feedback-history.md
-- [feedback] User dislikes verbose explanations → feedback-history.md
-- [feedback] User prefers tables over bullet lists → feedback-history.md
-
-## Reference
-- [reference] Squid proxy runs on port 3128 → infrastructure-notes.md
-- [reference] Git workflow: feature branches → main → project-conventions.md
-```
+### Strict `MEMORY.md` & Topic Schema
+- Index max **200 lines**; entries **~150 chars max**: `- [type] summary → topic-file.md` (`user | feedback | project | reference`).
+- Topic files require YAML frontmatter: `type`, `created`, `updated`.
+- **Never store:** Secrets, tokens, passwords, private keys, raw transcripts, or code-derivable deps.
 
 ---
 
-## Topic File Format
+## 3-Way Scope Router (Memory vs. Private Plugin vs. Central Skill)
 
-Each topic file has **frontmatter** and **structured content**:
+| Signal | Destination | Action |
+|---|---|---|
+| Repo-specific convention, fix, or user note | **Local `.agents/memory/`** | Append to topic file + 1-line `MEMORY.md` pointer |
+| Proprietary / internal / client workflow | **Private Plugin** (`~/.gemini/config/plugins/<private>/`) | Keep strictly outside tracked OSS repo |
+| Reusable cross-workspace pattern or fix | **Central AG Kit** (`SKILL_INDEX.md` → `Central AG Kit Root`) | Propose edit + minor SemVer + `.agents/CHANGELOG.md` → confirm → sync (`sync-global-plugins.mjs --apply --clean-legacy`) |
 
-```markdown
----
-type: user | feedback | project | reference
-created: 2026-04-01
-updated: 2026-04-01
----
-
-# User Preferences
-
-## Development Environment
-- OS: Windows 11
-- Shell: PowerShell
-- Editor: Cursor / Windsurf
-- Package Manager: bun (NOT npm)
-
-## Communication Style
-- Prefers concise responses
-- Likes tables for comparisons
-- Dislikes verbose explanations
-```
-
----
-
-## Memory Taxonomy
-
-| Type | What to Store | Example |
-|------|--------------|---------|
-| **user** | Role, preferences, tools, communication style | "Senior DevOps, prefers dark mode" |
-| **feedback** | What user liked/disliked about agent output | "User said 'too verbose', prefers tables" |
-| **project** | Coding standards, tech choices, conventions | "Use bun not npm, Tailwind v4" |
-| **reference** | Non-sensitive infrastructure notes, public URLs, configs | "Prod API hostname and port" |
-
----
-
-## What NOT to Save
-
-| Don't Save | Why |
-|---|---|
-| Secrets, credentials, tokens, passwords, private keys, or API keys | Memory is persistent and may be shared across sessions |
-| Information derivable from code | Read `package.json` instead of memorizing deps |
-| Temporary debug context | Clutters memory, not useful later |
-| Exact code snippets | Code changes — memory becomes stale |
-| File paths that may move | Use glob patterns or descriptions instead |
-| Entire conversation transcripts | Memory is for distilled insights only |
+Never edit disposable global plugin copies in `~/.gemini/config/plugins/personal-*` directly—updates are overwritten on next sync.
 
 ---
 
 ## Operations
 
-### Save (Trigger: user says "remember", "save", "don't forget")
+### 1. Startup Recall (`Session Start` + `/brainstorm` + `/plan`)
+1. Check if `.agents/memory/MEMORY.md` exists: if **NO**, skip silently (do NOT create `.agents/memory/` until `/remember` is explicitly invoked).
+2. If **YES**, read `MEMORY.md`, `feedback-history.md`, and `issues-resolved.md` so past corrections & root causes actively constrain plans silently.
 
-1. Identify the information type (user/feedback/project/reference)
-2. Check if relevant topic file exists
-3. If yes → append to existing topic file
-4. If no → create new topic file with frontmatter
-5. Update MEMORY.md index with one-line pointer
-6. Confirm to user: "Saved to memory: [summary]"
-
-### Recall (Trigger: session start, or "what do you remember about X")
-
-1. Read `.agents/memory/MEMORY.md` index
-2. Scan for relevant entries matching the current task
-3. If match found → read the referenced topic file
-4. Apply recalled context silently (don't recite memories unless asked)
-
-### Search (Trigger: "do I have any notes about X")
-
-1. Grep across `.agents/memory/*.md` for the search term
-2. Return matching entries with file references
-3. Offer to read full topic file if user wants details
-
-### Prune (Trigger: index exceeds 200 lines)
-
-1. Warn: "Memory index is getting large (X lines). Review recommended."
-2. Suggest merging related entries
-3. Suggest archiving old entries to `memory/archive/`
-4. Never auto-delete — always ask user first
-
----
-
-## Session Start Protocol
-
-At the start of every session:
-
-```
-1. Check: Does `.agents/memory/MEMORY.md` exist?
-   → YES: Read index. Apply relevant context silently.
-   → NO: Continue without memory. Create on first "remember" trigger.
-
-2. Apply memory WITHOUT reciting it.
-   ❌ WRONG: "I remember you prefer dark mode and use bun..."
-   ✅ RIGHT: (silently apply preferences, use bun in commands)
-
-3. Exception: If user asks "what do you remember?" → recite relevant memories.
-```
-
-### Per-Workspace Isolation & Lazy Initialization
-
-- **Never bundle memory globally:** Keep global plugins strictly for skills, never `.agents/memory/`. Cross-repo memories waste context tokens and pollute unrelated projects.
-- **Lazy creation only:** Do not create `.agents/memory/` in new or uninitialized workspaces until `/remember` is explicitly invoked.
-- **Keep third-party repos clean:** When taking private notes inside an external repository, ignore `.agents/memory/` locally in `.git/info/exclude` instead of modifying tracked `.gitignore`.
-
----
-
-## Memory vs. Plan vs. Task
-
-| Artifact | Purpose | Lifespan | Location |
-|----------|---------|----------|----------|
-| **Memory** | Cross-session knowledge | Permanent until pruned | `.agents/memory/` |
-| **Plan** | Task breakdown for current project | Until project complete | Project root |
-| **Task** | Progress tracker for current session | Until session ends | Artifact directory |
-
-> Memory = what you KNOW. Plan = what you'll DO. Task = what you're DOING NOW.
+### 2. Save & Prune
+1. Classify scope via the 3-Way Router above.
+2. For `[Local Memory]`: update or create topic file (`type`, `created`, `updated`), add 1-line `MEMORY.md` pointer, and confirm path + summary.
+3. For third-party repos: ignore `.agents/memory/` via `.git/info/exclude` (never modify upstream `.gitignore`).
+4. Never bundle `.agents/memory/` into global plugins; warn before pruning `> 200` lines and never auto-delete.

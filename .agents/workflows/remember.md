@@ -1,72 +1,41 @@
 ---
 name: remember
-description: Save information to persistent memory for cross-session recall. Stores preferences, conventions, decisions, and context.
-version: 1.0.0
+description: Save durable project memory locally AND route reusable cross-workspace skill/workflow/rule improvements to central AG Kit via SKILL_INDEX.md.
+version: 1.1.0
 requires_agents: orchestrator
 requires_skills: memory-system
 artifact_outputs: memory-entry
 ---
 
-# /remember — Persistent Memory Management
+# /remember — Memory & Centralized Skill Evolution
 
 $ARGUMENTS
 
 ---
 
-## 🔴 CRITICAL RULES
+## 🔴 3-Way Scope & Centralization Router (Check First)
 
-1. **Load memory-system skill** — Read `.agents/skills/memory-system/SKILL.md` first
-2. **Never auto-delete memories** — Always ask user before pruning
-3. **Keep index under 200 lines** — Warn if approaching limit
-4. **Distill, don't copy** — Save insights, not full conversations
-
----
-
-## Task
-
-Use the `memory-system` skill to save information:
-
-```
-CONTEXT:
-- User wants to remember: $ARGUMENTS
-- Memory location: .agents/memory/
-
-WORKFLOW:
-1. CLASSIFY the information type: user | feedback | project | reference
-2. CHECK if relevant topic file exists in .agents/memory/
-3. SAVE to appropriate topic file (create if needed)
-4. UPDATE .agents/memory/MEMORY.md index with one-line pointer
-5. CONFIRM to user what was saved
-
-RULES:
-1. Follow memory-system/SKILL.md taxonomy
-2. Keep index entries under 150 characters
-3. Topic files must have frontmatter (type, created, updated)
-4. Don't save information derivable from code
-5. Don't save temporary debug context
-```
+1. **Workspace-Only Fact (`[Local Memory]`):** Project configs, repo conventions, local root causes → save ONLY to local `.agents/memory/`.
+2. **Proprietary / Internal Pattern (`[Private Plugin]`):** Corporate/client-specific tools or endpoints → route to local private plugin (NEVER tracked OSS repo).
+3. **Reusable Cross-Workspace Skill/Workflow/Rule (`[Central AG Kit]`):**
+   - Read `~/.gemini/config/SKILL_INDEX.md` (if present) to locate `Central AG Kit Root`, existing skill name, and current SemVer.
+   - **Never** silently edit disposable copies under `~/.gemini/config/plugins/personal-*` (sync overwrites them) or duplicate skills into unrelated repos.
+   - Propose the exact skill file + minor SemVer bump + `.agents/CHANGELOG.md` entry to the user; on approval, update Central AG Kit and run `sync-global-plugins.mjs --apply --clean-legacy` (or stage in `.local_plans/skill-proposals/` if central repo is absent on this machine).
 
 ---
+
+## Memory Rules (`memory-system`)
+
+1. **Load `memory-system` skill** — Check `.agents/memory/MEMORY.md` before creating/updating entries.
+2. **Keep index `< 200` lines** and entries `<= 150` chars (`- [type] summary → topic-file.md`).
+3. **Topic Frontmatter:** `type` (`user | feedback | project | reference`), `created`, `updated`.
+4. **Never auto-delete memories** and **never store secrets/tokens/keys** or raw code dumps.
 
 ## Expected Output
 
-```
-[OK] Saved to memory
-
-Type: [user/feedback/project/reference]
-File: .agents/memory/[topic-file].md
-Entry: [one-line summary of what was saved]
-
-This will be available in future sessions.
-```
-
----
-
-## Usage Examples
-
-```
-/remember I prefer using bun instead of npm
-/remember Our API uses JWT with httpOnly cookies
-/remember The production server is at api.example.com:8080
-/remember I like concise responses with tables
+```text
+[OK] Classified & Saved: <[Local Memory] | [Private Plugin] | [Central AG Kit Proposal]>
+Target: <exact path>
+Summary: <1-line insight or skill improvement>
+Sync Status: <Local only | Staged proposal | Pending / Synced via SKILL_INDEX.md>
 ```

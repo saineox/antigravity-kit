@@ -83,14 +83,16 @@ function parseArgs(argv) {
     pack: 'all',
     workflowPrefix: 'w-',
     cleanLegacy: false,
-    apply: false
+    apply: false,
+    isExport: false
   };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--root') options.root = path.resolve(argv[++i]);
     else if (arg === '--target' || arg === '--export') {
       options.target = path.resolve(argv[++i]);
-      if (arg === '--export') options.apply = true;
+      options.apply = true;
+      if (arg === '--export') options.isExport = true;
     } else if (arg === '--pack') options.pack = argv[++i];
     else if (arg === '--workflow-prefix') options.workflowPrefix = argv[++i] ?? '';
     else if (arg === '--clean-legacy') options.cleanLegacy = true;
@@ -102,6 +104,15 @@ function parseArgs(argv) {
     throw new Error(`--pack must be one of: all, ${Object.keys(PLUGIN_PACKS).join(', ')}`);
   }
   return options;
+}
+
+/** Read version string from YAML frontmatter when present. */
+function readFrontmatterVersion(markdownText) {
+  const normalized = markdownText.replace(/\r\n/g, '\n');
+  const fmMatch = normalized.match(/^---\n([\s\S]*?)\n---\n/);
+  if (!fmMatch) return 'unversioned';
+  const verLine = fmMatch[1].split('\n').find(line => line.startsWith('version:'));
+  return verLine ? verLine.slice('version:'.length).trim().replace(/^['"]|['"]$/g, '') : 'unversioned';
 }
 
 /** Extract frontmatter description and body from a workflow Markdown file. */
@@ -127,7 +138,8 @@ export function planPluginSync({
   target = path.join(os.homedir(), '.gemini', 'config', 'plugins'),
   pack = 'all',
   workflowPrefix = 'w-',
-  cleanLegacy = false
+  cleanLegacy = false,
+  isExport = false
 } = {}) {
   const skillsRoot = path.join(root, '.agents', 'skills');
   const workflowsRoot = path.join(root, '.agents', 'workflows');
@@ -144,6 +156,7 @@ export function planPluginSync({
     const sourceType = spec.sourceType || 'skills';
     const included = [];
     const exported = [];
+    const entriesMeta = [];
     const missing = [];
     let entries = spec.skills;
     if (sourceType === 'all-remaining-skills') {
@@ -156,16 +169,27 @@ export function planPluginSync({
       if (sourceType === 'workflows') {
         const wfFile = path.join(workflowsRoot, `${entry}.md`);
         if (fs.existsSync(wfFile)) {
+          const exportedName = `${workflowPrefix}${entry}`;
           included.push(entry);
-          exported.push(`${workflowPrefix}${entry}`);
+          exported.push(exportedName);
+          entriesMeta.push({
+            name: exportedName,
+            version: readFrontmatterVersion(fs.readFileSync(wfFile, 'utf8')),
+            source: `.agents/workflows/${entry}.md`
+          });
         } else {
           missing.push(entry);
         }
       } else {
-        const skillDir = path.join(skillsRoot, entry);
-        if (fs.existsSync(path.join(skillDir, 'SKILL.md'))) {
+        const skillFile = path.join(skillsRoot, entry, 'SKILL.md');
+        if (fs.existsSync(skillFile)) {
           included.push(entry);
           exported.push(entry);
+          entriesMeta.push({
+            name: entry,
+            version: readFrontmatterVersion(fs.readFileSync(skillFile, 'utf8')),
+            source: `.agents/skills/${entry}/SKILL.md`
+          });
         } else {
           missing.push(entry);
         }
@@ -180,10 +204,83 @@ export function planPluginSync({
       destination: path.join(target, spec.id),
       included,
       exported,
+      entriesMeta,
       missing
     };
   });
-  return {root, target, skillsRoot, workflowsRoot, cleanLegacy, legacySkillsDir: path.join(path.dirname(target), 'skills'), packs};
+  return {
+    root,
+    target,
+    skillsRoot,
+    workflowsRoot,
+    cleanLegacy,
+    isExport,
+    legacySkillsDir: path.join(path.dirname(target), 'skills'),
+    packs
+  };
+}
+
+/** Discover non-AG-Kit plugins already installed alongside modular packs. */
+function detectExternalPlugins(targetDir) {
+  const managedIds = new Set(Object.values(PLUGIN_PACKS).map(item => item.id));
+  if (!fs.existsSync(targetDir)) return [];
+  return fs.readdirSync(targetDir, {withFileTypes: true})
+    .filter(d => d.isDirectory() && !managedIds.has(d.name))
+    .map(d => {
+      const pluginDir = path.join(targetDir, d.name);
+      const skillsDir = path.join(pluginDir, 'skills');
+      const skills = fs.existsSync(skillsDir)
+        ? fs.readdirSync(skillsDir, {withFileTypes: true})
+            .filter(s => s.isDirectory() && fs.existsSync(path.join(skillsDir, s.name, 'SKILL.md')))
+            .map(s => s.name)
+            .sort()
+        : [];
+      return {id: d.name, path: pluginDir, skills};
+    })
+    .filter(item => item.skills.length > 0 || fs.existsSync(path.join(item.path, 'plugin.json')))
+    .sort((a, b) => a.id.localeCompare(b.id));
+}
+
+/** Generate compact cross-workspace SKILL_INDEX.md alongside global plugins. */
+export function renderSkillIndex(plan, written) {
+  const syncTime = new Date().toISOString();
+  const totalSkills = written.reduce((sum, item) => sum + item.skillCount, 0);
+  const external = detectExternalPlugins(plan.target);
+  const packSummary = written.map(item => `${item.id} (${item.skillCount})`).join(', ');
+  const lines = [
+    '# Global Skill & Workflow Index (Auto-Generated)',
+    '',
+    `- **Central AG Kit Root:** \`${plan.root}\``,
+    `- **Last Global Sync:** \`${syncTime}\` (\`${totalSkills}\` skills/workflows across \`${written.length}\` packs: ${packSummary})`,
+    `- **Central Changelog:** \`${path.join(plan.root, '.agents', 'CHANGELOG.md')}\``,
+    `- **Re-Sync Command:** \`node "${path.join(plan.root, '.agents', 'hooks', 'sync-global-plugins.mjs')}" --apply --clean-legacy\``,
+    `- **Bundle Command:** \`powershell -File "${path.join(plan.root, '.local_machine_bundle', '00-main-machine-pack-bundle.ps1')}"\``,
+    '- **Centralization Rule:** Never edit `~/.gemini/config/plugins/personal-*` directly (overwritten on sync). Propose reusable updates in Central AG Kit (or stage in `.local_plans/skill-proposals/` if central repo is unavailable) and re-sync.',
+    external.length
+      ? `- **External / Private Plugins:** ${external.map(p => `\`${p.id}\` (${p.skills.length} skills)`).join(', ')}`
+      : '- **External / Private Plugins:** None detected',
+    '',
+    '## Centralized Inventory',
+    '',
+    '| Name | Pack | Version | Central Source | Installed Path |',
+    '|---|---|---|---|---|'
+  ];
+
+  for (const item of plan.packs) {
+    if (item.included.length === 0) continue;
+    for (const entry of item.entriesMeta || []) {
+      const installed = path.join(item.destination, 'skills', entry.name, 'SKILL.md');
+      lines.push(`| \`${entry.name}\` | \`${item.id}\` | \`${entry.version}\` | \`${entry.source}\` | \`${installed}\` |`);
+    }
+  }
+
+  if (external.length) {
+    lines.push('', '## External / Private Plugins', '');
+    for (const plugin of external) {
+      lines.push(`- **\`${plugin.id}\`** (\`${plugin.path}\`): ${plugin.skills.map(s => `\`${s}\``).join(', ') || 'manifest-only'}`);
+    }
+  }
+  return `${lines.join('\n')}\n`;
 }
 
 /** Write selected skill packs cleanly into the target directory. */
@@ -215,7 +312,13 @@ export function applyPluginSync(plan) {
     }
     written.push({id: item.id, destination: item.destination, skillCount: item.included.length, exported: item.exported});
   }
-  return written;
+  let indexPath = null;
+  if (!plan.isExport && written.length > 0) {
+    indexPath = path.join(path.dirname(plan.target), 'SKILL_INDEX.md');
+    fs.mkdirSync(path.dirname(indexPath), {recursive: true});
+    fs.writeFileSync(indexPath, renderSkillIndex(plan, written), 'utf8');
+  }
+  return Object.assign(written, {indexPath});
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
@@ -237,6 +340,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     if (options.apply) {
       const result = applyPluginSync(plan);
       console.log(`Synced ${result.length} modular plugin pack(s) (rules and memory excluded).`);
+      if (result.indexPath) {
+        console.log(`Updated centralized skill index: ${result.indexPath}`);
+      }
     } else {
       console.log('Check only. Run with --apply to install globally or --export <dir> for portable transfer.');
     }

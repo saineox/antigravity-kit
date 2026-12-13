@@ -100,7 +100,15 @@ test('global plugin sync installs modular skill packs without rules or memory', 
       assert.ok(fs.existsSync(path.join(pack.destination, 'skills')));
       assert.equal(fs.existsSync(path.join(pack.destination, 'rules')), false);
       assert.equal(fs.existsSync(path.join(pack.destination, 'memory')), false);
+      assert.equal(fs.existsSync(path.join(pack.destination, 'SKILL_INDEX.md')), false);
     }
+
+    const indexPath = path.join(temporary, 'SKILL_INDEX.md');
+    assert.ok(fs.existsSync(indexPath));
+    const indexText = fs.readFileSync(indexPath, 'utf8');
+    assert.match(indexText, /Central AG Kit Root:/);
+    assert.match(indexText, /`brainstorming` \| `personal-core` \| `1\.2\.0`/);
+    assert.match(indexText, /`w-investigate` \| `personal-workflows`/);
 
     assert.ok(fs.existsSync(path.join(pluginsDir, 'personal-domain-skills', 'skills', 'coordinator-mode', 'SKILL.md')));
     assert.ok(fs.existsSync(path.join(pluginsDir, 'personal-domain-skills', 'skills', 'testing-patterns', 'SKILL.md')));
@@ -122,6 +130,7 @@ test('global plugin sync installs modular skill packs without rules or memory', 
     assert.equal(cli.status, 0);
     assert.ok(fs.existsSync(path.join(exportDir, 'personal-core', 'skills', 'bash-linux', 'SKILL.md')));
     assert.ok(fs.existsSync(path.join(exportDir, 'personal-core', 'skills', 'systematic-debugging', 'SKILL.md')));
+    assert.equal(fs.existsSync(path.join(exportDir, 'SKILL_INDEX.md')), false);
     assert.equal(fs.existsSync(path.join(exportDir, 'personal-sre-devops')), false);
     assert.equal(fs.existsSync(path.join(exportDir, 'personal-workflows')), false);
   } finally {
