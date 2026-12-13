@@ -169,9 +169,9 @@ Cài plugin là tùy chọn; `.agents/` trong repository vẫn là source of tru
 
 | Thành phần | Số lượng | Mục đích |
 | --- | ---: | --- |
-| Agents | 20 | Vai trò chuyên môn và điều phối |
-| Skills | 47 | Tri thức domain tải theo nhu cầu và helper có thể chạy |
-| Workflows | 13 | Quy trình slash command lặp lại được |
+| Agents | 22 | Vai trò chuyên môn và điều phối |
+| Skills | 62 | Tri thức domain tải theo nhu cầu và helper có thể chạy |
+| Workflows | 14 | Quy trình slash command lặp lại được |
 | Rules | 6 | Ràng buộc routing, safety, design và coding toàn workspace |
 | Memory topics | 4 topic bắt buộc cùng index | Quy ước, quyết định, preference và feedback dài hạn |
 
@@ -192,6 +192,7 @@ npm run check:agents
 | `/debug` | Phân tích nguyên nhân gốc dựa trên bằng chứng |
 | `/deploy` | Thực hiện pre-flight và quy trình triển khai production |
 | `/enhance` | Thay đổi codebase hiện tại một cách an toàn |
+| `/investigate` | Phân tích nguyên nhân gốc ở chế độ read-only và chấm điểm hiệu quả % trước khi sửa |
 | `/orchestrate` | Lập kế hoạch, xin phê duyệt, giao việc và verify |
 | `/plan` | Tạo kế hoạch và checklist triển khai |
 | `/preview` | Quản lý preview server cục bộ |

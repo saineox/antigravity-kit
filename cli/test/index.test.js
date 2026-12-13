@@ -26,7 +26,15 @@ test("CLI runs when invoked through an npm bin symlink", async (t) => {
     const binDir = path.join(dir, ".bin");
     await mkdir(binDir);
     const link = path.join(binDir, "ag-kit");
-    await symlink(path.resolve("bin/index.js"), link);
+    try {
+        await symlink(path.resolve("bin/index.js"), link);
+    } catch (error) {
+        if (process.platform === "win32" && error?.code === "EPERM") {
+            t.skip("Windows symlink privilege (Developer Mode) unavailable");
+            return;
+        }
+        throw error;
+    }
 
     const { stdout } = await run(process.execPath, [link, "--version"]);
     assert.match(stdout.trim(), /^\d{4}\.\d+\.\d+$/);

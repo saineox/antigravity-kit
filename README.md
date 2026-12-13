@@ -28,7 +28,7 @@ AG Kit installs a complete `.agents/` workspace contract. Antigravity is the sup
 | Capability | Production implementation |
 | --- | --- |
 | Rules and skill discovery | `.agents/rules/`, `.agents/skills/`, `.agents/workflows/` |
-| Specialist routing | 20 role definitions and intelligent-routing skills |
+| Specialist routing | 22 role definitions and intelligent-routing skills |
 | Persistent context | `.agents/memory/` and context-compression guidance |
 | Orchestration | `/coordinate`, `/orchestrate`, Antigravity `/agents` and `/tasks` |
 | MCP | Workspace config plus explicit, backup-aware sync helper |

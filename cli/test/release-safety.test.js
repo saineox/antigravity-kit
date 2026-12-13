@@ -61,9 +61,16 @@ test("release versions stay aligned across packages, locks, and toolkit", async 
 });
 
 test("public documentation reflects current paths and inventory", async () => {
+    const manifest = await readJson(".agents/manifest.json");
+    const agentCount = Object.keys(manifest.agents).length;
+    const skillCount = Object.keys(manifest.skills).length;
+    const workflowCount = Object.keys(manifest.workflows).length;
+
     for (const file of ["README.md", "README-VI.md"]) {
         const content = await read(file);
-        assert.match(content, /\|\s*(?:\*\*)?Skills(?:\*\*)?\s*\|\s*47\s*\|/);
+        assert.match(content, new RegExp(`\\|\\s*(?:\\*\\*)?Agents(?:\\*\\*)?\\s*\\|\\s*${agentCount}\\s*\\|`));
+        assert.match(content, new RegExp(`\\|\\s*(?:\\*\\*)?Skills(?:\\*\\*)?\\s*\\|\\s*${skillCount}\\s*\\|`));
+        assert.match(content, new RegExp(`\\|\\s*(?:\\*\\*)?Workflows(?:\\*\\*)?\\s*\\|\\s*${workflowCount}\\s*\\|`));
         assert.doesNotMatch(content, /ln -s ~\/\.ag-kit\/\.agents \.agent(?:\s|$)/);
         assert.match(content, /ag-kit rollback/);
     }
