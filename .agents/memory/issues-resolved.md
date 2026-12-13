@@ -1,7 +1,7 @@
 ---
 type: reference
 created: 2026-08-31
-updated: 2026-12-09
+updated: 2026-12-13
 ---
 
 # Issues Resolved
@@ -52,3 +52,9 @@ Each resolved issue follows this standard structure:
 - **Root Cause:** Cloud Shell blocks remote `git clone` inside `gemini extensions install`; Gemini CLI also enforces `{ "hooks": { "BeforeTool": [...] } }` and `tools:` YAML arrays of `snake_case` tool names without `version:` or `skills:` frontmatter keys.
 - **Fix:** Publish built bundle on dedicated orphan branch `gemini-extension`, convert `hooks.json` and `agents/*.md` to Gemini CLI schema (moving `skills` to Markdown body), and install via `git clone --depth 1 -b gemini-extension ... ~/extensions/ag-kit && gemini extensions link ~/extensions/ag-kit`.
 - **Prevention Rule:** Always run `git grep` on `origin/gemini-extension` and validate Gemini CLI `hooks.json` + agent YAML schemas before pushing extension updates.
+
+## Issue 7: Python `argparse` Unescaped `%` Crash & Windows PowerShell 5.1 Argument Quote Stripping
+- **Symptom:** Running `--help` or CLI flags on a Python script crashes with `ValueError: badly formed help string` when `help=` contains `%`; passing quoted Boolean strings like `--boolean '("A" OR "B")'` in Windows PowerShell 5.1 breaks arguments.
+- **Root Cause:** Python `argparse` runs `%` printf-style formatting on help strings unless escaped as `%%`. Separately, PowerShell 5.1 strips inner double quotes when forwarding string variables to native executables, and `security_scan.py` flags `goog*` identifiers in Python/JSON as potential GCP credentials.
+- **Fix:** Spell out `percent` (or escape `%%`) in `argparse` `help=` text, support `@filepath` inputs in CLI tools for complex Boolean/text payloads on Windows, and avoid `goog*` naming prefixes in Python/JSON helpers.
+- **Prevention Rule:** Always test CLI `--help`, happy paths, and error paths via live subprocess invocation (not only unit-tested Python imports) and verify with `security_scan.py`.

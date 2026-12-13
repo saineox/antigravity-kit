@@ -22,7 +22,7 @@
     "agent/performance-optimizer.md": "932e6ac2b3f1ecbdf230f9b2ea326208f1f829217ca5066cb46c6bfe5e44c873",
     "agent/product-manager.md": "2ecae9a7a24f2001ca4f60a96731fede4987b43d6e15603fda1e24481fa86c79",
     "agent/product-owner.md": "229c881c9f6df95ce3d4f5b58e3abd4e1e5d3da600e8bbf9aad506bb1cdba34d",
-    "agent/project-planner.md": "8f6c2a7c8a660128077862fe71e09723a56e871b25884d1ab6d6a877ce4ac223",
+    "agent/project-planner.md": "00e1254c81818dda8c00ef9a5911df6d949f864c5b65ba59b8083a18a4630680",
     "agent/qa-automation-engineer.md": "e2ab31b6b355c786bd5a1670ba61afe5cf0adde38dcc093c11a8e3a5da54633a",
     "agent/security-auditor.md": "a526994748a427bf906459664ecdd0131aeb29b8f3dae8a09969af2f75c8a752",
     "agent/seo-specialist.md": "13bba95dd76154f16f9ecbf52d20f8e9cb946085e209dc1339f1f68dcea4c2f0",
@@ -41,8 +41,8 @@
     "hooks/tests/antigravity.test.mjs": "8a4cda0ed9df184a71f096ab826b2b161469445b1dfa4e657b6c3f96ce2e5d3e",
     "hooks/validate-tool-call.mjs": "b8de82a492df5902ebd9c9b3eec1bc1f9976e804a51d5e984e00ce5e908e3cac",
     "mcp_config.json": "cb41a099a03068860be9da7cc94c8eb9914f84d487cd8f8c1fffd7d021ff7688",
-    "memory/MEMORY.md": "83640d47159a273bc5738fadd8b61c4c7363b5c0b39e7fa3176ad4c831cd9324",
-    "memory/feedback-history.md": "06abb008293a359ebf30eafaacc0212c4a21e659170f251edd354f5433bfb1a5",
+    "memory/MEMORY.md": "6ca018ffb819d4b68e08c045fe306d7798401c5001ce975d0473a843fdd2a9f4",
+    "memory/feedback-history.md": "3b0f66d6642a49a25ff36a1bbcbe97a81ed5134eeb2f071195e561331ff794c3",
     "memory/issues-resolved.md": "804dca33a3ad918a64a0b4ddd10b09ccc07bd249439af14538b8aa574c1bb0de",
     "memory/project-conventions.md": "2927768e0260c330ab9e60d67c0c1092aa16eb65bcf4228f52a7b83a59974f91",
     "memory/tech-decisions.md": "8d0057fdc72b89587b549772292ff48caeb1744b4333160f18ab1b9a4f6028c7",
@@ -284,6 +284,6 @@
     "workflows/verify.md": "17660993155ae2fd3f6204c4f1d825198046a20bbe4dde168c81fd277ddd8795"
   },
   "kitVersion": "2026.8.31",
-  "manifestSha256": "0f8e0754f58246727e0ef395249d582fe05634e3e2e58a9e5c333aa295ba1ea9",
+  "manifestSha256": "d4042c98553a3986843ce219591f424492c6c0f8a8318232a6a7b21bd4b63c12",
   "schemaVersion": "1.0.0"
 }

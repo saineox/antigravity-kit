@@ -1,9 +1,14 @@
 ---
 type: feedback
 created: 2026-07-18
-updated: 2026-07-18
+updated: 2026-12-13
 ---
 
 # Feedback History
 
-No durable corrective feedback has been recorded yet.
+## Rule 1: Show Updated Plans in Chat & Require Explicit Approval Before Executing (2026-12-13)
+- **Correction:** When the user asks to create or improve a plan (e.g., `/w-plan`), always present the updated plan summary directly in chat and wait for explicit `"Approve"` before editing files. Never infer execution approval solely from an option choice (such as `"with option B"`).
+- **Rule:** Both `project-planner` Exit Gate and global `GEMINI.md` planning routing enforce showing the plan first and receiving explicit approval before implementation.
+
+## Rule 2: Zero-Hallucination Grounding & Self-Correction Without User Prompting (2026-12-13)
+- **Correction:** Never assume, extrapolate, or wait for the user to catch unverified/hallucinated claims or skipped verification gates. Always verify files, counts, and outputs directly before claiming, and treat corrective user feedback immediately as a durable rule.

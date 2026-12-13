@@ -1,5 +1,9 @@
 # Memory Index
 
+## User
+- [user] Remote-from-India (IST) strong-currency roles (USD/EUR/CHF/GBP/CAD/SGD) via B2B or India EOR → user-preferences.md
+- [user] Prefer modular skills chained into directional workflows w/ Next Step guides & --skip flags → user-preferences.md
+
 ## Project
 - [project] Always create a new dedicated branch for major code changes → project-conventions.md
 - [project] AG Kit only supports Gemini CLI and Google Antigravity (not other AI coding tools) → project-conventions.md
@@ -11,6 +15,12 @@
 - [project] Use Slim Core + Tier-2 refs and 4-tier native orchestration (flash, share, run_workflow) to cut latency → tech-decisions.md
 - [project] Use /investigate for read-only root cause & Effectiveness % scoring before /debug → tech-decisions.md
 - [project] Keep portable machine-transfer bundle in hidden, git-ignored .local_machine_bundle/ → tech-decisions.md
+- [project] Private career-ops plugin & SOPs stay outside tracked repo in personal-career-ops & .local_plans/ → tech-decisions.md
+- [project] Browser ATS automation rejects Easy Apply and always pauses on Login, CAPTCHA, and before Submit → tech-decisions.md
+
+## Feedback
+- [feedback] Always show updated plan in chat & await explicit Approve before executing; never guess → feedback-history.md
 
 ## Reference
 - [reference] Resolved bugs, platform quirks, and root-cause solutions → issues-resolved.md
+- [reference] Escape % in argparse help=, use @file for Boolean CLI args in PS 5.1, avoid goog* names → issues-resolved.md
