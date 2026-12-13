@@ -1333,7 +1333,7 @@
           "brainstorming"
         ]
       },
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     "coordinate": {
       "artifactOutputs": [
@@ -1370,7 +1370,7 @@
           "verify-changes"
         ]
       },
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     "debug": {
       "artifactOutputs": [

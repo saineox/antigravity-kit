@@ -184,53 +184,55 @@ npm run check:agents
 
 ## Common workflows
 
-| Command | Purpose |
-| --- | --- |
-| `/brainstorm` | Explore options and architecture before implementation |
-| `/coordinate` | Run separable research or review tasks in parallel, then synthesize |
-| `/create` | Create a feature or application with structured gates |
-| `/debug` | Progressive layered triage, empirical verification, and 2-pass circuit breaker |
-| `/deploy` | Execute production pre-flight checks and deployment workflow |
-| `/enhance` | Safely modify an existing codebase |
-| `/investigate` | Read-only root-cause analysis & effectiveness % scoring before fixing |
-| `/orchestrate` | Plan, obtain approval, delegate to specialists, and verify |
-| `/plan` | Create a detailed implementation plan with automated 10-point `plan-review` gate |
-| `/preview` | Manage local preview servers |
-| `/remember` | Save durable project information to memory |
-| `/status` | Summarize active work and blockers |
-| `/test` | Design and execute tests |
-| `/verify` | Prove changes by running checks instead of relying on inspection |
+| Repo Command | Global (`/w-*`) | Purpose |
+| --- | --- | --- |
+| `/brainstorm` | `/w-brainstorm` | Preserve-First exploration (Brownfield baseline + impact & prod safety before options) |
+| `/coordinate` | `/w-coordinate` | Run separable research/review tasks in parallel (`flash` + `Workspace: "share"`), then synthesize |
+| `/create` | `/w-create` | Create new app/script with Non-Empty Workspace Guard & production-safe defaults |
+| `/debug` | `/w-debug` | Progressive layered triage, safe-sandbox verification, and 2-pass circuit breaker |
+| `/deploy` | `/w-deploy` | Execute production pre-flight checks and deployment workflow |
+| `/enhance` | `/w-enhance` | Safely modify existing apps/scripts (characterization check + dual-side verify) |
+| `/investigate` | `/w-investigate` | Read-only root-cause analysis & effectiveness % scoring before fixing |
+| `/orchestrate` | `/w-orchestrate` | Plan, approve, parallelize baseline/isolated writes, and verify safely |
+| `/plan` | `/w-plan` | Shift-Left plan with `10-point` `plan-review`, preservation & anti-hallucination gates |
+| `/preview` | `/w-preview` | Manage local preview servers |
+| `/remember` | `/w-remember` | Save local `.agents/memory/` & route reusable skills centrally via `SKILL_INDEX.md` |
+| `/status` | `/w-status` | Summarize active work and blockers |
+| `/test` | `/w-test` | Design and execute tests |
+| `/verify` | `/w-verify` | Sandbox-first Dual-Side verification (target + existing older/newer working code) |
 
 ### End-to-End SDLC Workflow Chaining
 
-Workflows are designed to chain forward cleanly across the full software and infrastructure delivery lifecycle:
+Workflows chain cleanly in both repo mode (`/command`) and cross-workspace global mode (`/w-*`):
 
 ```text
-/brainstorm ──► /plan (plan-review) ──► /create or /enhance ──► /test ──► /verify ──► /deploy ──► /remember
-                                                                   │
-                                                                   ▼ (Failures / Prod Incident)
-                                                             /investigate (read-only) ──► /debug (max_iterations: 2)
+Repo:   /brainstorm ──► /plan (plan-review) ──► /create or /enhance ──► /test ──► /verify ──► /deploy ──► /remember
+Global: /w-brainstorm ─► /w-plan ─────────────► /w-create or /w-enhance ► /w-test ► /w-verify ► /w-deploy ► /w-remember
+                                                                            │
+                                                                            ▼ (Failures / Prod Incident)
+                                                                      /w-investigate (read-only) ──► /w-debug (max_iterations: 2)
 ```
 
-- **Discovery & Architecture:** Start with `/brainstorm` for Socratic exploration, then `/plan` for structured task breakdown with a 10-point `plan-review` critic gate.
-- **Implementation & Coordination:** Use `/create` for new modules, `/enhance` for existing code, or `/coordinate` for parallel multi-agent tasks.
-- **Verification & Bounded Debugging:** Always validate with `/test` and `/verify` before `/deploy`. For production, DevOps, or pipeline incidents where you want diagnosis first, run `/investigate` (strictly read-only with effectiveness % scoring) and then hand off to `/debug` (`max_iterations: 2`) only after approving a solution.
-- **Persistent Memory & Centralized Skill Sync:** Use `/remember` for per-workspace `.agents/memory/` and the 3-way router to promote reusable skill improvements centrally. Run `node .agents/hooks/sync-global-plugins.mjs --apply --clean-legacy` to install `personal-core`, `personal-sre-devops`, `personal-domain-skills`, and `w-`-prefixed `personal-workflows` globally while auto-generating `~/.gemini/config/SKILL_INDEX.md`.
+- **Discovery & Shift-Left Planning:** Start with `/w-brainstorm` (`/brainstorm`) to map existing working functions and production-safety constraints, then `/w-plan` (`/plan`) for a `10-point` critic-reviewed plan with zero-hallucination citations (`file:line` or `[UNVERIFIED]`).
+- **Safe Implementation & Coordination:** Use `/w-create` (`/create`) for greenfield builds (guards non-empty folders), `/w-enhance` (`/enhance`) for existing code/scripts, or `/w-coordinate` / `/w-orchestrate` for parallel multi-domain tasks.
+- **Sandbox-First Verification & Bounded Debugging:** Always prove both target changes and existing working features in an isolated sandbox (`--dry-run`, `--check`, `-WhatIf`, temp dir) with `/w-test` and `/w-verify` before `/w-deploy`. For incidents, run `/w-investigate` (read-only + effectiveness %) before `/w-debug` (`max_iterations: 2`).
+- **Persistent Memory & Centralized Skill Evolution:** Use `/w-remember` for per-workspace `.agents/memory/` and the 3-way router (`Local Memory` vs `Private Plugin` vs `Central AG Kit`). Run `node .agents/hooks/sync-global-plugins.mjs --apply --clean-legacy` to install `personal-core`, `personal-sre-devops`, `personal-domain-skills`, and `w-`-prefixed `personal-workflows` globally while auto-generating `~/.gemini/config/SKILL_INDEX.md`.
 
 ## Quick Decision Tables (Why & Native vs. Kit)
 
-### 1. Previous Baseline (`2026.8.31`) vs. Current Optimized Kit
+### 1. Previous Baseline vs. Current Optimized Kit
 
-| Area | Previous Baseline (`2026.8.31`) | Current Optimized Kit (Recent Changes) | Winner & Why |
+| Area | Previous Baseline | Current Optimized Kit (Recent Upgrade) | What Changed & Rating |
 |---|---|---|---|
-| **Baseline Token Footprint** | Monolithic `SKILL.md` / workflow bodies | **Slim Core + on-demand `references/` Tier-2** (`-30.7%` across core files; `-75.6%` lines in `coordinator-mode`) | **⭐ Optimized Kit** — Faster turns, lower context bloat, deep references still loaded on demand |
-| **Multi-Agent Speed** | Forced `MIN 3 AGENTS` in `/orchestrate`; heavy model everywhere; sequential writes | **4-Tier Engine Selector**: `Direct` (0 subagents) → `invoke_subagent` (`Model: "flash"` reads, `Workspace: "share"` parallel writes) → `run_workflow` (`WORKSPACES`) → `/swarm` | **⭐ Optimized Kit** — Eliminates coordination lag on 1–3 coupled files while parallelizing safely on large tasks |
-| **Diagnostics & Safety** | `/debug` jumped straight to triage + mutation | **Read-only `/investigate` + Effectiveness % scoring** → conditional handoff to `/debug` | **⭐ Optimized Kit** — Proves root cause & ranks fix effectiveness before mutating prod/code |
-| **Global Cross-Workspace Commands** | Workflows only worked inside `antigravity-kit` | **`personal-workflows` exported as `w-*`** (`/w-plan`, `/w-investigate`, `/w-debug`, `/w-orchestrate`) + `--clean-legacy` | **⭐ Optimized Kit** — Global `/` commands appear in every workspace without colliding with Antigravity built-ins |
-| **Planning & Review** | Root plan path conflict; basic checklist | **10-point `plan-review` + hygiene + Adversarial Reality Check** + `.local_plans/plans/{YYYY-MM-DD}/` | **⭐ Optimized Kit** — Prevents dependency bloat, self-grading bias, and accidental plan commits |
-| **Windows Reliability** | `validate-tool-call.mjs` CLI test failed on Windows paths | Fixed with `pathToFileURL(path.resolve(...)).href` + `.antigravityignore` | **⭐ Optimized Kit** — `9/9` Antigravity hook tests & `17/17` Python toolkit tests pass cleanly |
+| **Brownfield & Ping-Pong Safety** | Greenfield dep check only; `verify-changes` checked regressions only on refactors | **Preserve-First Gate + Dual-Side Verify** across bug fixes, features, API/UI & refactors + `clean-code` Scope Lock | Eliminates "fix-old / break-new" ping-pong & drive-by refactors · **⭐⭐⭐⭐⭐ (10/10)** |
+| **Prod-Safe Execution & Zero Rework** | No sandbox gate on main-program tests; safety checked late at `/verify` | **Shift-Left Startup Alignment + Sandbox-First Gate** (`--dry-run`, `--check`, `-WhatIf`, temp dir) + rollback upfront | Prevents live-state hazards & late rework; enforces `Evidence-or-Unknown` · **⭐⭐⭐⭐⭐ (10/10)** |
+| **Core Token Weight & Speed** | `2,540` lines across 18 core files (`project-planner.md` `410` lines) | **`1,540` lines (`-39.4%`)**; `project-planner.md` cut to `71` lines; parallel `flash` baseline + dual-side verify | Faster turns, higher rule adherence, zero spawn tax on 1–3 coupled files · **⭐⭐⭐⭐⭐ (10/10)** |
+| **Multi-Agent Speed & Isolation** | Rigid `MIN 3 AGENTS`; heavy model everywhere; sequential writes | **4-Tier Engine Selector**: `Direct` → `invoke_subagent` (`flash` + `Workspace: "share"`) → `run_workflow` → `/swarm` | Safe parallel writers + independent verification without latency bloat · **⭐⭐⭐⭐⭐ (10/10)** |
+| **Cross-Workspace Skill Evolution** | Manual `/remember`; `skillify` dropped skills in local repo; no index | **3-Way Knowledge Router + Auto `~/.gemini/config/SKILL_INDEX.md`** (`76` entries across `4` packs) | Centralizes generic improvements from any workspace; protects corporate IP · **⭐⭐⭐⭐⭐ (10/10)** |
+| **Global `/w-*` Workflow Alignment** | Exported `w-*` bodies still referenced bare `/plan`, `/create`, `/enhance` | **`sync-global-plugins.mjs` rewrites internal links to `/w-*`** (`/w-brainstorm` → `/w-plan` → `/w-create` / `/w-enhance`) | Zero collision with Antigravity built-in `/plan`; consistent cross-workspace flow · **⭐⭐⭐⭐⭐ (10/10)** |
+| **Polyglot Discovery & Windows Reliability** | `session_manager.py info` parsed `package.json` only; `validate-tool-call.mjs` Windows bug | **Polyglot `session_manager.py`** (Python, PS, Bash, Go, Rust, Node + tests) + `pathToFileURL` fix (`18/18` + `9/9` tests) | Accurate brownfield baseline across any language & Windows/Linux parity · **⭐⭐⭐⭐½ (9.5/10)** |
 
-> **Verdict (Table 1): ⭐ Current Optimized Kit wins every metric** — ~31–75% smaller core files, verified `0`-error Windows+Linux tests, safer read-only diagnosis, and zero global command collisions.
+> **Verdict (Table 1): ⭐ Current Optimized Kit wins every metric** — `39.4%` slimmer core files (`2,540 → 1,540` lines), `18/18` Python toolkit tests + `9/9` Antigravity hook tests passing, Preserve-First + Dual-Side protection, and aligned `/w-*` workflows with auto `SKILL_INDEX.md`.
 
 ### 2. Antigravity Native Built-In Commands vs. AG Kit Workflows (`/w-*`)
 

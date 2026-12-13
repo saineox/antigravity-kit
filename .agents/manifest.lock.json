@@ -36,9 +36,9 @@
     "hooks/build-plugin.mjs": "165e6ea00aade2549a69be8a91224dc11dca2faedd4a8050585726497a9d72e6",
     "hooks/plugin/GEMINI.md": "017407591ab6d1f301c9c679c98d10057ed1e11268cea121ca3ff71a823b05c2",
     "hooks/plugin/gemini-extension.template.json": "cf6e333575fa642ff2b7715edeb5a46d2c8ee0a08b761fadc123e7bb5c13192c",
-    "hooks/sync-global-plugins.mjs": "95c1fe0891679480f82cf2dc4eee250b44d76b355f6e5454a57473a6d371d4ac",
+    "hooks/sync-global-plugins.mjs": "2f7e13e3e05089ea1d98fd1b7e405c37545bffd985cbe6f9d99993f3cde2d882",
     "hooks/sync-mcp.mjs": "b56963054f34cf56b63ef9bc0e4c7cedd88a49b808c682a5341e61b8ec5db05f",
-    "hooks/tests/antigravity.test.mjs": "2b4fea70e40e37d8e77c2b72fde731ccc679c3543cb85d7edb1b7da578ea92a0",
+    "hooks/tests/antigravity.test.mjs": "d69e925c528060cef20f1838282d8e6d54e46e4514dcaec818500295a877a345",
     "hooks/validate-tool-call.mjs": "b8de82a492df5902ebd9c9b3eec1bc1f9976e804a51d5e984e00ce5e908e3cac",
     "mcp_config.json": "cb41a099a03068860be9da7cc94c8eb9914f84d487cd8f8c1fffd7d021ff7688",
     "memory/MEMORY.md": "83640d47159a273bc5738fadd8b61c4c7363b5c0b39e7fa3176ad4c831cd9324",
@@ -268,9 +268,9 @@
     "skills/web-design-guidelines/SKILL.md": "5c781632c2ab558830fa9008b6de0bb20ea5231d4086a1e742e85df4ea739f8b",
     "skills/webapp-testing/SKILL.md": "2a0dd4918f666a5dddfabe2e227a1f0870f076b5158ea5d0fd90ce9456d666d3",
     "skills/webapp-testing/scripts/playwright_runner.py": "8c476485e415a63fa3b278e09b205d26aa08a8edbed12dc3293d1cdcafd0d063",
-    "workflows/brainstorm.md": "2faf04c674f06d9ba545b21da40e6df0b9b40f2dc9495844ad9ee4fa03a6fe70",
+    "workflows/brainstorm.md": "60b23a9db91c21f0db61667ef2e626fe05d5cf7d5af69c72061a78fbafceed26",
     "workflows/coordinate.md": "f00dbfe58949eaa8805233864eb5e48f10ab63ef10be7daea93fcd76be1974b0",
-    "workflows/create.md": "ea68314db9c6e1dc8eb139134f85ae86f1ab48cc72577b5561d4fbfe705b609b",
+    "workflows/create.md": "456009b4e6e43106fc19b0206a9431d6e6c9552fdb16731aba95ebddf72e5be2",
     "workflows/debug.md": "3eb8f73cf027991ca558301426fea4d7eabf89bc48d0d38b94b8ea23fb44ce29",
     "workflows/deploy.md": "4bec5c397d9ed81be3f5c4452bf077f844d71a8c7fed7773d918fcf17dd0d19b",
     "workflows/enhance.md": "6479894a933ab506a426ef75759aedc7f1c73ab9472ad386cdbfc79047bb3b23",
@@ -284,6 +284,6 @@
     "workflows/verify.md": "17660993155ae2fd3f6204c4f1d825198046a20bbe4dde168c81fd277ddd8795"
   },
   "kitVersion": "2026.8.31",
-  "manifestSha256": "b5d6eee8a0dd226bfc27247b71d0cf98e260439ebfe334b58bfa533652812b73",
+  "manifestSha256": "eed2012d0fe2446249cab85c7b84168895c532586941260cb85018c699327e40",
   "schemaVersion": "1.0.0"
 }

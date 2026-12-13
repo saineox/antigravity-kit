@@ -115,8 +115,17 @@ function readFrontmatterVersion(markdownText) {
   return verLine ? verLine.slice('version:'.length).trim().replace(/^['"]|['"]$/g, '') : 'unversioned';
 }
 
+/** Rewrite repo slash commands inside exported w-* workflow bodies cleanly. */
+function rewriteWorkflowCommandRefs(body, workflowPrefix, workflowNames) {
+  if (!workflowPrefix || !workflowNames || workflowNames.length === 0) return body;
+  const escaped = workflowNames.map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  const pattern = new RegExp(`(^|[\\s\`(\\[\\"'>])\\/(${escaped})(?![\\w/-])`, 'gm');
+  const rewritten = body.replace(pattern, (_, lead, cmd) => `${lead}/${workflowPrefix}${cmd}`);
+  return rewritten.replace(new RegExp(`\\s*\\(or \\/${workflowPrefix}(${escaped})\\)`, 'g'), '');
+}
+
 /** Extract frontmatter description and body from a workflow Markdown file. */
-function convertWorkflowToSkill(workflowText, workflowName, exportedName = workflowName) {
+function convertWorkflowToSkill(workflowText, workflowName, exportedName = workflowName, workflowPrefix = '', workflowNames = []) {
   const normalized = workflowText.replace(/\r\n/g, '\n');
   let description = `Run AG Kit /${exportedName} workflow`;
   let body = normalized;
@@ -128,6 +137,7 @@ function convertWorkflowToSkill(workflowText, workflowName, exportedName = workf
     }
     body = fmMatch[2].replace(/^\n+/, '');
   }
+  body = rewriteWorkflowCommandRefs(body, workflowPrefix, workflowNames);
   const taggedDesc = description.startsWith('[AG Kit]') ? description : `[AG Kit] ${description}`;
   return `---\nname: ${exportedName}\ndescription: ${JSON.stringify(taggedDesc)}\n---\n\n${body}`;
 }
@@ -305,7 +315,11 @@ export function applyPluginSync(plan) {
         const wfText = fs.readFileSync(path.join(plan.workflowsRoot, `${skill}.md`), 'utf8');
         const skillOutDir = path.join(skillsDest, exportedName);
         fs.mkdirSync(skillOutDir, {recursive: true});
-        fs.writeFileSync(path.join(skillOutDir, 'SKILL.md'), convertWorkflowToSkill(wfText, skill, exportedName), 'utf8');
+        fs.writeFileSync(
+          path.join(skillOutDir, 'SKILL.md'),
+          convertWorkflowToSkill(wfText, skill, exportedName, item.workflowPrefix, PLUGIN_PACKS.workflows.skills),
+          'utf8'
+        );
       } else {
         fs.cpSync(path.join(plan.skillsRoot, skill), path.join(skillsDest, exportedName), {recursive: true});
       }

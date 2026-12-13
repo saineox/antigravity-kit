@@ -1,7 +1,7 @@
 ---
 name: create
 description: Create new application command with non-empty workspace guard, production-safe defaults, and structured scaffolding gates.
-version: 1.1.0
+version: 1.2.0
 requires_agents: orchestrator, project-planner
 requires_skills: app-builder, design-spec, verify-changes
 artifact_outputs: implementation-plan, changed-files, verification-report
@@ -20,8 +20,8 @@ $ARGUMENTS
      - **STOP** — do NOT overwrite or clobber working files.
      - Ask user whether to route to `/enhance` (additive integration) or scaffold into a dedicated new subdirectory.
 
-2. **Discovery & Shift-Left Planning (`brainstorming` + `project-planner`)**
-   - Clarify missing requirements, tech stack, and **Production Safety Defaults** (`--help`/`--dry-run` for CLIs/scripts, input validation, zero hardcoded secrets, safe verify sandbox).
+2. **Discovery & Shift-Left Planning (`/brainstorm` + `/plan`)**
+   - Clarify missing requirements, tech stack, and **Production Safety Defaults** (`--help`/`--dry-run` for CLIs/scripts, input validation, zero hardcoded secrets, safe verify sandbox) via `brainstorming` and `project-planner`.
    - Generate reviewed plan (`.local_plans/plans/...` or `{task-slug}.md`) and **await approval** before writing code.
 
 3. **Design Source-of-Truth (UI projects only)**

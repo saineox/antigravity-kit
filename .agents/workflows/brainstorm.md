@@ -1,7 +1,7 @@
 ---
 name: brainstorm
 description: Structured brainstorming for projects and features with Preserve-First brownfield baseline, startup production safety, and zero-hallucination citations.
-version: 1.1.0
+version: 1.2.0
 requires_agents: project-planner, code-archaeologist
 requires_skills: brainstorming
 artifact_outputs: discovery-notes, decision-summary
@@ -65,4 +65,5 @@ What direction would you like to explore?
 ## 🔗 Next Step
 
 After choosing a direction:
-→ Run `/plan <chosen option>` (or `/w-plan`) to lock the Preservation & Prod-Safety Plan before any edits.
+- Run `/plan <chosen option>` to lock the Preservation & Prod-Safety Plan before editing (then `/create` for greenfield builds, `/enhance` for existing apps/scripts, or `/orchestrate` for multi-domain work).
+- For an already-specified greenfield app/script with zero ambiguity: run `/create <target>` (which includes Non-Empty Workspace Guard + `/plan` gate).

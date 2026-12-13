@@ -119,7 +119,16 @@ test('global plugin sync installs modular skill packs without rules or memory', 
       'utf8'
     );
     assert.match(investigateSkill, /^---\nname: w-investigate\ndescription: "\[AG Kit\] /);
+    assert.match(investigateSkill, /\/w-debug/);
     assert.equal(fs.existsSync(path.join(pluginsDir, 'personal-workflows', 'skills', 'investigate')), false);
+
+    const brainstormSkill = fs.readFileSync(
+      path.join(pluginsDir, 'personal-workflows', 'skills', 'w-brainstorm', 'SKILL.md'),
+      'utf8'
+    );
+    assert.match(brainstormSkill, /\/w-plan/);
+    assert.match(brainstormSkill, /\/w-create/);
+    assert.doesNotMatch(brainstormSkill, /(?:^|\s)`?\/(?:brainstorm|plan|create|enhance)\b/);
 
     const exportDir = path.join(temporary, 'portable-bundle');
     const cli = spawnSync(
