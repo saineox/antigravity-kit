@@ -1,28 +1,30 @@
 ---
 name: plan-writing
-description: Structured task planning with Shift-Left startup alignment, Brownfield Preservation, Production Safety, zero-hallucination citations, and dual-side verification. Use when implementing features, refactoring, or any multi-step work.
+description: Structured task planning with Shift-Left startup alignment, Vigilant Non-Goals (anti-bloat), Side-by-Side Comparative Matrix, Brownfield Preservation, Production Safety, zero-hallucination citations, and dual-side verification.
 when_to_use: "When creating structured task plans, breaking down features into tasks, or defining verification criteria. Use with /plan workflow."
 allowed-tools: Read, Glob, Grep
-version: 1.3.0
+version: 1.4.0
 ---
 
 # Plan Writing
 
-> Concise, live-aligned, verifiable task plans. **Start production-safe from Task 1 — zero late rework.**
+> Concise, live-aligned, first-attempt-accurate task plans. **Lock Non-Goals upfront — zero bloat, zero late rework.**
 
 ---
 
-## 1. Shift-Left Startup Alignment (Before Writing Any Task)
+## 1. Shift-Left Startup Alignment & Vigilant Intent Lock
 
 1. **Recall First:** Read `.agents/memory/{MEMORY,issues-resolved,feedback-history}.md` (if present) and `~/.gemini/config/SKILL_INDEX.md` (if present) so past lessons constrain the plan upfront.
 2. **Capture Pre-Edit Baseline:** Inspect live files/tests and record exact baseline status (commands + pass/fail counts) before planning edits.
-3. **Evidence-or-Unknown Rule:** Cite ONLY observed `file:line` paths, symbols, and flags verified in-session. Tag anything uninspected `[UNVERIFIED — inspect before edit]` — never guess.
+3. **Vigilant Intent & Non-Goals Lock:** Distill 1 sharp objective AND explicitly list **`Explicit Non-Goals (NOT Building)`** (unrequested files, UIs, wrappers, deps, or refactors) so AI hits Attempt #1 without generating extras.
+4. **Evidence-or-Unknown Rule:** Cite ONLY observed `file:line` paths, symbols, and flags verified in-session. Tag anything uninspected `[UNVERIFIED — inspect before edit]` — never guess.
 
 ---
 
-## 2. Task Breakdown & Preservation Rules
+## 2. Task Breakdown, Comparative & Preservation Rules
 
 - **Small & Ordered:** 5–10 actionable tasks max (`2–5` min each); explicit blockers first; **Verification is always LAST**.
+- **Comparative Format (`<= 6` Columns):** Whenever comparing `2+` strategies or Before-vs-After impact, use **ONE Side-by-Side Comparison Table** (never stack vertically). Use a compact **Task Matrix** for execution steps.
 - **Plan Path:** Honor workspace/global storage rules first (`.local_plans/plans/{YYYY-MM-DD}/{NNN}-{slug}.md`), fallback `{task-slug}.md` in project root. **NEVER** store plans inside `.agents/` or `/tmp`.
 - **Native-First & Zero Duplicate Deps:** Reuse OS/runtime built-ins (PowerShell, Python stdlib, Node `node:*`) and existing repo packages; declare **Resource Profile:** `Lightweight | Moderate | Heavy`.
 - **Brownfield & Production-Safety Contract (Mandatory for existing apps/scripts):**
@@ -47,16 +49,23 @@ version: 1.3.0
 **Resource Profile:** Lightweight | Moderate | Heavy (Native / Existing / New)
 
 ## Goal & Pre-Edit Baseline
-- Goal: [One sentence]
-- Baseline: `[exact command]` -> `[observed output]` (Observed `file:line` couplings)
+- Objective: [One sharp sentence anchored to observed `file:line`]
+- Baseline: `[exact command]` -> `[observed output]`
 
-## Must-Preserve Invariants & Prod-Safety Guard
+## Strategy Comparison (When 2+ Options Exist — Side-by-Side)
+| Approach | Weight & Impact | Prod Safety | ✅ Pros / ❌ Cons |
+|---|---|---|---|
+| **A / B (Recommended)** | [1-line] | [Dry-run / rollback] | **+** [...] · **-** [...] |
+
+## Must-Preserve, Explicit Non-Goals & Prod-Safety Guard
 - Off-Limits / Keep Working: [existing older + newer functions/CLI flags]
+- Explicit Non-Goals (`NOT Building`): [unasked files, deps, wrappers, UIs, refactors]
 - Prod Safety: [isolated test sandbox, `--dry-run` / safe defaults, rollback command]
 
 ## Tasks
-- [ ] Task 1: [Specific `file:symbol` action] -> Verify (Dual-Side + Safe): [Exact check]
-- [ ] Task 2: [Verification & Regression Gate] -> Verify: [Target + adjacent functions pass]
+| # | Task & Target (`file:symbol`) | Agent | Dual-Side Verify (Safe Sandbox) |
+|---|---|---|---|
+| 1 | [Specific action] | `[agent]` | [Target + adjacent working checks] |
 
 ## Done When & Self-Improvement
 - [ ] [Primary acceptance criteria + regression lock test added]
@@ -67,6 +76,7 @@ version: 1.3.0
 ## 5. Quick Checklist
 
 - [ ] Startup memory/skill-index recall + Pre-Edit Baseline captured
+- [ ] `Explicit Non-Goals (NOT Building)` blocks unrequested bloat on Attempt #1
 - [ ] All cited files/symbols observed (any gaps tagged `[UNVERIFIED]`)
-- [ ] `Must-Preserve`, Prod-Safe Sandbox, Rollback & Dual-Side Verify defined
+- [ ] Side-by-Side Comparison (`<= 6` cols if comparing options) + `Must-Preserve` + Prod-Safe Verify defined
 - [ ] `<= 10` tasks, `Resource Profile` declared, hygiene verified
