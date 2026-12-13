@@ -1,71 +1,41 @@
 ---
 name: plan-writing
-description: Structured task planning with clear breakdowns, dependencies, and verification criteria. Use when implementing features, refactoring, or any multi-step work.
+description: Structured task planning with Shift-Left startup alignment, Brownfield Preservation, Production Safety, zero-hallucination citations, and dual-side verification. Use when implementing features, refactoring, or any multi-step work.
 when_to_use: "When creating structured task plans, breaking down features into tasks, or defining verification criteria. Use with /plan workflow."
 allowed-tools: Read, Glob, Grep
-version: 1.2.0
+version: 1.3.0
 ---
 
 # Plan Writing
 
-> Concise, actionable, verifiable task plans. **NO fixed templates — tailor each plan.**
+> Concise, live-aligned, verifiable task plans. **Start production-safe from Task 1 — zero late rework.**
 
 ---
 
-## 1. Task Breakdown Rules
+## 1. Shift-Left Startup Alignment (Before Writing Any Task)
 
-### Small, Focused Tasks
-
-- 5–10 actionable tasks max (2–5 min each)
-- One clear outcome per task
-- Split any plan longer than 1 page
-
-### Clear Verification
-
-- Define exact proof (command, status code, UI check)
-- Never write vague checks ("verify it works")
-
-### Logical Ordering
-
-- Identify dependencies and parallel tracks
-- Highlight the critical path
-- **Verification is always LAST**
-
-### Plan File Path & Dynamic Naming
-
-- Honor workspace/global plan-storage rules **first** (e.g., `.local_plans/plans/{YYYY-MM-DD}/{NNN}-{slug}.md`)
-- Fall back to `{task-slug}.md` in the **project root** when no dedicated rule is configured
-- **NEVER** store plans inside `.agents/` or `/tmp`
+1. **Recall First:** Read `.agents/memory/{MEMORY,issues-resolved,feedback-history}.md` (if present) and `~/.gemini/config/SKILL_INDEX.md` (if present) so past lessons constrain the plan upfront.
+2. **Capture Pre-Edit Baseline:** Inspect live files/tests and record exact baseline status (commands + pass/fail counts) before planning edits.
+3. **Evidence-or-Unknown Rule:** Cite ONLY observed `file:line` paths, symbols, and flags verified in-session. Tag anything uninspected `[UNVERIFIED — inspect before edit]` — never guess.
 
 ---
 
-## 2. Six Planning Principles
+## 2. Task Breakdown & Preservation Rules
 
-1. **Keep It Short:** One concise line per task; skip micro-steps.
-2. **Be Specific:** Name exact files, symbols, and commands.
-3. **Adapt by Work Type:**
-   - **New Project:** Tech stack → MVP → file layout
-   - **Feature:** Affected files → dependencies → verification
-   - **Bug Fix:** Root cause → file/line change → regression test
-4. **Project-Specific Scripts Only:**
-   - Frontend: `ux_audit.py`, `accessibility_checker.py`
-   - Backend: `api_validator.py`, `security_scan.py`
-   - Mobile: `mobile_audit.py`
-   - Database: `schema_validator.py`
-   - Only include scripts matching touched layers
-5. **Simple Empirical Verification:**
-   - Direct checks (`curl localhost:3000/health` → `200`, `npm test` passes)
-6. **Native-First & Zero Duplicate Dependencies:**
-   - Reuse OS/runtime built-ins (PowerShell, Python stdlib, Node `node:*`) first
-   - Reuse existing repo packages; never add duplicate libraries
-   - Declare **Resource Profile:** `Lightweight` | `Moderate` | `Heavy`
+- **Small & Ordered:** 5–10 actionable tasks max (`2–5` min each); explicit blockers first; **Verification is always LAST**.
+- **Plan Path:** Honor workspace/global storage rules first (`.local_plans/plans/{YYYY-MM-DD}/{NNN}-{slug}.md`), fallback `{task-slug}.md` in project root. **NEVER** store plans inside `.agents/` or `/tmp`.
+- **Native-First & Zero Duplicate Deps:** Reuse OS/runtime built-ins (PowerShell, Python stdlib, Node `node:*`) and existing repo packages; declare **Resource Profile:** `Lightweight | Moderate | Heavy`.
+- **Brownfield & Production-Safety Contract (Mandatory for existing apps/scripts):**
+  - **Must-Preserve & Off-Limits:** Explicitly list working older & newer functions/flags/contracts that MUST remain unbroken.
+  - **Prod-Safe Isolation:** Prefer additive wrappers/adapters/safe defaults; design `--dry-run`/`--check`/`-WhatIf`, atomic writes, and rollback paths upfront.
+  - **Safe Verify Target & Dual-Side Proof:** Every task specifies exact proof in an isolated sandbox (temp dir/dry-run/mock, never live prod) covering **(a)** target change AND **(b)** adjacent working functions.
 
 ---
 
 ## 3. Plan Hygiene & Portability
 
-- **No Secrets / Internal Topology:** Never embed real tokens, secrets, internal FQDNs, or corporate IPs. Use `<PLACEHOLDER>` or RFC 5737 examples (`192.0.2.10`, `bastion.example.internal`).
-- **NTFS-Safe Filenames:** Avoid `:`, `*`, `?`, `"`, `<`, `>`, `|` in filenames and timestamps (use `2026-10-12_14-05`).
+- **No Secrets / Internal Topology:** Never embed real tokens, secrets, internal FQDNs, or corporate IPs (`<PLACEHOLDER>` or RFC 5737 only).
+- **NTFS-Safe Filenames:** Avoid `:`, `*`, `?`, `"`, `<`, `>`, `|` in filenames (`2026-12-13_14-05`).
 
 ---
 
@@ -76,35 +46,27 @@ version: 1.2.0
 
 **Resource Profile:** Lightweight | Moderate | Heavy (Native / Existing / New)
 
-## Goal
-One sentence: What are we building or fixing?
+## Goal & Pre-Edit Baseline
+- Goal: [One sentence]
+- Baseline: `[exact command]` -> `[observed output]` (Observed `file:line` couplings)
+
+## Must-Preserve Invariants & Prod-Safety Guard
+- Off-Limits / Keep Working: [existing older + newer functions/CLI flags]
+- Prod Safety: [isolated test sandbox, `--dry-run` / safe defaults, rollback command]
 
 ## Tasks
-- [ ] Task 1: [Specific action] → Verify: [Exact check]
-- [ ] Task 2: [Specific action] → Verify: [Exact check]
-- [ ] Task 3: [Verification] → Verify: [Expected output]
+- [ ] Task 1: [Specific `file:symbol` action] -> Verify (Dual-Side + Safe): [Exact check]
+- [ ] Task 2: [Verification & Regression Gate] -> Verify: [Target + adjacent functions pass]
 
-## Done When
-- [ ] [Primary acceptance criteria]
-
-## Notes
-[Risks, edge cases, or rollback notes]
+## Done When & Self-Improvement
+- [ ] [Primary acceptance criteria + regression lock test added]
 ```
 
 ---
 
 ## 5. Quick Checklist
 
-- [ ] 1-sentence Goal
-- [ ] ≤10 specific, verifiable tasks
-- [ ] Native-First Resource Profile declared
-- [ ] Secret/FQDN/NTFS filename hygiene verified
-- [ ] Mark `[x]` as tasks complete
-
----
-
-## 6. When to Use
-
-- New project from scratch
-- Multi-file feature or refactor
-- Complex bug investigation & fix
+- [ ] Startup memory/skill-index recall + Pre-Edit Baseline captured
+- [ ] All cited files/symbols observed (any gaps tagged `[UNVERIFIED]`)
+- [ ] `Must-Preserve`, Prod-Safe Sandbox, Rollback & Dual-Side Verify defined
+- [ ] `<= 10` tasks, `Resource Profile` declared, hygiene verified

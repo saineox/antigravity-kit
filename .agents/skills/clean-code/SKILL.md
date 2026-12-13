@@ -3,7 +3,7 @@ name: clean-code
 description: Pragmatic coding standards - concise, direct, no over-engineering, no unnecessary comments
 when_to_use: "Always active for ALL code writing. Enforces concise, direct coding standards, testing pyramid, and performance best practices."
 allowed-tools: Read, Write, Edit
-version: 2.0.0
+version: 2.1.0
 priority: CRITICAL
 ---
 
@@ -21,7 +21,7 @@ priority: CRITICAL
 | **DRY** | Don't Repeat Yourself - extract duplicates, reuse |
 | **KISS** | Keep It Simple - simplest solution that works |
 | **YAGNI** | You Aren't Gonna Need It - don't build unused features |
-| **Boy Scout** | Leave code cleaner than you found it |
+| **Scope Lock** | Chesterton's Fence: during a targeted fix or enhancement, NEVER refactor, rename, or alter unrelated working functions without an approved plan and characterization tests |
 
 ---
 
@@ -95,6 +95,7 @@ priority: CRITICAL
 | **What imports this file?** | They might break |
 | **What does this file import?** | Interface changes |
 | **What tests cover this?** | Tests might fail |
+| **What working older/newer functions share this helper?** | Prevents fix-old/break-new ping-pong |
 | **Is this a shared component?** | Multiple places affected |
 
 **Quick Check:**

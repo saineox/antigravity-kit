@@ -1,128 +1,70 @@
 ---
 name: verify-changes
-description: Prove code works by running it, not just checking it exists. Verification through execution rather than inspection. Use after writing or modifying code to ensure it actually functions correctly.
+description: Prove code works through production-safe execution, dual-side regression checks, literal evidence reporting, and closed-loop self-improvement.
 when_to_use: "After writing code, completing a feature, or fixing a bug. When the user says 'does this work?', 'test this', 'verify', or when /verify workflow is invoked. NOT for writing new code — for proving existing code works."
 allowed-tools: Read, Bash, Grep, Glob
-version: 1.0.0
+version: 1.1.0
 effort: medium
 ---
 
-# Verify Changes — Prove Code Works
+# Verify Changes — Production-Safe Dual-Side Verification
 
-> "Code that exists" ≠ "Code that works." This skill ensures changes are verified through execution.
+> "Code that exists" ≠ "Code that works." Never verify on live prod state, and never verify only one side of a shared codebase.
 
-## Core Principle
+## 0. Production-Safe Execution Gate (BEFORE Running Any Command)
 
-```
-❌ Verification by inspection:  "I can see the function exists, it should work"
-❌ Verification by assumption:  "The types check out, so it's correct"
-✅ Verification by execution:   "I ran it, here's the output, it works because [evidence]"
-```
+1. **Isolate First:** Run verification against `--dry-run`, `--check`, `-WhatIf`, temp directories, test fixtures, or mock/staging endpoints.
+2. **Protect Main Program & Live Data:** NEVER run unverified writes, migrations, or new CLI commands directly against live prod configs, real user data, or active production paths without backup + rollback.
+3. **CLI Safety Check:** For scripts/CLIs, verify `--help`, invalid-input error paths, and dry-run/safe flags via live subprocess execution.
 
 ---
 
 ## Verification Protocol
 
-### Step 1: Identify What Changed
-```
-- Which files were modified?
-- What behavior should be different now?
-- What was the original bug/requirement?
-```
+### Step 1: Map Target + Adjacent Surface
+- Which files/symbols changed, and what shared helpers/state/configs do they touch?
+- Which **existing older and newer working functions** share those files or callers?
 
-### Step 2: Determine Verification Method
+### Step 2: Dual-Side Verification Matrix (Mandatory)
 
-| Change Type | Verification Method |
-|---|---|
-| **Bug fix** | Reproduce the original bug scenario → confirm it no longer occurs |
-| **New feature** | Run the feature → confirm expected output |
-| **Refactor** | Run existing tests → confirm nothing broke |
-| **API change** | Call the endpoint → confirm response shape |
-| **UI change** | Render the component → confirm visual output |
-| **Config change** | Load the config → confirm values applied |
-| **Build/infra** | Run build command → confirm success |
+| Change Type | Target Proof (Side A) | Non-Regression Proof (Side B — Older & Newer Working Code) |
+|---|---|---|
+| **Bug fix** | Reproduce bug scenario in sandbox → passes | Re-run full suite + adjacent newer/older working flows |
+| **New feature / Command** | Run new feature/command in safe sandbox (`--dry-run` + happy/error paths) | Verify existing main-program commands, default flags, and older tests still pass |
+| **Refactor** | Verify refactored unit output matches Golden Master | Confirm all existing callers & integration tests pass unchanged |
+| **API / UI / Config** | Exercise changed endpoint/component/config in isolated env | Verify untouched routes/pages/configs still load & return expected shape |
 
-### Step 3: Execute Verification
+### Step 3: Execute & Capture Literal Evidence
 
 ```bash
-# For Node.js projects
-npm run build          # Does it compile?
-npm run test           # Do tests pass?
-npm run dev            # Does it start?
-
-# For specific files
-node -e "require('./path/to/module'); console.log('✅ Loads correctly')"
-
-# For API endpoints
-curl http://localhost:3000/api/endpoint
-
-# For scripts
-python script.py --test
+# Node.js: npm run build && npm run lint && npm test
+# Python / Scripts: python script.py --help && python script.py --dry-run && pytest
+# CLI safe temp-dir test: verify exit codes + outputs without touching live files
 ```
 
-### Step 4: Report Evidence
+### Step 4: Report Literal Proof + Self-Improvement Candidate
+
+- **Zero-Hallucination Proof Rule:** State exact commands run, target sandbox used, exit codes, and exact `passed/failed` counts observed. Never paraphrase or claim `"should work"`.
+- **Self-Improvement Trigger:** Whenever verification catches a regression, platform quirk, or missing guard:
+  1. Lock it with a permanent regression/characterization check so it cannot break twice.
+  2. Emit a 1–3 line candidate classified as `[Local Memory]`, `[Private Plugin]`, or `[Central AG Kit]` (via `~/.gemini/config/SKILL_INDEX.md`).
 
 ```markdown
 ## Verification Report
-
-### What was changed
-- [File list and summary]
-
-### How it was verified
-- [Exact commands run]
-
-### Evidence
-- Build: ✅ Compiled without errors
-- Tests: ✅ 42/42 passing
-- Runtime: ✅ Server starts, endpoint returns expected JSON
-- Edge case: ✅ Empty input handled correctly
-
-### Not yet verified
-- [Anything that couldn't be tested automatically]
+- **Sandbox / Safety Mode:** `[--dry-run | temp dir | test env]`
+- **Side A (Target Change):** `[exact command]` → `exit 0` (`[exact counts/output]`)
+- **Side B (Existing Working Functions):** `[exact regression command]` → `exit 0` (`[exact counts/output]`)
+- **Not Verified:** `[only genuinely untested items, or None]`
+- **Self-Improvement Candidate:** `[None | [Local Memory / Central Skill]: 1-line lesson + test lock]`
 ```
-
----
-
-## Verification Checklist by Project Type
-
-### Web Application
-- [ ] `npm run build` — compiles without errors
-- [ ] `npm run lint` — no linting errors
-- [ ] `npm run test` — all tests pass
-- [ ] Dev server starts successfully
-- [ ] Changed pages render correctly
-- [ ] No console errors in browser
-
-### API / Backend
-- [ ] Server starts without errors
-- [ ] Changed endpoints respond correctly
-- [ ] Error cases return appropriate status codes
-- [ ] Database queries execute successfully
-
-### CLI / Script
-- [ ] Script runs without errors
-- [ ] Expected output matches actual output
-- [ ] Error handling works (bad input test)
-- [ ] Help/usage text is correct
 
 ---
 
 ## Anti-Patterns
 
-| Anti-Pattern | Why It's Bad | Fix |
+| Anti-Pattern | Why It Fails | Fix |
 |---|---|---|
-| "It should work" | No evidence | Run it and show output |
-| Only checking happy path | Bugs hide in edge cases | Test error paths too |
-| Verifying only compilation | Compiles ≠ correct | Test runtime behavior |
-| Skipping verification for "trivial" changes | Trivial changes cause real bugs | Verify everything |
-
----
-
-## Integration with Other Skills
-
-| After Using | Verify With |
-|---|---|
-| `frontend-design` → UI changes | Render in browser, check console |
-| `backend-specialist` → API changes | curl endpoints, check responses |
-| `database-design` → Schema changes | Run migrations, query data |
-| `testing-patterns` → New tests | Run test suite, check coverage |
+| **Fix-Old-Break-New Ping-Pong** | Testing only the fixed or newly added function hides breakage in neighbors | Always execute Side A + Side B |
+| **Live-State Verification Hazard** | Testing new main-program commands against live files/prod corrupts state | Use temp dirs, `--dry-run`, or mocks |
+| **Paraphrased / Assumed Proof** | Guessing counts or writing "tests look good" causes hallucinated passes | Quote literal command + exit code + counts |
+| **Skipping `--help` / Error Paths** | CLI arg quoting or parser bugs slip into production | Test `--help`, happy path, and bad input |
