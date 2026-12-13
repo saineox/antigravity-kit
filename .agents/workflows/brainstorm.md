@@ -1,41 +1,34 @@
 ---
 name: brainstorm
-description: Structured brainstorming for projects and features. Explores multiple options before implementation.
-version: 1.0.0
-requires_agents: project-planner
+description: Structured brainstorming for projects and features with Preserve-First brownfield baseline, startup production safety, and zero-hallucination citations.
+version: 1.1.0
+requires_agents: project-planner, code-archaeologist
 requires_skills: brainstorming
 artifact_outputs: discovery-notes, decision-summary
 ---
 
-# /brainstorm - Structured Idea Exploration
+# /brainstorm - Preserve-First Idea Exploration
 
 $ARGUMENTS
 
 ---
 
-## Purpose
+## Behavior (No Code — Ideas & Impact Only)
 
-This command activates BRAINSTORM mode for structured idea exploration. Use when you need to explore options before committing to an implementation.
+1. **Startup Alignment & Baseline Gate (`brainstorming` Step 0)**
+   - Read `.agents/memory/{MEMORY,issues-resolved,feedback-history}.md` (if present) and `~/.gemini/config/SKILL_INDEX.md` (if present).
+   - Classify **Greenfield** vs. **Brownfield (existing app/script/program)**.
+   - On Brownfield, inspect real files FIRST and document:
+     - **Working Baseline (`Must-Preserve`):** Older AND newer working functions/CLI flags (`file:line` observed) that MUST NOT break.
+     - **Target Scope & Shared Coupling:** Exact broken/new target, callers, shared state, and test coverage (tag unknowns `[UNVERIFIED]`).
+     - **Shift-Left Prod Safety:** Backward compatibility, `--dry-run`/safe defaults, isolated verify target, and rollback path.
 
----
+2. **Generate 3+ Options (`Existing Impact` & `Prod Safety` Required)**
+   - Compare at least 3 approaches (prefer additive wrappers / Strangler Fig over risky shared rewrites).
+   - Never propose changing working functionality without an explicit Preservation & Impact Plan.
 
-## Behavior
-
-When `/brainstorm` is triggered:
-
-1. **Understand the goal**
-   - What problem are we solving?
-   - Who is the user?
-   - What constraints exist?
-
-2. **Generate options**
-   - Provide at least 3 different approaches
-   - Each with pros and cons
-   - Consider unconventional solutions
-
-3. **Compare and recommend**
-   - Summarize tradeoffs
-   - Give a recommendation with reasoning
+3. **Recommend & Hand Off Invariant Lock**
+   - Summarize trade-offs, declare the **Preserve-First Invariant Lock**, and wait for user choice before planning.
 
 ---
 
@@ -44,82 +37,32 @@ When `/brainstorm` is triggered:
 ```markdown
 ## 🧠 Brainstorm: [Topic]
 
-### Context
-[Brief problem statement]
+### Context & Observed Baseline
+- **Mode:** [Greenfield | Brownfield]
+- **Working Functions to Preserve:** `[symbol @ file:line]` (older + newer)
+- **Target Scope & Coupling:** [observed details; `[UNVERIFIED]` for any unread parts]
 
 ---
 
 ### Option A: [Name]
 [Description]
+- **Weight & Deps:** `Lightweight | Moderate | Heavy` · [Native / Existing / New]
+- **Existing Impact:** `Zero-Touch Additive | Isolated Adapter | Shared-Core Edit`
+- **Prod Safety:** [Dry-run / isolated verify / rollback path]
+- ✅ **Pros:** [benefits] | ❌ **Cons:** [drawbacks] | 📊 **Effort:** Low | Medium | High
 
-✅ **Pros:**
-- [benefit 1]
-- [benefit 2]
-
-❌ **Cons:**
-- [drawback 1]
-
-📊 **Effort:** Low | Medium | High
+*(Repeat for Option B & Option C)*
 
 ---
 
-### Option B: [Name]
-[Description]
-
-✅ **Pros:**
-- [benefit 1]
-
-❌ **Cons:**
-- [drawback 1]
-- [drawback 2]
-
-📊 **Effort:** Low | Medium | High
-
----
-
-### Option C: [Name]
-[Description]
-
-✅ **Pros:**
-- [benefit 1]
-
-❌ **Cons:**
-- [drawback 1]
-
-📊 **Effort:** Low | Medium | High
-
----
-
-## 💡 Recommendation
-
+## 💡 Recommendation & Invariant Lock
 **Option [X]** because [reasoning].
+- **Must-Preserve Invariants for `/plan`:** [list]
 
 What direction would you like to explore?
 ```
 
----
-
-## Examples
-
-```
-/brainstorm authentication system
-/brainstorm state management for complex form
-/brainstorm database schema for social app
-/brainstorm caching strategy
-```
-
----
-
-## Key Principles
-
-- **No code** - this is about ideas, not implementation
-- **Visual when helpful** - use diagrams for architecture
-- **Honest tradeoffs** - don't hide complexity
-- **Defer to user** - present options, let them decide
-
----
-
 ## 🔗 Next Step
 
-After exploring options and choosing a direction:
-→ Run `/plan <chosen option>` to create an actionable implementation plan.
+After choosing a direction:
+→ Run `/plan <chosen option>` (or `/w-plan`) to lock the Preservation & Prod-Safety Plan before any edits.

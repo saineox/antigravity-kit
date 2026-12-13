@@ -1,13 +1,13 @@
 ---
 name: verify
-description: Verify code changes work by running them. Proves through execution, not just inspection.
-version: 1.0.0
+description: Verify code changes safely in an isolated sandbox using dual-side regression checks, literal command proof, and self-improvement capture.
+version: 1.1.0
 requires_agents: test-engineer
 requires_skills: verify-changes, lint-and-validate
 artifact_outputs: verification-report
 ---
 
-# /verify — Prove Code Works
+# /verify — Production-Safe Dual-Side Verification
 
 $ARGUMENTS
 
@@ -15,70 +15,32 @@ $ARGUMENTS
 
 ## 🔴 CRITICAL RULES
 
-1. **Load verify-changes skill** — Read `.agents/skills/verify-changes/SKILL.md` first
-2. **Execute, don't inspect** — Run the code, don't just read it
-3. **Report evidence** — Show actual output, not assumptions
-4. **Cover edge cases** — Test error paths, not just happy path
+1. **Load `verify-changes` skill** — Apply its Production-Safe Execution Gate + Dual-Side Matrix.
+2. **Sandbox-First (Never Harm Main Program / Prod):** Run checks using `--dry-run`, `--check`, `-WhatIf`, temp dirs, or mocks. Never execute unverified mutations against live prod configs, DBs, or active entrypoints.
+3. **Dual-Side Regression Proof:** Prove BOTH **(Side A)** the new/fixed command/feature passes AND **(Side B)** existing older & newer working features still pass unchanged.
+4. **Evidence-or-Unknown:** Quote exact commands, exit codes, and pass/fail counts observed — never paraphrase or assume.
 
 ---
 
 ## Task
 
-Use the `verify-changes` skill to prove code works:
-
-```
-CONTEXT:
-- What to verify: $ARGUMENTS
-- If empty: verify the most recent code changes in this session
-
-WORKFLOW:
-1. IDENTIFY what changed (files, functions, behavior)
-2. DETERMINE verification method (build, test, run, curl)
-3. EXECUTE verification commands
-4. REPORT evidence of success or failure
-5. FLAG anything that couldn't be verified automatically
-
-RULES:
-1. Follow verify-changes/SKILL.md protocol
-2. "It should work" is NOT verification — run it
-3. Test error paths, not just success paths
-4. Report with actual command output as evidence
-```
-
----
+1. **Identify Surface:** Map changed files/symbols and neighboring older/newer functions sharing code or state.
+2. **Select Safe Sandbox:** Pick `--dry-run` / temp directory / test fixture / staging URL.
+3. **Execute Side A + Side B + Lint:** Run target happy/error/`--help` checks AND existing regression suite (`lint_runner.py` / `test_runner.py`).
+4. **Report Literal Evidence & Self-Improvement:** Output exact results; if any failure/quirk was caught, emit a `[Local Memory]` or `[Central AG Kit]` self-improvement candidate + regression-test lock.
 
 ## Expected Output
 
-```
+```markdown
 ## Verification Report
-
-### Changes Verified
-- [file/change 1]: ✅ Pass
-- [file/change 2]: ✅ Pass
-
-### Evidence
-- Build: ✅ Compiled without errors
-- Tests: ✅ [N]/[N] passing
-- Runtime: ✅ [specific verification result]
-
-### Not Verified
-- [anything that needs manual testing]
+- **Sandbox / Safety Target:** `[--dry-run | temp dir | test env]`
+- **Side A (Target Change):** `[command]` → `exit 0` (`[exact counts/output]`)
+- **Side B (Existing Working Behavior):** `[regression command]` → `exit 0` (`[exact counts/output]`)
+- **Not Verified:** `[untested items or None]`
+- **Self-Improvement Candidate:** `[None | [Local Memory / Central Skill]: 1-line lesson + test lock]`
 ```
-
----
-
-## Usage Examples
-
-```
-/verify
-/verify the login endpoint handles expired tokens
-/verify build passes after refactoring
-/verify the new component renders correctly
-```
-
----
 
 ## 🔗 Next Step
 
-- If verification passes: → Run `/deploy` for release pre-flight checks.
-- If issues or failures are detected: → Run `/debug` to investigate root causes.
+- If verified cleanly: → Run `/deploy` for production pre-flight checks.
+- If regressions or failures occur: → Run `/investigate` (read-only) or `/debug` (`max_iterations: 2`).

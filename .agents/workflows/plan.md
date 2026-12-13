@@ -1,7 +1,7 @@
 ---
 name: plan
-description: Create project plan using project-planner agent. No code writing - only plan file generation.
-version: 1.1.0
+description: Create shift-left, live-aligned project plan using project-planner agent. No code writing - only plan file generation.
+version: 1.2.0
 requires_agents: project-planner
 requires_skills: plan-writing, plan-review, architecture
 artifact_outputs: implementation-plan
@@ -14,9 +14,9 @@ $ARGUMENTS
 ## Critical Rules
 
 1. **NO CODE WRITING** — Plan file only.
-2. **Use `project-planner`** — Run Phase -1 (Context Check) and Phase 0 (Socratic Gate).
-3. **Plan Path** — Configured plan-storage path first (`.local_plans/plans/{YYYY-MM-DD}/{NNN}-{slug}.md`), fallback `{task-slug}.md` in project root.
-4. **Critic Gate (`plan-review`)** — Run 10-point checklist, Adversarial Reality Check, and Resource Profile (`Lightweight | Moderate | Heavy`) before presenting.
+2. **Shift-Left Startup Alignment (`project-planner`)** — Recall `.agents/memory/` + `~/.gemini/config/SKILL_INDEX.md`, capture live Pre-Edit Baseline, and cite ONLY verified `file:line` / outputs (tag gaps `[UNVERIFIED]`).
+3. **Plan Path** — Configured storage path first (`.local_plans/plans/{YYYY-MM-DD}/{NNN}-{slug}.md`), fallback `{task-slug}.md` in project root.
+4. **Critic Gate (`plan-review`)** — Run 10-point checklist, Adversarial Reality Check, `Preservation & Prod-Safety Gate`, and `Resource Profile` before presenting.
 
 ## Task
 
@@ -29,20 +29,20 @@ CONTEXT:
 - Path: Configured plan-storage path first (fallback: {task-slug}.md)
 
 STEPS:
-1. Phase -1 (Context Check) & Phase 0 (Socratic Gate)
-2. Author plan via `plan-writing` (tasks, agents, Phase X checks)
-3. Audit via `plan-review` (10-point + Reality Check + Resource Profile)
-4. Resolve Critic gaps, save plan, report exact path
+1. Phase -1 & Phase 0: Memory/SKILL_INDEX recall, Pre-Edit Baseline & Socratic Gate
+2. Author plan via `plan-writing` (`Must-Preserve`, Prod Safety & Dual-Side Verify)
+3. Audit via `plan-review` (10-point + Reality Check + Preservation/Grounding Gate)
+4. Resolve Critic gaps, save plan, report exact path & Critic Score
 ```
 
 ## Expected Output
 
 | Deliverable | Location |
-|-------------|----------|
+|---|---|
 | Plan File | Configured path or `{task-slug}.md` |
-| Tasks & Agents | Inside plan |
-| Critic & Profile | Inside plan |
-| Verification | Phase X in plan |
+| Baseline & Invariants | Inside plan (`Must-Preserve`, `Prod Safety`, `Rollback`) |
+| Tasks & Agents | Inside plan (`Dual-Side Verify` per task) |
+| Critic & Profile | Inside plan (`X/10`, `Lightweight/Moderate/Heavy`) |
 
 ## After Planning
 
@@ -50,7 +50,7 @@ Report path and wait for approval:
 
 ```text
 [OK] Plan reviewed & saved: <plan-path>
-Resource Profile: <Lightweight | Moderate | Heavy>
+Resource Profile: <Lightweight | Moderate | Heavy> | Critic: <X/10>
 
 Next steps:
 - Approve to implement

@@ -1,54 +1,28 @@
 # Feature Building
 
-> How to analyze and implement new features.
+> Analyze, preserve working behavior, and integrate safely into existing projects.
 
-## Feature Analysis
+## Feature & Coupling Analysis
 
-```
-Request: "add payment system"
-
-Analysis:
-├── Required Changes:
-│   ├── Database: orders, payments tables
-│   ├── Backend: /api/checkout, /api/webhooks/stripe
-│   ├── Frontend: CheckoutForm, PaymentSuccess
-│   └── Config: Stripe API keys
-│
-├── Dependencies:
-│   ├── stripe package
-│   └── Existing user authentication
-│
-└── Scope: DB + 2 API routes + 2 components + config
+```text
+Request: "add payment system" (or "fix older exporter without breaking JSON export")
+├── Working Baseline (Must-Preserve): existing auth, CLI flags, newer working modules
+├── Target Scope & Files: DB tables, API/CLI endpoints, UI/components, config
+├── Shared Coupling: callers, shared helpers, global state, schema contracts
+└── Prod-Safety Plan: additive flags/defaults, dry-run/sandbox target, rollback path
 ```
 
-## Iterative Enhancement Process
+## Iterative Preserve-First Process
 
-```
-1. Analyze existing project & architecture
-2. Create change plan ({task-slug}.md)
-3. If UI modified/added: check & align with DESIGN.md
-4. Present plan to user & get approval
-5. Apply changes with specialist agents
-6. Test & validate (lint, typecheck, unit tests)
-7. Start preview (python .agents/scripts/auto_preview.py)
-```
+1. **Discover & Map:** Inspect existing project, callers, shared state, and tests (`file:line` observed).
+2. **Capture Pre-Edit Baseline:** Run existing tests/smoke checks before mutating anything; add Golden Master check if shared logic is untested.
+3. **Plan & Approve:** Create change plan (`.local_plans/plans/...` or `{task-slug}.md`) listing `Must-Preserve` invariants, `Off-Limits` files, and `Dual-Side Verify`; align `DESIGN.md` if UI changes; get approval.
+4. **Implement Cleanly:** Add features additively / behind safe defaults; apply `clean-code` Scope Lock (never touch unrelated working code).
+5. **Dual-Side Verify:** Run lint, typecheck, and tests in isolated sandbox proving BOTH new feature AND older/newer existing behavior pass; preview (`python .agents/scripts/auto_preview.py` for web apps).
 
+## Error & Recovery Strategy
 
-## Error Handling
-
-| Error Type | Solution Strategy |
-|------------|-------------------|
-| TypeScript Error | Fix type, add missing import |
-| Missing Dependency | Run npm install |
-| Port Conflict | Suggest alternative port |
-| Database Error | Check migration, validate connection |
-
-## Recovery Strategy
-
-```
-1. Detect error
-2. Try automatic fix
-3. If failed, report to user
-4. Suggest alternative
-5. Rollback if necessary
-```
+1. Detect exact error from live command output (never guess).
+2. Isolate root cause without altering working neighbor functions.
+3. Verify fix on target + regression checks (max 2 attempts before escalating).
+4. Roll back cleanly to pre-edit checkpoint if regression persists.

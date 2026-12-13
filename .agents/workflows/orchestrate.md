@@ -1,9 +1,9 @@
 ---
 name: orchestrate
-description: Right-sized multi-agent SDLC orchestration with planning approval, native parallel isolation, and verification gates.
-version: 1.2.0
+description: Right-sized multi-agent SDLC orchestration with planning approval, parallel baseline/isolation, production-safe dual-side verification, and self-improvement capture.
+version: 1.3.0
 requires_agents: orchestrator
-requires_skills: parallel-agents, coordinator-mode
+requires_skills: parallel-agents, coordinator-mode, verify-changes
 artifact_outputs: task-graph, coordination-status, final-synthesis
 ---
 
@@ -13,7 +13,7 @@ Task: $ARGUMENTS
 
 ## 1. Right-Sized Engine & Specialist Gate
 
-Choose the **minimum effective specialist set** (never spawn idle agents to hit an arbitrary quota; coupled 1–2 file fixes route to a single specialist directly):
+Choose the **minimum effective specialist set** (for `1–3` coupled files, execute directly with 0 spawn overhead):
 
 | Domain Scope | Core Specialists (Minimum Effective) |
 |---|---|
@@ -23,36 +23,35 @@ Choose the **minimum effective specialist set** (never spawn idle agents to hit 
 | Complex Incident | `debugger`, domain SRE or `test-engineer` |
 | Security Hardening | `security-auditor`, domain specialist, `test-engineer` |
 
-See [ARCHITECTURE.md](../ARCHITECTURE.md) for the live agent inventory and [request-routing.md](../rules/request-routing.md) for domain routing rules.
+See [ARCHITECTURE.md](../ARCHITECTURE.md) and [request-routing.md](../rules/request-routing.md) for routing rules.
 
 ## 2. Native Execution Optimization (`coordinator-mode` Tiering)
 
-- **Read-Parallel (`Model: "flash"`):** Run discovery/audit subagents concurrently (`inherit` workspace, fast `flash` model) instead of slow heavy models.
-- **Disjoint Parallel Writes (`Workspace: "share"`):** Concurrent authors are allowed across strictly disjoint files using `Workspace: "share"` (isolated working copies sharing `.git`); sequentialize edits that share a file or manifest (`Foundation -> Core -> Polish`).
-- **Bulk / Multi-Repo Fan-Out (`run_workflow`):** For `5+` independent items or multi-folder `WORKSPACES`, use Python `parallel()` / `pipeline()` with typed schemas instead of chatty multi-agent loops.
-- **Explicit `/swarm` Only:** Reserve shared-board `/swarm` strictly for massive independent builds when requested.
+- **Parallel Baseline + Discovery (`Model: "flash"`):** Run Pre-Edit Baseline checks and caller/coupling discovery concurrently (`inherit` workspace) before any edit.
+- **Disjoint Parallel Writes (`Workspace: "share"`):** Concurrent writers allowed across strictly disjoint files only; sequentialize shared files/manifests (`Foundation -> Core -> Polish`).
+- **Bulk / Multi-Repo Fan-Out (`run_workflow`):** Use Python `parallel()` / `pipeline()` for `5+` independent items or `WORKSPACES`; reserve `/swarm` strictly for explicit swarm requests.
 
-## 3. Strict 2-Phase SDLC Flow
+## 3. Strict 2-Phase Preserve-First Flow
 
-### Phase 1: Planning (Sequential)
-1. Invoke `project-planner` (optional `flash` `explorer-agent` lookup).
-2. Save plan to `.local_plans/plans/{YYYY-MM-DD}/{NNN}-{slug}.md` (fallback `{task-slug}.md` in project root).
-3. **Checkpoint:** Report plan path and ask `Approve plan? (Y/N)`. Never mutate files before approval.
+### Phase 1: Planning & Baseline (Sequential)
+1. Invoke `project-planner` (recall memory + `~/.gemini/config/SKILL_INDEX.md` + capture Pre-Edit Baseline + `Must-Preserve` invariants).
+2. Save reviewed plan to `.local_plans/plans/{YYYY-MM-DD}/{NNN}-{slug}.md` (fallback `{task-slug}.md`).
+3. **Checkpoint:** Report plan path and wait for `Approve plan? (Y/N)`. Never mutate files before approval.
 
 ### Phase 2: Execution & Domain Tie-Breaker
-1. **Read-Parallel** (`flash`) → **Write-Isolated** (`Workspace: "share"` on disjoint paths, or sequential on shared state) → **Verify-Parallel** (`flash` lint + security + tests).
-2. **Tie-Breaker Authority:** SRE/Infra governs network/boundaries; Backend/Frontend governs layer syntax; `security-auditor` holds veto on auth/secrets.
-3. **Mandatory Context in Briefs:** Goal, Socratic decisions, touched files from prior steps, and active plan path.
+1. **Baseline & Map (`flash`)** → **Write-Isolated (`Workspace: "share"` with `Off-Limits` & `Prod-Safe Sandbox`)** → **Parallel Dual-Side Verify (`flash`)**.
+2. **Tie-Breaker Authority:** User safety/security (`security-auditor` veto) > Non-regression of working baseline > Layer syntax (`SRE` network, `Backend/Frontend` code).
+3. **Mandatory Context in Briefs:** Goal, Socratic decisions, `Must-Preserve` off-limits, safe verify sandbox, touched files, and plan path.
 
-## 4. Verification Scripts & Exit Gate
+## 4. Production-Safe Verification & Exit Gate
 
 ```bash
 python .agents/skills/vulnerability-scanner/scripts/security_scan.py .
 python .agents/skills/lint-and-validate/scripts/lint_runner.py .
 ```
 
-Before completing, verify: *(1)* plan was approved, *(2)* minimum effective specialists completed cleanly, *(3)* `security_scan.py` & `lint_runner.py` passed, and *(4)* concise Orchestration Report covers agents, domain rulings, and deliverables.
+Before completing, verify with literal outputs: *(1)* plan approved, *(2)* Side A (target) + Side B (existing older/newer working behavior) verified in a non-destructive sandbox, *(3)* `security_scan.py` & `lint_runner.py` passed, and *(4)* concise Orchestration Report covers agents, literal evidence, and any `[Local Memory]` / `[Central AG Kit]` self-improvement candidate.
 
 ## Next Step
 
-Run `/verify` for empirical integration checks, then `/deploy` for release.
+Run `/verify` if additional staging checks are needed, then `/deploy`.

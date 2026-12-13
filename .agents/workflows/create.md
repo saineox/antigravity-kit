@@ -1,13 +1,13 @@
 ---
 name: create
-description: Create new application command. Triggers App Builder skill and starts interactive dialogue with user.
-version: 1.0.0
+description: Create new application command with non-empty workspace guard, production-safe defaults, and structured scaffolding gates.
+version: 1.1.0
 requires_agents: orchestrator, project-planner
 requires_skills: app-builder, design-spec, verify-changes
 artifact_outputs: implementation-plan, changed-files, verification-report
 ---
 
-# /create - Create Application
+# /create - Production-Safe Application Creation
 
 $ARGUMENTS
 
@@ -15,61 +15,34 @@ $ARGUMENTS
 
 ## Task
 
-This command starts a new application creation process.
+1. **Non-Empty Workspace Guard (STOP Before Scaffolding)**
+   - Inspect workspace FIRST. If existing app, scripts, or project files already exist:
+     - **STOP** — do NOT overwrite or clobber working files.
+     - Ask user whether to route to `/enhance` (additive integration) or scaffold into a dedicated new subdirectory.
 
-### Steps:
-
-1. **Request Analysis**
-   - Understand what the user wants
-   - If information is missing, use the `brainstorming` skill to ask clarifying questions
-
-2. **Project Planning**
-   - Use `project-planner` agent for task breakdown
-   - Determine tech stack
-   - Plan file structure
-   - Create the `{task-slug}.md` plan file in the project root, then proceed to building
+2. **Discovery & Shift-Left Planning (`brainstorming` + `project-planner`)**
+   - Clarify missing requirements, tech stack, and **Production Safety Defaults** (`--help`/`--dry-run` for CLIs/scripts, input validation, zero hardcoded secrets, safe verify sandbox).
+   - Generate reviewed plan (`.local_plans/plans/...` or `{task-slug}.md`) and **await approval** before writing code.
 
 3. **Design Source-of-Truth (UI projects only)**
-   - If the app has a UI, create `DESIGN.md` at the project root BEFORE building UI — follow the `design-spec` skill (read `collection.md` for real-world references first).
-   - Skip only for headless/CLI/API-only projects.
+   - Create `DESIGN.md` at project root before building UI (`design-spec` skill); skip for headless/CLI/API projects.
 
 4. **Application Building (After Approval)**
-   - Orchestrate with `app-builder` skill
-   - Coordinate expert agents:
-     - `database-architect` → Schema
-     - `backend-specialist` → API
-     - `frontend-specialist` → UI (builds against `DESIGN.md` tokens)
+   - Orchestrate with `app-builder` and minimum effective specialists (`database-architect`, `backend-specialist`, `frontend-specialist`).
 
-5. **Preview**
-   - Start with `auto_preview.py` when complete
-   - Present URL to user
+5. **Production-Safe Preview & Verify**
+   - Verify in isolated temp/sandbox inputs (`--help`, error paths, happy path) and start preview (`auto_preview.py` for web apps).
 
 ---
 
 ## Usage Examples
 
-```
-/create blog site
+```text
+/create cli tool with --dry-run backup validation
 /create e-commerce app with product listing and cart
-/create todo app
-/create Instagram clone
-/create crm system with customer management
+/create fastapi service with health check and pytest suite
 ```
-
----
-
-## Before Starting
-
-If request is unclear, ask these questions:
-- What type of application?
-- What are the basic features?
-- Who will use it?
-
-Use defaults, add details later.
-
----
 
 ## 🔗 Next Step
 
-Once scaffolding, building, and dev preview are complete:
-→ Run `/verify` to execute tests and prove application behavior before deployment.
+→ Run `/verify` (or `/test`) to prove runtime behavior and safety before `/deploy`.

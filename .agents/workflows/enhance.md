@@ -1,75 +1,48 @@
 ---
 name: enhance
-description: Add or update features in existing application. Used for iterative development.
-version: 1.0.0
-requires_agents: code-archaeologist
+description: Safely add or update features in existing applications and scripts using Preserve-First discovery, characterization checks, and dual-side production-safe verification.
+version: 1.1.0
+requires_agents: code-archaeologist, test-engineer
 requires_skills: simplify-code, clean-code, verify-changes
 artifact_outputs: change-plan, changed-files, verification-report
 ---
 
-# /enhance - Update Application
+# /enhance - Preserve-First Application Enhancement
 
 $ARGUMENTS
 
 ---
 
-## Task
+## 5-Step Preserve-First & Prod-Safe Protocol
 
-This command adds features or makes updates to existing application.
+1. **Polyglot Baseline & Coupling Discovery (`code-archaeologist`)**
+   - Run `python .agents/scripts/session_manager.py info` AND inspect real source files/callers/tests (never rely on `package.json` alone for Python/PowerShell/Bash/custom scripts).
+   - Build a **Working-vs-Broken Map** citing observed `file:line`: working older & newer functions (`Must-Preserve`), target change, and shared helpers/state.
 
-### Steps:
+2. **Pre-Edit Baseline & Characterization Check**
+   - Run existing tests or safe smoke checks *before* editing and record literal exit codes/outputs.
+   - If shared code lacks tests protecting an adjacent working function, add/run a lightweight Golden Master characterization check first.
 
-1. **Understand Current State**
-   - Load project state with `python .agents/scripts/session_manager.py info`
-   - Understand existing features, tech stack
+3. **Impact & Preservation Confirmation (Before Shared/Main-Program Edits)**
+   - Present exact `Files/Symbols to Touch`, `Must-Preserve Working Functions (Off-Limits)`, `Prod-Safety Guard` (backward-compatible flags/defaults, `--dry-run`, rollback), and `Isolated Verify Target`.
+   - **Wait for approval** before modifying shared helpers, main-program entrypoints, schemas, or multi-file logic.
 
-2. **Plan Changes**
-   - Determine what will be added/changed
-   - Detect affected files
-   - Check dependencies
+4. **Isolated / Additive Implementation (`clean-code` Scope Lock)**
+   - Prefer additive subcommands, adapters, or safe-default flags over rewriting shared working logic.
+   - **Never** perform unrequested "Boy Scout" refactors on unrelated working functions.
 
-3. **Present Plan to User** (for major changes)
-   ```
-   "To add admin panel:
-   - New files: admin routes, components, and access control
-   - Updates: navigation, auth middleware
-   - Scope: moderate (touches auth + routing)
-   
-   Should I start?"
-   ```
-
-4. **Apply**
-   - Call relevant agents
-   - Make changes
-   - Test
-
-5. **Update Preview**
-   - Hot reload or restart
-
----
-
-## Usage Examples
-
-```
-/enhance add dark mode
-/enhance build admin panel
-/enhance integrate payment system
-/enhance add search feature
-/enhance edit profile page
-/enhance make responsive
-```
+5. **Dual-Side & Prod-Safe Verification (`verify-changes`)**
+   - Test in an isolated sandbox (`--dry-run`, `--check`, `-WhatIf`, temp dir, mock — never live prod state).
+   - Prove BOTH **(a)** target new/fixed behavior passes AND **(b)** existing older & newer functions still pass unchanged.
+   - Emit any reusable lesson as a `[Local Memory]` or `[Central AG Kit]` self-improvement candidate.
 
 ---
 
 ## Caution
 
-- Get approval for major changes
-- Warn on conflicting requests (e.g., "use Firebase" when project uses PostgreSQL)
-- Commit each change with git
-
----
+- Warn immediately on conflicting stack/design requests or missing test coverage on shared paths.
+- Keep atomic git checkpoints so rollback via `git revert` / `git checkout` is instant.
 
 ## 🔗 Next Step
 
-After changes are applied and previewed:
-→ Run `/verify` to confirm enhancements pass verification without regression.
+→ Run `/verify` (or `/test`) to confirm dual-side empirical proof before `/deploy`.
