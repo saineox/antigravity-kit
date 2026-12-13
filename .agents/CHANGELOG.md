@@ -4,6 +4,7 @@
 
 ### Added
 
+- Vigilant Prompt Refiner (`Objective` + `Explicit Non-Goals (NOT Building)`) and `<= 6`-column Side-by-Side Comparative Matrix across `brainstorming`, `/brainstorm`, `plan-writing`, `plan-review`, and `project-planner` to stop first-attempt AI over-generation.
 - Preserve-First Brownfield Gate, Shift-Left Startup Alignment, and Evidence-or-Unknown zero-hallucination rules across `brainstorming`, `plan-writing`, `plan-review`, `verify-changes`, `clean-code`, `project-planner`, `orchestrator`, and `/brainstorm`, `/plan`, `/create`, `/enhance`, `/verify`, `/orchestrate` workflows.
 - Production-safe isolated verification gate (`--dry-run` / `--check` / `-WhatIf` / temp sandbox) and mandatory Dual-Side Regression Verification (target change + existing older & newer working functions).
 - Closed-loop Self-Improvement & 3-Way Knowledge Router across `/remember`, `memory-system`, and `skillify`, backed by auto-generated cross-workspace `SKILL_INDEX.md` in `sync-global-plugins.mjs`.

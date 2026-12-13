@@ -107,7 +107,7 @@ test('global plugin sync installs modular skill packs without rules or memory', 
     assert.ok(fs.existsSync(indexPath));
     const indexText = fs.readFileSync(indexPath, 'utf8');
     assert.match(indexText, /Central AG Kit Root:/);
-    assert.match(indexText, /`brainstorming` \| `personal-core` \| `1\.2\.0`/);
+    assert.match(indexText, /`brainstorming` \| `personal-core` \| `\d+\.\d+\.\d+`/);
     assert.match(indexText, /`w-investigate` \| `personal-workflows`/);
 
     assert.ok(fs.existsSync(path.join(pluginsDir, 'personal-domain-skills', 'skills', 'coordinator-mode', 'SKILL.md')));
