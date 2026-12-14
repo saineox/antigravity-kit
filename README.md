@@ -218,6 +218,62 @@ Global: /w-brainstorm ─► /w-plan ─────────────► 
 - **Sandbox-First Verification & Bounded Debugging:** Always prove both target changes and existing working features in an isolated sandbox (`--dry-run`, `--check`, `-WhatIf`, temp dir) with `/w-test` and `/w-verify` before `/w-deploy`. For incidents, run `/w-investigate` (read-only + effectiveness %) before `/w-debug` (`max_iterations: 2`).
 - **Persistent Memory & Centralized Skill Evolution:** Use `/w-remember` for per-workspace `.agents/memory/` and the 3-way router (`Local Memory` vs `Private Plugin` vs `Central AG Kit`). Run `node .agents/hooks/sync-global-plugins.mjs --apply --clean-legacy` to install `personal-core`, `personal-sre-devops`, `personal-domain-skills`, and `w-`-prefixed `personal-workflows` globally while auto-generating `~/.gemini/config/SKILL_INDEX.md`.
 
+### How to Utilize Workflows & Automations (Copy-Paste Examples)
+
+Use `/<command>` inside this repo (or `/w-<command>` from any workspace once global plugins are synced):
+
+```text
+# 1. Explore & lock boundaries first (no code written)
+/w-brainstorm Add Redis rate limiting to /api/login without altering existing JWT auth
+
+# 2. Create a shift-left 10-point reviewed plan (waits for explicit Approve)
+/w-plan Add Redis rate limiting per approved Option A with temp-sandbox verification
+
+# 3. Execute cleanly based on scope
+/w-create Build a Python CLI log parser with --dry-run and bounded timeouts
+/w-enhance Fix timeout bug in worker.py without breaking existing --json output
+
+# 4. Run multi-domain or parallel tasks
+/w-coordinate Audit auth/, api/, and tests/ in parallel and synthesize fixes
+/w-orchestrate Build end-to-end webhook receiver with plan gate, tests, and security scan
+
+# 5. Diagnose failures safely before editing
+/w-investigate Why did GitHub Actions fail on manifest.lock.json check?
+/w-debug Fix failing unit test after reviewing /w-investigate root cause
+
+# 6. Verify in isolated sandbox & persist lessons
+/w-verify Verify worker.py --dry-run, happy paths, and bad-input exit codes
+/w-remember Save PowerShell 5.1 @filepath quoting lesson and verify LF line endings
+```
+
+**Plugin, Validation & Machine-Bundle Automations:**
+
+```powershell
+# Sync core, SRE, domain skills, and w-* workflows globally + refresh ~/.gemini/config/SKILL_INDEX.md
+npm run sync:plugins -- --apply --clean-legacy
+
+# Run all repo health, manifest, hook, and unit-test checks
+npm run check:agents
+npm run check:antigravity
+npm run test:toolkit
+npm run test:antigravity
+
+# Pack portable transfer ZIPs into .local_machine_bundle/ (100% repo skills + w-* + custom plugins)
+powershell -ExecutionPolicy Bypass -File .\.local_machine_bundle\00-main-machine-pack-bundle.ps1
+```
+
+### Troubleshooting: If Something Goes Wrong During Workflows
+
+| Symptom / What Went Wrong | Root Cause | Exact Recovery Step |
+|---|---|---|
+| **Fix broke older features ("fix-old / break-new") or touched extra files** | Edits started without a `Must-Preserve` baseline or Target-Only Scope Lock | Stop immediately, check `git diff --stat`, revert unintended edits, and re-run `/w-enhance` or `/w-plan` locking `Must-Preserve` invariants and `Explicit Non-Goals`. |
+| **`/w-debug` keeps failing or hits `max_iterations: 2`** | Root cause wasn't isolated read-only before mutating | Stop mutating at Pass 2 (circuit breaker), run `/w-investigate` (read-only root cause + **Effectiveness %** ranking), review the `escalation-report.md`, and approve one isolated fix. |
+| **Script hangs indefinitely or fails silently (`exit 0`)** | Missing subprocess/HTTP timeout or swallowed error handler | Enforce bounded `timeout=` on all I/O/network calls, fail-fast exception catches writing `[ERROR] [Step] Cause -> Fix` to `stderr`, non-zero exit codes, and verify with `/w-verify`. |
+| **`/w-*` slash commands missing or stale in another workspace** | Global plugins out of sync or legacy duplicates remain | Run `npm run sync:plugins -- --apply --clean-legacy`, confirm `~/.gemini/config/SKILL_INDEX.md` updated, and restart/reload the Antigravity window. |
+| **`check:agents` / CI fails with `Stale generated registry files`** | Windows CRLF line endings or edited `.agents/` metadata without re-sync | Normalize `.agents/` files to Unix LF (`\n`), then run `npm run generate:agents` and `npm run check:agents`. |
+| **Native safety hook blocks a command (`BLOCKED by AG Kit`)** | `PreToolUse` matched a high-risk delete/format pattern | Verify whether the target path is safe; adjust the command cleanly (never bypass the hook) or test with the safe mock payload under *Open in Antigravity*. |
+| **Custom/private plugin script fails (e.g., PowerShell strips inner `"` quotes)** | Windows PowerShell 5.1 strips embedded double quotes on CLI args | Pass complex strings/Booleans via `@filepath` (or check the plugin's own `README.md` under `~/.gemini/config/plugins/<plugin-name>/`) and run `/w-verify`. |
+
 ## Quick Decision Tables (Why & Native vs. Kit)
 
 ### 1. Previous Baseline vs. Current Optimized Kit
