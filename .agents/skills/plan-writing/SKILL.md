@@ -3,7 +3,7 @@ name: plan-writing
 description: Structured task planning with Shift-Left startup alignment, Vigilant Non-Goals (anti-bloat), Side-by-Side Comparative Matrix, Brownfield Preservation, Production Safety, zero-hallucination citations, and dual-side verification.
 when_to_use: "When creating structured task plans, breaking down features into tasks, or defining verification criteria. Use with /plan workflow."
 allowed-tools: Read, Glob, Grep
-version: 1.4.0
+version: 1.5.0
 ---
 
 # Plan Writing
@@ -24,13 +24,14 @@ version: 1.4.0
 ## 2. Task Breakdown, Comparative & Preservation Rules
 
 - **Small & Ordered:** 5–10 actionable tasks max (`2–5` min each); explicit blockers first; **Verification is always LAST**.
-- **Comparative Format (`<= 6` Columns):** Whenever comparing `2+` strategies or Before-vs-After impact, use **ONE Side-by-Side Comparison Table** (never stack vertically). Use a compact **Task Matrix** for execution steps.
+- **Comparative Format (`Criteria Rows × Option Columns`):** Whenever comparing `2+` strategies or Before-vs-After impact, use **ONE transposed comparison table** (`Criterion | Option A | Option B`) rather than stacking vertically. Use a compact **Task Matrix** for execution steps.
 - **Plan Path:** Honor workspace/global storage rules first (`.local_plans/plans/{YYYY-MM-DD}/{NNN}-{slug}.md`), fallback `{task-slug}.md` in project root. **NEVER** store plans inside `.agents/` or `/tmp`.
 - **Native-First & Zero Duplicate Deps:** Reuse OS/runtime built-ins (PowerShell, Python stdlib, Node `node:*`) and existing repo packages; declare **Resource Profile:** `Lightweight | Moderate | Heavy`.
 - **Brownfield & Production-Safety Contract (Mandatory for existing apps/scripts):**
   - **Must-Preserve & Off-Limits:** Explicitly list working older & newer functions/flags/contracts that MUST remain unbroken.
   - **Prod-Safe Isolation:** Prefer additive wrappers/adapters/safe defaults; design `--dry-run`/`--check`/`-WhatIf`, atomic writes, and rollback paths upfront.
-  - **Safe Verify Target & Dual-Side Proof:** Every task specifies exact proof in an isolated sandbox (temp dir/dry-run/mock, never live prod) covering **(a)** target change AND **(b)** adjacent working functions.
+  - **Exception, Timeout & Error-Message Contract (Mandatory for scripts/CLIs/services):** Define fail-fast exception catches + native exit-code checks (`$LASTEXITCODE`, `returncode`, `status`), bounded `timeout=` on all I/O/subprocesses (so scripts never hang/stick), `finally`/`trap` cleanup, and clear `[ERROR] [Step] Cause -> Fix` messages on `stderr`.
+  - **Safe Verify Target & Dual-Side Proof:** Every task specifies exact proof in an isolated sandbox (temp dir/dry-run/mock, never live prod) covering **(a)** target change, **(b)** forced error/bad input (`non-zero` exit + clear message + no hang), and **(c)** adjacent working functions.
 
 ---
 
@@ -52,15 +53,17 @@ version: 1.4.0
 - Objective: [One sharp sentence anchored to observed `file:line`]
 - Baseline: `[exact command]` -> `[observed output]`
 
-## Strategy Comparison (When 2+ Options Exist — Side-by-Side)
-| Approach | Weight & Impact | Prod Safety | ✅ Pros / ❌ Cons |
-|---|---|---|---|
-| **A / B (Recommended)** | [1-line] | [Dry-run / rollback] | **+** [...] · **-** [...] |
+## Strategy Comparison (Transposed: Criteria Rows × Option Columns)
+| Criterion | Option A: [Name] | Option B: [Name] (⭐ Recommended) |
+|---|---|---|
+| **Approach & Weight** | [1-line] · `Lightweight` | [1-line] · `Lightweight` |
+| **Prod & Error Safety** | [Dry-run / timeout / rollback] | [Dual-side + clear `stderr`] |
+| **✅ Pros / ❌ Cons** | **+** [...] · **-** [...] | **+** [...] · **-** [...] |
 
-## Must-Preserve, Explicit Non-Goals & Prod-Safety Guard
+## Must-Preserve, Explicit Non-Goals & Resilience Guard
 - Off-Limits / Keep Working: [existing older + newer functions/CLI flags]
 - Explicit Non-Goals (`NOT Building`): [unasked files, deps, wrappers, UIs, refactors]
-- Prod Safety: [isolated test sandbox, `--dry-run` / safe defaults, rollback command]
+- Exceptions & Prod Safety: [fail-fast catches + exit codes, timeouts (`no hang`), `finally`/`trap` cleanup, `[Step | Cause | Fix]` `stderr` messages, isolated sandbox, rollback]
 
 ## Tasks
 | # | Task & Target (`file:symbol`) | Agent | Dual-Side Verify (Safe Sandbox) |

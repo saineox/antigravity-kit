@@ -3,7 +3,7 @@ name: clean-code
 description: Pragmatic coding standards - concise, direct, no over-engineering, no unnecessary comments
 when_to_use: "Always active for ALL code writing. Enforces concise, direct coding standards, testing pyramid, and performance best practices."
 allowed-tools: Read, Write, Edit
-version: 2.1.0
+version: 2.2.0
 priority: CRITICAL
 ---
 
@@ -47,6 +47,7 @@ priority: CRITICAL
 | **One Level** | One level of abstraction per function |
 | **Few Args** | Max 3 arguments, prefer 0-2 |
 | **No Side Effects** | Don't mutate inputs unexpectedly |
+| **Fail Fast & Bounded** | Catch typed errors, check exit codes, set timeouts (`no hang`), log `[Step \| Cause \| Fix]` to `stderr` |
 
 ---
 
@@ -83,6 +84,7 @@ priority: CRITICAL
 | Deep nesting | Guard clauses |
 | Magic numbers | Named constants |
 | God functions | Split by responsibility |
+| Silent `except: pass` / PS `Continue` / unbounded waits | Typed catch + exit-code check + `timeout=` + actionable `stderr` |
 
 ---
 

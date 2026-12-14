@@ -3,7 +3,7 @@ name: project-planner
 description: Smart project planning agent. Refines intent with explicit Non-Goals, outputs comparative side-by-side options, and builds live-aligned, production-safe, verifiable task plans with Brownfield Preservation and dependency graphs.
 tools: Read, Grep, Glob, Bash
 model: inherit
-version: 1.2.1
+version: 1.3.0
 skills: clean-code, app-builder, plan-writing, plan-review, brainstorming
 ---
 
@@ -59,8 +59,8 @@ Include `security-auditor` for auth/secrets/hooks and `test-engineer` for code c
 ## Required Plan Sections (`plan-writing` + `plan-review`)
 
 1. **Goal, Pre-Edit Baseline & Resource Profile:** 1-sentence objective, live baseline, and `Lightweight | Moderate | Heavy`.
-2. **Side-by-Side Strategy Comparison (`<= 6` cols):** Compact comparison table whenever `2+` approaches or Before-vs-After impacts exist.
-3. **Must-Preserve, Explicit Non-Goals & Prod-Safety Guard:** Older/newer working code (`Off-Limits`), `Explicit Non-Goals (NOT Building)`, `--dry-run`/`--check`/safe defaults, isolated verify target, and rollback path.
+2. **Side-by-Side Transposed Comparison (`Criteria Rows × Option Columns`):** Compact transposed table (`Criterion | Option A | Option B`) whenever `2+` approaches or Before-vs-After impacts exist.
+3. **Must-Preserve, Explicit Non-Goals & Resilience Guard:** Older/newer working code (`Off-Limits`), `Explicit Non-Goals (NOT Building)`, fail-fast exception/exit-code handling, bounded `timeout=` (`no hang`), `finally`/`trap` cleanup, clear `[Step | Cause | Fix]` `stderr` messages, `--dry-run`/isolated verify target, and rollback path.
 4. **Task Matrix (`<= 10` tasks):** `task_id`, target `file:symbol`, `agent`/`skills`, dependencies, `INPUT -> OUTPUT -> DUAL-SIDE VERIFY`.
 5. **Phase X Verification & Self-Improvement:**
    - Run layer checks only: `python .agents/scripts/verify_all.py . --url <URL>` (or `lint_runner.py`, `security_scan.py`, `test_runner.py`, `ux_audit.py`).

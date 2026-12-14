@@ -1,7 +1,7 @@
 ---
 name: brainstorm
 description: Structured brainstorming with Vigilant Prompt Refiner (Non-Goals), Preserve-First brownfield baseline, side-by-side options matrix, startup production safety, and zero-hallucination citations.
-version: 1.3.0
+version: 1.4.0
 requires_agents: project-planner, code-archaeologist
 requires_skills: brainstorming
 artifact_outputs: discovery-notes, decision-summary
@@ -21,14 +21,14 @@ $ARGUMENTS
    - On Brownfield, inspect real files FIRST and document:
      - **Working Baseline (`Must-Preserve`):** Older AND newer working functions/CLI flags (`file:line` observed) that MUST NOT break.
      - **Target Scope & Coupling:** Broken/new target, callers, shared state, test coverage (tag gaps `[UNVERIFIED]`).
-     - **Shift-Left Prod Safety:** Backward compatibility, `--dry-run`/safe defaults, isolated verify target, and rollback path.
+     - **Shift-Left Prod Safety:** Backward compatibility, `--dry-run`/safe defaults, timeouts (`no hang`), fail-fast exception handling (`stderr`), isolated verify target, and rollback path.
 
 2. **Vigilant Prompt Refiner (Step 0.5 — Anti-Bloat Lock)**
    - Grounded strictly in Step 0 observations (never invent specs before reading files), present a compact `3–4` line **Refined Intent & Boundary Lock**:
      - `Objective` | `Explicit Non-Goals (NOT Building)` | `Prod Safety & Done Check`.
 
-3. **Compare 3+ Options Side-by-Side (`<= 6` Columns)**
-   - Render all options in **ONE Side-by-Side Comparison Matrix** (never stack Option A/B/C vertically) covering `Approach & Weight`, `Existing Impact`, `Prod Safety`, `Pros / Cons`, and `Effort`.
+3. **Compare 3+ Options in Transposed Matrix (`Criteria Rows × Option Columns`)**
+   - Render all options in **ONE transposed comparison table** (`Criterion | Option A | Option B | Option C`)—never stack Option A/B/C vertically—covering `Approach`, `Weight & Deps`, `Existing Impact`, `Prod & Error Safety`, `✅ Pros`, `❌ Cons`, and `📊 Effort`.
 
 4. **Recommend & Hand Off Invariant Lock**
    - State recommendation, confirm `Must-Preserve` + `Non-Goals` lock, and wait for user choice before planning.
@@ -48,13 +48,17 @@ $ARGUMENTS
 
 ---
 
-### ⚖️ Options Compared Side-by-Side
+### ⚖️ Options Compared (Criteria Rows × Option Columns)
 
-| Option | Approach & Weight | Existing Impact | Prod Safety | ✅ Pros / ❌ Cons | Effort |
-|---|---|---|---|---|---|
-| **A: [Name]** | [1-line] · `Lightweight` | `Zero-Touch Additive` | [Dry-run / sandbox] | **+** [...] · **-** [...] | Low |
-| **B: [Name]** | [1-line] · `Lightweight` | `Isolated Adapter` | [Rollback ready] | **+** [...] · **-** [...] | Med |
-| **C: [Name]** | [1-line] · `Moderate` | `Shared-Core Edit` | [Dual-side test] | **+** [...] · **-** [...] | High |
+| Criterion | Option A: [Name] | Option B: [Name] (⭐ Recommended) | Option C: [Name] |
+|---|---|---|---|
+| **Approach** | [1-line summary] | [1-line summary] | [1-line summary] |
+| **Weight & Deps** | `Lightweight` · Native | `Lightweight` · Existing | `Moderate` · New |
+| **Existing Impact** | `Zero-Touch Additive` | `Isolated Adapter` | `Shared-Core Edit` |
+| **Prod & Error Safety** | Dry-run + timeout + clear `stderr` | Dual-side verify + rollback | Migration guard required |
+| **✅ Pros** | [benefits] | [benefits] | [benefits] |
+| **❌ Cons** | [drawbacks] | [drawbacks] | [drawbacks] |
+| **📊 Effort** | Low | Low–Med | High |
 
 ---
 

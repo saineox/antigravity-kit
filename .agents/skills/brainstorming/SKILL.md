@@ -3,7 +3,7 @@ name: brainstorming
 description: Socratic questioning protocol + user communication. MANDATORY for complex requests, new features, or unclear requirements. Includes Preserve-First brownfield baseline, Vigilant Prompt Refiner (Non-Goals), side-by-side comparison, startup production safety, and zero-hallucination citation rules.
 when_to_use: "When exploring options before implementation, clarifying requirements, modifying existing code/scripts, or when the user needs creative problem-solving. Use with /brainstorm workflow."
 allowed-tools: Read, Glob, Grep
-version: 1.3.0
+version: 1.4.0
 ---
 
 # Brainstorming & Communication Protocol
@@ -31,12 +31,12 @@ Run *after* Step 0 inspection (never before reading files, so zero unasked specs
 
 - **Refined Objective:** `[1 concrete sentence anchored to observed file:line]`
 - **Explicit Non-Goals (`NOT Building`):** `[no unrequested files/UI/wrappers/deps, no touching Must-Preserve working code, defer v2 extras]`
-- **Prod Safety & Done Check:** `[isolated verify target + exact first-attempt acceptance proof]`
+- **Prod Safety & Done Check:** `[isolated verify target + failure/timeout handling + acceptance proof]`
 
 ### Non-Impact & Shift-Left Production-Safety Rules
 
 - **Non-Impact Restriction:** Existing working functionality MUST NOT be refactored, overwritten, or altered without an explicit, approved Preservation & Impact Plan.
-- **Shift-Left Production Safety:** Define backward compatibility, `--dry-run` / `--check` / safe-default behavior, rollback path, and isolated test targets *now*—never defer safety to `/verify` rework.
+- **Shift-Left Production Safety:** Define backward compatibility, `--dry-run` / `--check` / safe defaults, bounded timeouts (no hang), explicit fail-fast exceptions (`stderr` + non-zero exit), rollback path, and isolated test targets *now*—never defer safety to `/verify` rework.
 - **Evidence-or-Unknown:** Never guess existing function behavior, CLI flags, or test results from memory; inspect or tag `[UNVERIFIED — inspect before edit]`.
 
 ---
@@ -73,15 +73,20 @@ Run *after* Step 0 inspection (never before reading files, so zero unasked specs
 | **Minimum Viable Questions** | Every question eliminates an implementation, bloat, or regression fork |
 | **Evidence Over Assumptions** | Cite observed `file:line` coupling; never guess uninspected behavior |
 
-### Mandatory Side-by-Side Options Format (`<= 6` Columns)
+### Mandatory Transposed Comparison Format (`Criteria Rows × Option Columns`)
 
-Always render competing options **side-by-side in ONE comparison table** (never stack Option A/B/C vertically):
+Always render competing options **side-by-side in ONE transposed comparison table** (criteria as rows, `Option A / B / C` as columns—never stack vertically or squish 7+ columns):
 
 ```markdown
-| Option | Approach & Weight | Existing Impact | Prod Safety | ✅ Pros / ❌ Cons | Effort |
-|---|---|---|---|---|---|
-| **A: [Name]** | [1-line] · `Lightweight` | `Zero-Touch Additive` | `Isolated / Dry-Run` | **+** [...] · **-** [...] | Low |
-| **B: [Name]** | [1-line] · `Lightweight` | `Isolated Adapter` | `Rollback Ready` | **+** [...] · **-** [...] | Med |
+| Criterion | Option A: [Name] | Option B: [Name] (⭐ Recommended) | Option C: [Name] |
+|---|---|---|---|
+| **Approach** | [1-line summary] | [1-line summary] | [1-line summary] |
+| **Weight & Deps** | `Lightweight` · Native | `Lightweight` · Existing | `Moderate` · New |
+| **Existing Impact** | `Zero-Touch Additive` | `Isolated Adapter` | `Shared-Core Edit` |
+| **Prod & Error Safety** | Dry-run + timeout + clear `stderr` | Dual-side check + rollback | Requires migration guard |
+| **✅ Pros** | [key benefit] | [key benefit] | [key benefit] |
+| **❌ Cons** | [main trade-off] | [main trade-off] | [main trade-off] |
+| **📊 Effort** | Low | Low–Med | High |
 
 **If Not Specified:** Option [X] + rationale.
 ```

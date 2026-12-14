@@ -3,7 +3,7 @@ name: verify-changes
 description: Prove code works through production-safe execution, dual-side regression checks, literal evidence reporting, and closed-loop self-improvement.
 when_to_use: "After writing code, completing a feature, or fixing a bug. When the user says 'does this work?', 'test this', 'verify', or when /verify workflow is invoked. NOT for writing new code — for proving existing code works."
 allowed-tools: Read, Bash, Grep, Glob
-version: 1.1.0
+version: 1.2.0
 effort: medium
 ---
 
@@ -15,7 +15,7 @@ effort: medium
 
 1. **Isolate First:** Run verification against `--dry-run`, `--check`, `-WhatIf`, temp directories, test fixtures, or mock/staging endpoints.
 2. **Protect Main Program & Live Data:** NEVER run unverified writes, migrations, or new CLI commands directly against live prod configs, real user data, or active production paths without backup + rollback.
-3. **CLI Safety Check:** For scripts/CLIs, verify `--help`, invalid-input error paths, and dry-run/safe flags via live subprocess execution.
+3. **CLI, Exception & Anti-Hang Check:** For scripts/CLIs, verify `--help`, dry-run/safe flags, and **forced failure / invalid inputs** via live subprocess execution—confirm it exits **non-zero**, emits a clear `[Step | Cause | Fix]` message on `stderr`, cleans up temp state, and **does not hang/stick**.
 
 ---
 
@@ -30,7 +30,7 @@ effort: medium
 | Change Type | Target Proof (Side A) | Non-Regression Proof (Side B — Older & Newer Working Code) |
 |---|---|---|
 | **Bug fix** | Reproduce bug scenario in sandbox → passes | Re-run full suite + adjacent newer/older working flows |
-| **New feature / Command** | Run new feature/command in safe sandbox (`--dry-run` + happy/error paths) | Verify existing main-program commands, default flags, and older tests still pass |
+| **New feature / Command** | Run new feature/command in safe sandbox (`--dry-run` + happy + forced-error paths: non-zero exit, clear `stderr`, no hang) | Verify existing main-program commands, default flags, and older tests still pass |
 | **Refactor** | Verify refactored unit output matches Golden Master | Confirm all existing callers & integration tests pass unchanged |
 | **API / UI / Config** | Exercise changed endpoint/component/config in isolated env | Verify untouched routes/pages/configs still load & return expected shape |
 
@@ -67,4 +67,5 @@ effort: medium
 | **Fix-Old-Break-New Ping-Pong** | Testing only the fixed or newly added function hides breakage in neighbors | Always execute Side A + Side B |
 | **Live-State Verification Hazard** | Testing new main-program commands against live files/prod corrupts state | Use temp dirs, `--dry-run`, or mocks |
 | **Paraphrased / Assumed Proof** | Guessing counts or writing "tests look good" causes hallucinated passes | Quote literal command + exit code + counts |
-| **Skipping `--help` / Error Paths** | CLI arg quoting or parser bugs slip into production | Test `--help`, happy path, and bad input |
+| **Silent / Hanging Failure** | Script swallows exceptions, sticks without timeout, or exits `0` on failure | Force error input; verify timeout, non-zero exit & clear `stderr` message |
+| **Skipping `--help` / Error Paths** | CLI arg quoting, unescaped `%`, or parser bugs slip into production | Test `--help`, happy path, and forced error paths via live subprocess |
