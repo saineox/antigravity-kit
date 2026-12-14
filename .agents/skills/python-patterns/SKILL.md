@@ -3,7 +3,7 @@ name: python-patterns
 description: Python development principles and decision-making. Framework selection, async patterns, type hints, project structure. Teaches thinking, not copying.
 when_to_use: "When writing Python code, selecting Python frameworks, implementing type hints, or structuring Python projects."
 allowed-tools: Read, Write, Edit, Glob, Grep
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Python Patterns
@@ -367,6 +367,13 @@ Include:
 ├── Details (field-level when applicable)
 └── NOT stack traces (security)
 ```
+
+### CLI & Script Exception Resilience (No Hang, No Silent Swallowing)
+
+- **Catch Specific Exceptions Only:** Never write bare `except:` or silent `except Exception: pass`; preserve context with `raise RuntimeError(f"[ERROR] {step}: {exc}") from exc`.
+- **Bound Every Wait / Subprocess:** Always pass `timeout=` on `subprocess.run(..., timeout=30, check=True)` and HTTP/socket calls so scripts never hang indefinitely.
+- **Actionable `stderr` + Non-Zero Exit:** Print `[ERROR] [step] cause -> fix_hint` to `sys.stderr` and `sys.exit(1)`; clean up temp resources with `with` / `try...finally`.
+- **Windows CLI Safety:** Escape `%` as `%%` (or spell `percent`) in `argparse` `help=` text and accept `@filepath` for complex quoted payloads.
 
 ---
 

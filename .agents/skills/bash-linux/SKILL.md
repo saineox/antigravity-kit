@@ -3,7 +3,7 @@ name: bash-linux
 description: Bash/Linux patterns, strict error handling, idioms, and on-demand SSH/remote/TUI refs.
 when_to_use: "When writing Bash scripts, Linux/macOS terminal tasks, or SSH/remote automation. NOT for Windows PowerShell."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
-version: 1.2.0
+version: 1.3.0
 ---
 
 # Bash Linux Patterns
@@ -28,12 +28,14 @@ cleanup() {
 trap cleanup EXIT INT TERM
 
 log_info()  { printf '[INFO] %s\n' "$1"; }
-log_error() { printf '[ERROR] %s\n' "$1" >&2; }
+log_error() { printf '[ERROR] %s -> Check command/args above\n' "$1" >&2; }
+trap 'log_error "line $LINENO: $BASH_COMMAND (exit $?)"' ERR
 ```
 
-- `-e` exit on error, `-u` error on unset vars, `-o pipefail` pipe failure.
-- Always double-quote `"$var"` and `"${arr[@]}"`.
-- Set `LC_ALL=C` for deterministic sort and regex.
+- `-e` exit on error, `-u` error on unset vars, `-o pipefail` pipe failure (`ERR` trap reports failing line + command before exit).
+- **Anti-Hang Guard:** Bound external calls (`curl --connect-timeout 10 --max-time 60`, `timeout 60s cmd`) so scripts never stick indefinitely.
+- **Subshell & Pipeline Guard:** Check `${PIPESTATUS[@]}` on multi-stage pipes and keep critical commands outside `||` chains when exact exit status matters.
+- Always double-quote `"$var"` and `"${arr[@]}"`, and set `LC_ALL=C` for deterministic sort/regex.
 
 ---
 

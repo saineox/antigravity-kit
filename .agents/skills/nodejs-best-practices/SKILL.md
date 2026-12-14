@@ -3,7 +3,7 @@ name: nodejs-best-practices
 description: Node.js development principles and decision-making. Framework selection, async patterns, security, and architecture. Teaches thinking, not copying.
 when_to_use: "When building Node.js backends, selecting frameworks (Express/Fastify/NestJS), or implementing async patterns."
 allowed-tools: Read, Write, Edit, Glob, Grep
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Node.js Best Practices
@@ -175,6 +175,12 @@ Logs get:
 | Conflict | 409 | Duplicate or state conflict |
 | Validation | 422 | Schema valid but business rules fail |
 | Server error | 500 | Our fault, log everything |
+
+### CLI & Script Exception Resilience (No Hang, Clear `stderr`)
+
+- **Check Subprocesses & Timeouts:** Pass explicit `timeout` to `spawnSync`/`execFile` and check both `result.error` and `result.status !== 0` (never assume `0` silently).
+- **Fail Fast on Async Rejections:** Catch `process.on('unhandledRejection', ...)` or wrap `main()` in `try/catch/finally`—never swallow errors silently in empty `.catch(() => {})`.
+- **Actionable `stderr` + Cleanup:** Write `[ERROR] [step] cause -> fix` via `console.error(...)`, set `process.exitCode = 1`, and remove temp dirs/handles in `finally`.
 
 ---
 

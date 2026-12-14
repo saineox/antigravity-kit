@@ -3,7 +3,7 @@ name: powershell-windows
 description: PowerShell Windows patterns. Critical pitfalls, operator syntax, error handling.
 when_to_use: "When working on Windows systems, writing PowerShell scripts, or using Windows-specific commands. NOT for macOS/Linux."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
-version: 1.0.0
+version: 1.1.0
 ---
 
 # PowerShell Windows Patterns
@@ -68,21 +68,21 @@ Write-Output "Value: $value"
 
 ---
 
-## 5. Error Handling
+## 5. Error Handling & Script Resilience (No Silent Hang)
 
 ### ErrorActionPreference
 
 | Value | Use |
 |-------|-----|
-| Stop | Development (fail fast) |
-| Continue | Production scripts |
-| SilentlyContinue | When errors expected |
+| Stop | **Default for ALL scripts** (fail fast into `catch` — never mask cmdlet errors) |
+| Continue | Only inside an explicit non-fatal probe; inspect `$?` immediately |
+| SilentlyContinue | Expected absence checks only (reset immediately or use `-ErrorAction`) |
 
-### Try/Catch Pattern
+### Try / Catch / Finally + Native Exit Codes (`$LASTEXITCODE`)
 
-- Don't return inside try block
-- Use finally for cleanup
-- Return after try/catch
+- `try/catch` does **NOT** catch non-zero exit codes from native tools (`python`, `git`, `node`, `oc`) — check `if ($LASTEXITCODE -ne 0) { throw "step failed (exit $LASTEXITCODE)" }`.
+- Bound all waits/HTTP calls (`-TimeoutSec 30` on `Invoke-RestMethod`, `-Timeout` on `Wait-Process`/`Wait-Job`) so scripts never hang.
+- Emit actionable `stderr` messages: `[Console]::Error.WriteLine("[ERROR] [$step] $reason -> $fix")` (ASCII only), clean up temp files in `finally`, and exit `1` (`return` after `try/catch`).
 
 ---
 
@@ -145,22 +145,26 @@ Write-Output "Value: $value"
 ## 10. Script Template
 
 ```powershell
-# Strict mode
+# Strict mode + fail-fast
 Set-StrictMode -Version Latest
-$ErrorActionPreference = "Continue"
+$ErrorActionPreference = "Stop"
 
-# Paths
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Step = "init"
 
-# Main
 try {
-    # Logic here
+    $Step = "run-tool"
+    # Example native call: & python "$ScriptDir\tool.py" --check
+    # if ($LASTEXITCODE -ne 0) { throw "tool.py failed (exit $LASTEXITCODE)" }
     Write-Output "[OK] Done"
     exit 0
 }
 catch {
-    Write-Warning "Error: $_"
+    [Console]::Error.WriteLine("[ERROR] [$Step] $($_.Exception.Message) -> Check inputs or retry with -WhatIf")
     exit 1
+}
+finally {
+    # Clean up temp artifacts/locks safely
 }
 ```
 
