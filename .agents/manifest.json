@@ -7,14 +7,14 @@
       "requires": {
         "skills": {
           "api-patterns": "^1.0.0",
-          "bash-linux": "^1.2.0",
-          "clean-code": "^2.1.0",
+          "bash-linux": "^1.3.0",
+          "clean-code": "^2.2.0",
           "database-design": "^1.0.0",
           "lint-and-validate": "^1.0.0",
           "mcp-builder": "^1.0.0",
-          "nodejs-best-practices": "^1.0.0",
-          "powershell-windows": "^1.0.0",
-          "python-patterns": "^1.0.0",
+          "nodejs-best-practices": "^1.1.0",
+          "powershell-windows": "^1.1.0",
+          "python-patterns": "^1.1.0",
           "rust-pro": "^1.0.0"
         }
       },
@@ -33,7 +33,7 @@
       "path": "agent/code-archaeologist.md",
       "requires": {
         "skills": {
-          "clean-code": "^2.1.0",
+          "clean-code": "^2.2.0",
           "code-review-checklist": "^1.0.0",
           "simplify-code": "^1.0.0"
         }
@@ -52,7 +52,7 @@
       "path": "agent/database-architect.md",
       "requires": {
         "skills": {
-          "clean-code": "^2.1.0",
+          "clean-code": "^2.2.0",
           "database-design": "^1.0.0"
         }
       },
@@ -71,7 +71,7 @@
       "path": "agent/debugger.md",
       "requires": {
         "skills": {
-          "clean-code": "^2.1.0",
+          "clean-code": "^2.2.0",
           "systematic-debugging": "^1.0.0"
         }
       },
@@ -89,10 +89,10 @@
       "path": "agent/devops-engineer.md",
       "requires": {
         "skills": {
-          "bash-linux": "^1.2.0",
-          "clean-code": "^2.1.0",
+          "bash-linux": "^1.3.0",
+          "clean-code": "^2.2.0",
           "deployment-procedures": "^1.1.0",
-          "powershell-windows": "^1.0.0",
+          "powershell-windows": "^1.1.0",
           "server-management": "^1.1.0"
         }
       },
@@ -111,7 +111,7 @@
       "path": "agent/documentation-writer.md",
       "requires": {
         "skills": {
-          "clean-code": "^2.1.0",
+          "clean-code": "^2.2.0",
           "documentation-templates": "^1.0.0"
         }
       },
@@ -131,9 +131,9 @@
       "requires": {
         "skills": {
           "architecture": "^1.0.0",
-          "brainstorming": "^1.3.0",
-          "clean-code": "^2.1.0",
-          "plan-writing": "^1.4.0",
+          "brainstorming": "^1.4.0",
+          "clean-code": "^2.2.0",
+          "plan-writing": "^1.5.0",
           "systematic-debugging": "^1.0.0"
         }
       },
@@ -152,7 +152,7 @@
       "path": "agent/frontend-specialist.md",
       "requires": {
         "skills": {
-          "clean-code": "^2.1.0",
+          "clean-code": "^2.2.0",
           "design-spec": "^1.0.0",
           "frontend-architecture": "^1.0.0",
           "frontend-design": "^1.0.0",
@@ -177,7 +177,7 @@
       "path": "agent/game-developer.md",
       "requires": {
         "skills": {
-          "clean-code": "^2.1.0",
+          "clean-code": "^2.2.0",
           "game-development": "^1.0.0"
         }
       },
@@ -196,8 +196,8 @@
       "path": "agent/linux-infra-sre.md",
       "requires": {
         "skills": {
-          "bash-linux": "^1.2.0",
-          "clean-code": "^2.1.0",
+          "bash-linux": "^1.3.0",
+          "clean-code": "^2.2.0",
           "server-management": "^1.1.0",
           "systematic-debugging": "^1.0.0"
         }
@@ -217,7 +217,7 @@
       "path": "agent/mobile-developer.md",
       "requires": {
         "skills": {
-          "clean-code": "^2.1.0",
+          "clean-code": "^2.2.0",
           "design-spec": "^1.0.0",
           "mobile-design": "^1.0.0"
         }
@@ -237,8 +237,8 @@
       "path": "agent/openshift-sre.md",
       "requires": {
         "skills": {
-          "bash-linux": "^1.2.0",
-          "clean-code": "^2.1.0",
+          "bash-linux": "^1.3.0",
+          "clean-code": "^2.2.0",
           "deployment-procedures": "^1.1.0",
           "server-management": "^1.1.0",
           "systematic-debugging": "^1.0.0"
@@ -260,18 +260,18 @@
       "requires": {
         "skills": {
           "architecture": "^1.0.0",
-          "bash-linux": "^1.2.0",
+          "bash-linux": "^1.3.0",
           "behavioral-modes": "^1.0.0",
-          "brainstorming": "^1.3.0",
-          "clean-code": "^2.1.0",
+          "brainstorming": "^1.4.0",
+          "clean-code": "^2.2.0",
           "context-compression": "^1.1.0",
           "coordinator-mode": "^1.1.0",
           "lint-and-validate": "^1.0.0",
           "memory-system": "^1.2.0",
           "parallel-agents": "^1.0.0",
-          "plan-writing": "^1.4.0",
-          "powershell-windows": "^1.0.0",
-          "verify-changes": "^1.1.0"
+          "plan-writing": "^1.5.0",
+          "powershell-windows": "^1.1.0",
+          "verify-changes": "^1.2.0"
         }
       },
       "tools": [
@@ -291,7 +291,7 @@
       "requires": {
         "skills": {
           "api-patterns": "^1.0.0",
-          "clean-code": "^2.1.0",
+          "clean-code": "^2.2.0",
           "red-team-tactics": "^1.0.0",
           "vulnerability-scanner": "^1.0.0"
         }
@@ -311,7 +311,7 @@
       "path": "agent/performance-optimizer.md",
       "requires": {
         "skills": {
-          "clean-code": "^2.1.0",
+          "clean-code": "^2.2.0",
           "performance-profiling": "^1.0.0"
         }
       },
@@ -330,9 +330,9 @@
       "path": "agent/product-manager.md",
       "requires": {
         "skills": {
-          "brainstorming": "^1.3.0",
-          "clean-code": "^2.1.0",
-          "plan-writing": "^1.4.0"
+          "brainstorming": "^1.4.0",
+          "clean-code": "^2.2.0",
+          "plan-writing": "^1.5.0"
         }
       },
       "tools": [
@@ -348,9 +348,9 @@
       "path": "agent/product-owner.md",
       "requires": {
         "skills": {
-          "brainstorming": "^1.3.0",
-          "clean-code": "^2.1.0",
-          "plan-writing": "^1.4.0"
+          "brainstorming": "^1.4.0",
+          "clean-code": "^2.2.0",
+          "plan-writing": "^1.5.0"
         }
       },
       "tools": [
@@ -367,10 +367,10 @@
       "requires": {
         "skills": {
           "app-builder": "^1.1.0",
-          "brainstorming": "^1.3.0",
-          "clean-code": "^2.1.0",
-          "plan-review": "^1.4.0",
-          "plan-writing": "^1.4.0"
+          "brainstorming": "^1.4.0",
+          "clean-code": "^2.2.0",
+          "plan-review": "^1.5.0",
+          "plan-writing": "^1.5.0"
         }
       },
       "tools": [
@@ -379,14 +379,14 @@
         "Glob",
         "Bash"
       ],
-      "version": "1.2.1"
+      "version": "1.3.0"
     },
     "qa-automation-engineer": {
       "model": "inherit",
       "path": "agent/qa-automation-engineer.md",
       "requires": {
         "skills": {
-          "clean-code": "^2.1.0",
+          "clean-code": "^2.2.0",
           "lint-and-validate": "^1.0.0",
           "testing-patterns": "^1.1.0",
           "web-design-guidelines": "^1.0.0",
@@ -409,7 +409,7 @@
       "requires": {
         "skills": {
           "api-patterns": "^1.0.0",
-          "clean-code": "^2.1.0",
+          "clean-code": "^2.2.0",
           "red-team-tactics": "^1.0.0",
           "vulnerability-scanner": "^1.0.0"
         }
@@ -429,7 +429,7 @@
       "path": "agent/seo-specialist.md",
       "requires": {
         "skills": {
-          "clean-code": "^2.1.0",
+          "clean-code": "^2.2.0",
           "geo-fundamentals": "^1.0.0",
           "seo-fundamentals": "^1.0.0"
         }
@@ -448,7 +448,7 @@
       "path": "agent/test-engineer.md",
       "requires": {
         "skills": {
-          "clean-code": "^2.1.0",
+          "clean-code": "^2.2.0",
           "code-review-checklist": "^1.0.0",
           "lint-and-validate": "^1.0.0",
           "tdd-workflow": "^1.0.0",
@@ -628,7 +628,7 @@
       ],
       "path": "skills/bash-linux/SKILL.md",
       "scripts": [],
-      "version": "1.2.0"
+      "version": "1.3.0"
     },
     "batch-operations": {
       "allowedTools": [
@@ -661,7 +661,7 @@
       ],
       "path": "skills/brainstorming/SKILL.md",
       "scripts": [],
-      "version": "1.3.0"
+      "version": "1.4.0"
     },
     "chrome-extension-fixing": {
       "allowedTools": [
@@ -695,7 +695,7 @@
       ],
       "path": "skills/clean-code/SKILL.md",
       "scripts": [],
-      "version": "2.1.0"
+      "version": "2.2.0"
     },
     "code-review-checklist": {
       "allowedTools": [
@@ -996,7 +996,7 @@
       ],
       "path": "skills/nodejs-best-practices/SKILL.md",
       "scripts": [],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "openshift-ansible": {
       "allowedTools": [
@@ -1085,7 +1085,7 @@
       ],
       "path": "skills/plan-review/SKILL.md",
       "scripts": [],
-      "version": "1.4.0"
+      "version": "1.5.0"
     },
     "plan-writing": {
       "allowedTools": [
@@ -1095,7 +1095,7 @@
       ],
       "path": "skills/plan-writing/SKILL.md",
       "scripts": [],
-      "version": "1.4.0"
+      "version": "1.5.0"
     },
     "powershell-windows": {
       "allowedTools": [
@@ -1108,7 +1108,7 @@
       ],
       "path": "skills/powershell-windows/SKILL.md",
       "scripts": [],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "python-patterns": {
       "allowedTools": [
@@ -1120,7 +1120,7 @@
       ],
       "path": "skills/python-patterns/SKILL.md",
       "scripts": [],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "red-team-tactics": {
       "allowedTools": [
@@ -1263,7 +1263,7 @@
       ],
       "path": "skills/verify-changes/SKILL.md",
       "scripts": [],
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     "vulnerability-scanner": {
       "allowedTools": [
@@ -1333,7 +1333,7 @@
           "brainstorming"
         ]
       },
-      "version": "1.3.0"
+      "version": "1.4.0"
     },
     "coordinate": {
       "artifactOutputs": [
