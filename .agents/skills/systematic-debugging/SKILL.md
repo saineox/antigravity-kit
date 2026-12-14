@@ -3,7 +3,7 @@ name: systematic-debugging
 description: 4-phase systematic debugging methodology with root cause analysis and evidence-based verification. Use when debugging complex issues.
 when_to_use: "When debugging complex issues, performing root cause analysis, or using evidence-based problem solving. Use with /debug workflow."
 allowed-tools: Read, Glob, Grep
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Systematic Debugging
@@ -56,15 +56,15 @@ Find the root cause, not just symptoms.
 5. Why: [Root cause]
 ```
 
-### Phase 4: Fix & Verify
-Fix and verify it's truly fixed.
+### Phase 4: Fix & Dual-Side Verify (Target-Only Scope Lock)
+Edit **only** the root cause of the reported bug (never disturb or refactor unrelated working functions). Inspect `git diff` before testing, then verify:
 
 ```markdown
 ## Fix Verification
-- [ ] Bug no longer reproduces
-- [ ] Related functionality still works
-- [ ] No new issues introduced
-- [ ] Test added to prevent regression
+- [ ] `git diff` confirms ONLY the target bug was modified (0 unrelated function edits)
+- [ ] Side A: Bug no longer reproduces + forced-error/no-hang check passes
+- [ ] Side B: All other/adjacent working functions still pass unaffected
+- [ ] Regression test added to prevent recurrence
 ```
 
 ## Debugging Checklist
@@ -83,9 +83,9 @@ Fix and verify it's truly fixed.
 
 ## After Fix
 - [ ] Root cause documented
-- [ ] Fix verified
+- [ ] `git diff` scope clean + Dual-Side (Side A + Side B) verified
 - [ ] Regression test added
-- [ ] Similar code checked
+- [ ] Similar code inspected READ-ONLY (report findings to user; NEVER edit unrelated functions without approval)
 ```
 
 ## Common Debugging Commands

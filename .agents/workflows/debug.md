@@ -1,7 +1,7 @@
 ---
 name: debug
 description: Unified debugging command with progressive layered triage, empirical verification, and a 2-pass circuit breaker.
-version: 1.3.0
+version: 1.4.0
 requires_agents: debugger
 requires_skills: systematic-debugging, verify-changes
 artifact_outputs: root-cause, fix-summary, verification-report, escalation-report
@@ -44,18 +44,19 @@ Before loading deep domain knowledge, classify failure signals from provided log
 
 ---
 
-### Layer 2: Safe Root-Cause Remediation
-1. **Creator Mode**: Draft minimal, surgical code or configuration remediation.
-2. **Critic Self-Review**:
+### Layer 2: Safe Root-Cause Remediation (Target-Only Scope Lock)
+1. **Target-Only Scope Boundary:** Explicitly lock `Target Bug Symbol(s)` vs `Off-Limits Working Functions`. Modify **only** the broken root cause—**never** edit, refactor, or "clean up" unrelated working functions. If similar issues appear elsewhere, record them read-only in Section 7 without mutating.
+2. **Creator & Critic Self-Review:**
    - Are destructive or unverified commands proposed?
-   - Does this fix address the root cause or merely mask symptoms?
+   - Does this fix address the root cause cleanly with bounded timeouts (`no hang`) and clear `stderr` error messages?
    - Is there a clear rollback path?
-3. **Production Safety Guard**: On infrastructure incidents, mutating commands (`oc apply`, `oc delete`, `virsh destroy`, `hammer content-view publish`) are strictly blocked without prior confirmation.
+3. **Pre-Verify `git diff` Scope Check:** Inspect `git diff` before Layer 3 to confirm zero unintended edits outside the target bug.
+4. **Production Safety Guard:** On infrastructure incidents, mutating commands (`oc apply`, `oc delete`, `virsh destroy`, `hammer content-view publish`) are strictly blocked without prior confirmation.
 
 ---
 
-### Layer 3: Empirical Verification Gate & Bounded Circuit Breaker
-Never assume a fix works based on code inspection alone. Every fix must be proven empirically:
+### Layer 3: Dual-Side Empirical Verification & Bounded Circuit Breaker
+Never assume a fix works based on inspection alone. In a safe sandbox (`--dry-run` / temp dir / test suite), verify **Side A** (target bug fixed + forced-error/no-hang passes) **AND** **Side B** (`git diff` scope clean + other/sibling working functions confirmed unaffected):
 
 ```
 [ Apply Targeted Fix ]
@@ -124,13 +125,14 @@ Never assume a fix works based on code inspection alone. Every fix must be prove
 [fixed state]
 ```
 
-### 6. Empirical Verification
-- **Verification Command:** `[test / build / validation command executed]`
-- **Result:** [PASS ✅ | ATTEMPT 1 FAILED (Auto-Remediated) | CIRCUIT BREAKER TRIPPED 🛑]
-- **Exit Code / Output:** `[summary]`
+### 6. Dual-Side Empirical Verification
+- **Diff Scope Check:** `git diff` confirms target bug only (`0` unrelated functions touched)
+- **Side A (Target Fix):** `[command]` → `exit 0` (`PASS ✅ | ATTEMPT 1 | CIRCUIT BREAKER 🛑`)
+- **Side B (Other Functions Unaffected):** `[regression command]` → `exit 0` (`[exact counts]`)
 
-### 7. Prevention & Resilience
-🛡️ [Structural change, test case, or guardrail added to prevent recurrence]
+### 7. Prevention, Resilience & Read-Only Notes
+- 🛡️ [Structural check / regression test added to prevent recurrence]
+- 👀 **Read-Only Similar-Code Notes:** [Untouched locations to inspect later if any, or None]
 ```
 
 ---

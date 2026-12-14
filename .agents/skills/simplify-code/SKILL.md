@@ -3,7 +3,7 @@ name: simplify-code
 description: Reduce complexity of over-engineered code. Identify unnecessary abstractions, remove dead code, flatten deep nesting, and simplify logic while preserving behavior.
 when_to_use: "When code is over-engineered, overly abstract, deeply nested, or more complex than needed. When user asks to 'simplify', 'clean up', 'reduce complexity', or 'make this simpler'. NOT for adding new features."
 allowed-tools: Read, Write, Edit, Grep, Glob
-version: 1.0.0
+version: 1.1.0
 effort: medium
 ---
 
@@ -88,6 +88,10 @@ function createUser(opts: CreateUserOpts) { }
 
 ## Simplification Protocol
 
+### Step 0: Scope Lock (Preserve-First)
+- During `/enhance` or `/debug`, **NEVER** simplify, inline, merge, or refactor unrelated working functions.
+- Simplify **only** inside the approved target change, preserving aligned caller signatures and behavior.
+
 ### Step 1: Identify Complexity
 ```
 - Count nesting levels (target: ≤3)
@@ -127,6 +131,7 @@ npm run build   # Still compiles
 | Performance-critical hot path | Optimization may look complex but is necessary |
 | Required by framework/library | External constraints |
 | Explicitly requested pattern | User chose this architecture |
+| Unrelated working code during `/enhance` or `/debug` | Scope Lock forbids disturbing untouched functions without explicit approval |
 | Will need extension soon | Abstraction prepares for known growth |
 
 > **Ask first:** "This pattern seems over-engineered. Should I simplify it, or is there a reason for the abstraction?"
