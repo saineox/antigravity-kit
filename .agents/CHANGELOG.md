@@ -4,6 +4,7 @@
 
 ### Added
 
+- Target-Only Scope Lock, `git diff` scope audit, read-only similar-code reporting, and 3-part Aligned Enhancement verification (`New Feature + Aligned Callers + Other Functions Unaffected`) across `/enhance`, `simplify-code`, `/debug`, `systematic-debugging`, and `debugger`.
 - Transposed option comparison matrix (`Criteria Rows × Option Columns`) and mandatory Exception, Anti-Hang Timeout & Actionable-Error Contract across `brainstorming`, `/brainstorm`, `plan-writing`, `plan-review`, `verify-changes`, `clean-code`, `project-planner`, plus CLI/script resilience fixes in `powershell-windows`, `python-patterns`, `bash-linux`, and `nodejs-best-practices`.
 - Vigilant Prompt Refiner (`Objective` + `Explicit Non-Goals (NOT Building)`) and Side-by-Side Comparative Matrix across `brainstorming`, `/brainstorm`, `plan-writing`, `plan-review`, and `project-planner` to stop first-attempt AI over-generation.
 - Preserve-First Brownfield Gate, Shift-Left Startup Alignment, and Evidence-or-Unknown zero-hallucination rules across `brainstorming`, `plan-writing`, `plan-review`, `verify-changes`, `clean-code`, `project-planner`, `orchestrator`, and `/brainstorm`, `/plan`, `/create`, `/enhance`, `/verify`, `/orchestrate` workflows.
