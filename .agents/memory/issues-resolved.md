@@ -1,7 +1,7 @@
 ---
 type: reference
 created: 2026-08-31
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # Issues Resolved
@@ -58,3 +58,9 @@ Each resolved issue follows this standard structure:
 - **Root Cause:** Python `argparse` runs `%` printf-style formatting on help strings unless escaped as `%%`. Separately, PowerShell 5.1 strips inner double quotes when forwarding string variables to native executables, and `security_scan.py` flags `goog*` identifiers in Python/JSON as potential GCP credentials.
 - **Fix:** Spell out `percent` (or escape `%%`) in `argparse` `help=` text, support `@filepath` inputs in CLI tools for complex Boolean/text payloads on Windows, and avoid `goog*` naming prefixes in Python/JSON helpers.
 - **Prevention Rule:** Always test CLI `--help`, happy paths, and error paths via live subprocess invocation (not only unit-tested Python imports) and verify with `security_scan.py`.
+
+## Issue 8: Windows Schannel `CERT_TRUST_REVOCATION_STATUS_UNKNOWN` Blocking `git push`
+- **Symptom:** `git push origin personal` fails with `schannel: CertGetCertificateChain trust error CERT_TRUST_REVOCATION_STATUS_UNKNOWN` even when `Test-NetConnection github.com -Port 443` succeeds.
+- **Root Cause:** Restricted Windows networks block outbound OCSP/CRL revocation checks (`crl.*`/`ocsp.*`), causing PortableGit's default Windows `schannel` TLS backend to fail certificate-chain verification strictly.
+- **Fix:** Run `git -c http.sslBackend=openssl push origin personal` so Git uses PortableGit's bundled OpenSSL CA verification while keeping `http.sslVerify=true` intact (never disable `sslVerify`).
+- **Prevention Rule:** Use `git -c http.sslBackend=openssl ls-remote` / `push` on CRL-blocked Windows networks rather than bypassing TLS validation.

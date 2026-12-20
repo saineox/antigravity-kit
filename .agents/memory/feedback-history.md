@@ -12,3 +12,6 @@ updated: 2026-12-13
 
 ## Rule 2: Zero-Hallucination Grounding & Self-Correction Without User Prompting (2026-12-13)
 - **Correction:** Never assume, extrapolate, or wait for the user to catch unverified/hallucinated claims or skipped verification gates. Always verify files, counts, and outputs directly before claiming, and treat corrective user feedback immediately as a durable rule.
+
+## Rule 3: Affirmative Reply Auto-Advance to Next Workflow (2026-12-14)
+- **Preference:** Whenever ending a workflow phase (`/w-brainstorm`, `/w-plan`, `/w-investigate`, `/w-create`, `/w-enhance`, `/w-test`, `/w-verify`, `/w-job-*`) with a next-step question, if the user replies positively (`yes`, `go`, `go ahead`, `proceed`, `approve`, `start`, `next`, `continue`), immediately launch and execute the next workflow automatically without asking them to retype the command (while preserving `plan`-before-complex-edits and final ATS/prod submit gates).

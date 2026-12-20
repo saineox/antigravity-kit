@@ -1,7 +1,7 @@
 ---
 name: brainstorm
 description: Structured brainstorming with Vigilant Prompt Refiner (Non-Goals), Preserve-First brownfield baseline, side-by-side options matrix, startup production safety, and zero-hallucination citations.
-version: 1.4.0
+version: 1.5.0
 requires_agents: project-planner, code-archaeologist
 requires_skills: brainstorming
 artifact_outputs: discovery-notes, decision-summary
@@ -69,8 +69,8 @@ $ARGUMENTS
 What direction would you like to explore?
 ```
 
-## 🔗 Next Step
+## 🔗 Next Step (Auto-Advance on `Yes` / `Go`)
 
-After choosing a direction:
-- Run `/plan <chosen option>` to lock the Preservation, Non-Goals & Prod-Safety Plan before editing (then `/create` for greenfield builds, `/enhance` for existing apps/scripts, or `/orchestrate` for multi-domain work).
-- For an already-specified greenfield app/script with zero ambiguity: run `/create <target>` (which includes Non-Empty Workspace Guard + `/plan` gate).
+After presenting options, ask 1 clear handoff prompt (e.g., `"Proceed with /plan for Option A?"`).
+- **If the user replies affirmatively (`yes`, `go`, `go ahead`, `proceed`, `start`, `next`, or selects an option confirming the handoff):** Immediately launch and execute `/plan <chosen option>` (carrying forward `Must-Preserve` + `Explicit Non-Goals` — never ask them to retype `/plan`).
+- **Manual overrides:** Run `/plan <chosen option>`, `/create <target>` (tiny specified greenfield only), `/enhance`, or `/orchestrate`.

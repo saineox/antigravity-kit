@@ -1,6 +1,6 @@
 ---
 name: request-routing
-version: 1.1.0
+version: 1.2.0
 priority: P0
 trigger: always_on
 ---
@@ -121,6 +121,7 @@ When auto-applying an agent, inform the user:
 2. **Strict Circuit Breaker on Debugging:** Never loop indefinitely on failures. `/debug` enforces a hard limit of `max_iterations: 2` before escalating via `escalation-report.md`.
 3. **Always Verify Before Deploy:** Code must never flow directly from `/create` or `/enhance` to `/deploy` without running `/test` and `/verify`.
 4. **Lean Dispatching:** Do not invoke heavy multi-agent workflows (`/coordinate` or `/orchestrate`) for single-file or localized edits; use direct inline edits with the domain specialist.
+5. **Affirmative Next-Workflow Auto-Advance (`Yes / Go / Approve`):** End every workflow phase (`brainstorm`, `plan`, `investigate`, `create`, `enhance`, `test`, `verify`, `deploy`) with an explicit **1-Line Next-Workflow Prompt** naming the exact next command. Whenever the user replies with a clear affirmative (`yes`, `y`, `go`, `go ahead`, `proceed`, `approve`, `start`, `next`, `continue`), **immediately announce and execute that next workflow** with the locked context—never ask them to retype `/w-*`. *(Safety lock preserved: never bypass `plan` before mutating complex code, and never auto-click final production/ATS submit gates.)*
 
 ---
 

@@ -3,7 +3,7 @@ name: brainstorming
 description: Socratic questioning protocol + user communication. MANDATORY for complex requests, new features, or unclear requirements. Includes Preserve-First brownfield baseline, Vigilant Prompt Refiner (Non-Goals), side-by-side comparison, startup production safety, and zero-hallucination citation rules.
 when_to_use: "When exploring options before implementation, clarifying requirements, modifying existing code/scripts, or when the user needs creative problem-solving. Use with /brainstorm workflow."
 allowed-tools: Read, Glob, Grep
-version: 1.4.0
+version: 1.5.0
 ---
 
 # Brainstorming & Communication Protocol
@@ -57,7 +57,7 @@ Run *after* Step 0 inspection (never before reading files, so zero unasked specs
    - 🎯 **Purpose & Exclusions:** Exact behavior wanted AND what is explicitly out of scope?
    - 🛡️ **Preservation & Prod Safety:** Which working functions/flags stay untouched, and what safe sandbox (`--dry-run`/temp dir) verifies it?
    - 📦 **Scope & Isolation:** Additive wrapper/adapter vs. shared-core edit?
-4. **WAIT** — Get user decision before handing off to `/plan`.
+4. **WAIT** — Ask 1 crisp handoff question (e.g., `"Proceed with /plan for Option [X]?"`). On any clear affirmative (`yes`, `go`, `proceed`, `approve`, `start`), **immediately execute `/plan`** carrying forward the `Must-Preserve` & `Explicit Non-Goals` lock without asking the user to retype `/plan`.
 5. **SAVE / CENTRALIZE** — After session, route workspace facts to `/remember` and reusable skill lessons to central AG Kit via `SKILL_INDEX.md`.
 
 ---

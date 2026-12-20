@@ -146,3 +146,31 @@ test('global plugin sync installs modular skill packs without rules or memory', 
     fs.rmSync(temporary, {recursive: true, force: true});
   }
 });
+
+test('global plugin sync mirrors .local_plans/skills into personal-local-skills when present', () => {
+  const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-kit-local-skills-'));
+  try {
+    const tempRoot = path.join(temporary, 'repo');
+    const tempSkills = path.join(tempRoot, '.agents', 'skills');
+    const tempLocalSkill = path.join(tempRoot, '.local_plans', 'skills', 'custom-local-tool');
+    const tempPlugins = path.join(temporary, 'plugins');
+
+    fs.mkdirSync(path.join(tempSkills, 'bash-linux'), {recursive: true});
+    fs.writeFileSync(path.join(tempSkills, 'bash-linux', 'SKILL.md'), '---\nname: bash-linux\nversion: 1.0.0\n---\n', 'utf8');
+    fs.mkdirSync(tempLocalSkill, {recursive: true});
+    fs.writeFileSync(
+      path.join(tempLocalSkill, 'SKILL.md'),
+      '---\nname: custom-local-tool\ndescription: Local workspace skill.\nversion: 1.0.0\n---\n',
+      'utf8'
+    );
+
+    const plan = planPluginSync({root: tempRoot, target: tempPlugins, pack: 'all'});
+    const written = applyPluginSync(plan);
+    assert.ok(written.some(item => item.id === 'personal-local-skills'));
+    assert.ok(fs.existsSync(path.join(tempPlugins, 'personal-local-skills', 'skills', 'custom-local-tool', 'SKILL.md')));
+    const indexText = fs.readFileSync(written.indexPath, 'utf8');
+    assert.match(indexText, /`custom-local-tool` \| `personal-local-skills` \| `1\.0\.0` \| `\.local_plans\/skills\/custom-local-tool\/SKILL\.md`/);
+  } finally {
+    fs.rmSync(temporary, {recursive: true, force: true});
+  }
+});

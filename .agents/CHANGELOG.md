@@ -4,6 +4,8 @@
 
 ### Added
 
+- Automatic `.local_plans/skills/<name>/` workspace backup discovery & `personal-local-skills` global sync support in `sync-global-plugins.mjs` and `skillify` (`v1.2.0`), preserving `~/.gitignore_global` public-repo exclusion while integrating local skills globally.
+- Affirmative Next-Workflow Auto-Advance (`Yes / Go / Approve / Proceed`) across `request-routing`, `brainstorming`, `plan-writing`, `/brainstorm`, `/plan`, `/orchestrate`, and feedback memory so positive replies immediately trigger the next chained workflow without retyping commands.
 - Target-Only Scope Lock, `git diff` scope audit, read-only similar-code reporting, and 3-part Aligned Enhancement verification (`New Feature + Aligned Callers + Other Functions Unaffected`) across `/enhance`, `simplify-code`, `/debug`, `systematic-debugging`, and `debugger`.
 - Transposed option comparison matrix (`Criteria Rows × Option Columns`) and mandatory Exception, Anti-Hang Timeout & Actionable-Error Contract across `brainstorming`, `/brainstorm`, `plan-writing`, `plan-review`, `verify-changes`, `clean-code`, `project-planner`, plus CLI/script resilience fixes in `powershell-windows`, `python-patterns`, `bash-linux`, and `nodejs-best-practices`.
 - Vigilant Prompt Refiner (`Objective` + `Explicit Non-Goals (NOT Building)`) and Side-by-Side Comparative Matrix across `brainstorming`, `/brainstorm`, `plan-writing`, `plan-review`, and `project-planner` to stop first-attempt AI over-generation.

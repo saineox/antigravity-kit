@@ -73,6 +73,12 @@ export const PLUGIN_PACKS = {
     sourceType: 'all-remaining-skills',
     description: 'All remaining AG Kit specialist domain skills (backend, frontend, architecture, coordinator-mode, parallel-agents, testing, security, deployment, languages, etc.).',
     skills: []
+  },
+  local: {
+    id: 'personal-local-skills',
+    sourceType: 'local-plans-skills',
+    description: 'Workspace-backed custom/local skills preserved in .local_plans/skills/ (excluded from public Git via ~/.gitignore_global) and auto-synced globally.',
+    skills: []
   }
 };
 
@@ -153,6 +159,7 @@ export function planPluginSync({
 } = {}) {
   const skillsRoot = path.join(root, '.agents', 'skills');
   const workflowsRoot = path.join(root, '.agents', 'workflows');
+  const localSkillsRoot = path.join(root, '.local_plans', 'skills');
   if (!fs.existsSync(skillsRoot)) {
     throw new Error(`Skills directory not found: ${skillsRoot}`);
   }
@@ -174,6 +181,13 @@ export function planPluginSync({
         .filter(d => d.isDirectory() && !assignedSkills.has(d.name) && fs.existsSync(path.join(skillsRoot, d.name, 'SKILL.md')))
         .map(d => d.name)
         .sort();
+    } else if (sourceType === 'local-plans-skills') {
+      entries = fs.existsSync(localSkillsRoot)
+        ? fs.readdirSync(localSkillsRoot, {withFileTypes: true})
+            .filter(d => d.isDirectory() && fs.existsSync(path.join(localSkillsRoot, d.name, 'SKILL.md')))
+            .map(d => d.name)
+            .sort()
+        : [];
     }
     for (const entry of entries) {
       if (sourceType === 'workflows') {
@@ -186,6 +200,19 @@ export function planPluginSync({
             name: exportedName,
             version: readFrontmatterVersion(fs.readFileSync(wfFile, 'utf8')),
             source: `.agents/workflows/${entry}.md`
+          });
+        } else {
+          missing.push(entry);
+        }
+      } else if (sourceType === 'local-plans-skills') {
+        const localSkillFile = path.join(localSkillsRoot, entry, 'SKILL.md');
+        if (fs.existsSync(localSkillFile)) {
+          included.push(entry);
+          exported.push(entry);
+          entriesMeta.push({
+            name: entry,
+            version: readFrontmatterVersion(fs.readFileSync(localSkillFile, 'utf8')),
+            source: `.local_plans/skills/${entry}/SKILL.md`
           });
         } else {
           missing.push(entry);
@@ -217,12 +244,13 @@ export function planPluginSync({
       entriesMeta,
       missing
     };
-  });
+  }).filter(item => pack === item.key || item.sourceType !== 'local-plans-skills' || item.included.length > 0);
   return {
     root,
     target,
     skillsRoot,
     workflowsRoot,
+    localSkillsRoot,
     cleanLegacy,
     isExport,
     legacySkillsDir: path.join(path.dirname(target), 'skills'),
@@ -320,6 +348,8 @@ export function applyPluginSync(plan) {
           convertWorkflowToSkill(wfText, skill, exportedName, item.workflowPrefix, PLUGIN_PACKS.workflows.skills),
           'utf8'
         );
+      } else if (item.sourceType === 'local-plans-skills') {
+        fs.cpSync(path.join(plan.localSkillsRoot, skill), path.join(skillsDest, exportedName), {recursive: true});
       } else {
         fs.cpSync(path.join(plan.skillsRoot, skill), path.join(skillsDest, exportedName), {recursive: true});
       }

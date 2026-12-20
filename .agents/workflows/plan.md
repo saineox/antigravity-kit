@@ -1,7 +1,7 @@
 ---
 name: plan
 description: Create shift-left, live-aligned project plan using project-planner agent. No code writing - only plan file generation.
-version: 1.2.0
+version: 1.3.0
 requires_agents: project-planner
 requires_skills: plan-writing, plan-review, architecture
 artifact_outputs: implementation-plan
@@ -53,10 +53,10 @@ Report path and wait for approval:
 Resource Profile: <Lightweight | Moderate | Heavy> | Critic: <X/10>
 
 Next steps:
-- Approve to implement
+- Reply **"Approve"**, **"yes"**, or **"go"** to immediately start `<recommended next workflow: /create | /enhance | /orchestrate>`
 - Or request revisions
 ```
 
-## Next Step
+## Next Step (Auto-Advance on `Yes` / `Go` / `Approve`)
 
-After approval, run `/create` or `/orchestrate`.
+On an explicit affirmative (`Approve`, `yes`, `go`, `go ahead`, `proceed`, `start`), **immediately announce and execute `/orchestrate` (or `/create` / `/enhance`)** using this approved plan without making the user retype the command.

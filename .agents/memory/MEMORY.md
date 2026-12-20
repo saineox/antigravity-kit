@@ -15,12 +15,16 @@
 - [project] Use Slim Core + Tier-2 refs and 4-tier native orchestration (flash, share, run_workflow) to cut latency → tech-decisions.md
 - [project] Use /investigate for read-only root cause & Effectiveness % scoring before /debug → tech-decisions.md
 - [project] Keep portable machine-transfer bundle in hidden, git-ignored .local_machine_bundle/ → tech-decisions.md
+- [project] Keep immutable SOP v2 snapshot in 03-master-sop-v2/ alongside v3.0.0 SOPs & v1.1.0 URL router → tech-decisions.md
+- [project] Store workspace local skill backups in .local_plans/skills/ & auto-sync to personal-local-skills → tech-decisions.md
 - [project] Private career-ops plugin & SOPs stay outside tracked repo in personal-career-ops & .local_plans/ → tech-decisions.md
 - [project] Browser ATS automation rejects Easy Apply and always pauses on Login, CAPTCHA, and before Submit → tech-decisions.md
 
 ## Feedback
 - [feedback] Always show updated plan in chat & await explicit Approve before executing; never guess → feedback-history.md
+- [feedback] On yes/go/approve/proceed after brainstorm, plan, or any gate, auto-start next workflow → feedback-history.md
 
 ## Reference
 - [reference] Resolved bugs, platform quirks, and root-cause solutions → issues-resolved.md
 - [reference] Escape % in argparse help=, use @file for Boolean CLI args in PS 5.1, avoid goog* names → issues-resolved.md
+- [reference] Git Windows Schannel CERT_TRUST_REVOCATION_STATUS_UNKNOWN fixed via -c http.sslBackend=openssl → issues-resolved.md

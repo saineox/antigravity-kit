@@ -1,7 +1,7 @@
 ---
 name: orchestrate
 description: Right-sized multi-agent SDLC orchestration with planning approval, parallel baseline/isolation, production-safe dual-side verification, and self-improvement capture.
-version: 1.3.0
+version: 1.4.0
 requires_agents: orchestrator
 requires_skills: parallel-agents, coordinator-mode, verify-changes
 artifact_outputs: task-graph, coordination-status, final-synthesis
@@ -52,6 +52,6 @@ python .agents/skills/lint-and-validate/scripts/lint_runner.py .
 
 Before completing, verify with literal outputs: *(1)* plan approved, *(2)* Side A (target) + Side B (existing older/newer working behavior) verified in a non-destructive sandbox, *(3)* `security_scan.py` & `lint_runner.py` passed, and *(4)* concise Orchestration Report covers agents, literal evidence, and any `[Local Memory]` / `[Central AG Kit]` self-improvement candidate.
 
-## Next Step
+## Next Step (Auto-Advance on `Yes` / `Go`)
 
-Run `/verify` if additional staging checks are needed, then `/deploy`.
+End by asking: **`"Run /verify or /deploy next?"`** — if the user replies `yes`, `go`, `proceed`, or `next`, immediately execute `/verify` (or `/deploy` once verified) without making them retype the command.

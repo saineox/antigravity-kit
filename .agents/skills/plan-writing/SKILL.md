@@ -3,7 +3,7 @@ name: plan-writing
 description: Structured task planning with Shift-Left startup alignment, Vigilant Non-Goals (anti-bloat), Side-by-Side Comparative Matrix, Brownfield Preservation, Production Safety, zero-hallucination citations, and dual-side verification.
 when_to_use: "When creating structured task plans, breaking down features into tasks, or defining verification criteria. Use with /plan workflow."
 allowed-tools: Read, Glob, Grep
-version: 1.5.0
+version: 1.6.0
 ---
 
 # Plan Writing
@@ -76,10 +76,11 @@ version: 1.5.0
 
 ---
 
-## 5. Quick Checklist
+## 5. Quick Checklist & Auto-Advance Handoff
 
 - [ ] Startup memory/skill-index recall + Pre-Edit Baseline captured
 - [ ] `Explicit Non-Goals (NOT Building)` blocks unrequested bloat on Attempt #1
 - [ ] All cited files/symbols observed (any gaps tagged `[UNVERIFIED]`)
 - [ ] Side-by-Side Comparison (`<= 6` cols if comparing options) + `Must-Preserve` + Prod-Safe Verify defined
 - [ ] `<= 10` tasks, `Resource Profile` declared, hygiene verified
+- [ ] End with 1 clear prompt (`"Reply Approve / yes / go to run /orchestrate [/create | /enhance]"`); on affirmative, launch the next workflow immediately without requiring the user to retype it

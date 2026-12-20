@@ -3,7 +3,7 @@ name: skillify
 description: Auto-create or improve centralized reusable skills from repetitive workflows while checking SKILL_INDEX.md to avoid duplicates and protect private/workspace boundaries.
 when_to_use: "When the user says 'make this a skill', 'create a skill for this', 'update the skill', or when a reusable multi-step pattern or lesson is observed. NOT for one-off tasks."
 allowed-tools: Read, Write, Glob, Grep
-version: 1.1.0
+version: 1.2.0
 effort: low
 ---
 
@@ -42,8 +42,9 @@ Include: **Overview**, **When to Use / Not Use**, **Actionable Protocol** (with 
 | Scope | Target Location | Next Step |
 |---|---|---|
 | **Reusable Generic Skill** (Central AG Kit found via `SKILL_INDEX.md`) | `<AG_KIT_ROOT>/.agents/skills/<name>/SKILL.md` | On approval: bump SemVer, log `.agents/CHANGELOG.md`, run `npm run generate:agents`, sync via `sync-global-plugins.mjs --apply --clean-legacy`, pack bundle |
+| **Workspace-Local / Custom Skill** *(persist across sessions, never lost)* | `<workspace>/.local_plans/skills/<name>/SKILL.md` (excluded from public Git via `~/.gitignore_global`) | Automatically install into `~/.gemini/config/plugins/personal-local-skills/` via `sync-global-plugins.mjs --apply --clean-legacy` (or matching domain plugin like `personal-career-ops` / `cgi-unify360`), refresh `SKILL_INDEX.md`, and pack `.local_machine_bundle/` |
 | **Central Repo Unavailable** (Secondary Machine) | `.local_plans/skill-proposals/<name>.md` | Stage cleanly until back on primary AG Kit repo |
-| **Proprietary / Internal Skill** | `~/.gemini/config/plugins/<private>/skills/<name>/SKILL.md` | Keep out of OSS repo; refresh private bundle |
+| **Proprietary / Internal Skill** | `.local_plans/skills/<name>/SKILL.md` (workspace backup) + `~/.gemini/config/plugins/<private>/skills/<name>/SKILL.md` | Keep out of OSS repo; refresh `SKILL_INDEX.md` & private bundle |
 
 ## Quality Checklist
 
