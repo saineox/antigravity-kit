@@ -29,7 +29,7 @@
 
 | Area | Before (`main` @ `549ba3d`) | After (`personal` Option B+ v2) | Rating (Before → After) | Plain-English Summary |
 |---|---|---|---|---|
-| **1. Doc & Version Sync** | `ARCHITECTURE.md` drifted; `README.md` counts unchecked. | Synced to `2026.8.31` (`22/70/14/6`); `validate_kit.py` enforces **both** `ARCHITECTURE.md` & canonical `README.md` line. | **5.0 → 9.5 / 10** | Docs & README can never silently go out of date. |
+| **1. Doc & Version Sync** | `ARCHITECTURE.md` drifted; `README.md` counts unchecked. | Synced to `2026.8.31` (`23/70/14/6`); `validate_kit.py` enforces **both** `ARCHITECTURE.md` & canonical `README.md` line. | **5.0 → 9.5 / 10** | Docs & README can never silently go out of date. |
 | **2. L2+L3 Token Optimization** | `10` oversized `SKILL.md` files (`4,147`L / `176.9 KB`, `~44.2k` L2 tok; `frontend-design` = `1,222`L). | Split verbatim into `≤ 174`L Slim Core + `references/deep-guide.md` (`1,561`L / `58.6 KB`, **`-66.9%` L2 tokens**, **`0` warnings**). | **6.5 → 9.5 / 10** | Saves two-thirds of activation tokens with zero knowledge deleted. |
 | **3. Role-Tailored Skills (`62 → 70`)** | Gaps in Azure networking, Terraform, ITIL CRs, runbooks, Helm, secrets, SQL tuning, & agent evals. | Added **8 complete** AAS gems (w/ bundled `references/`, `assets/`, `scripts/`): `itil-expert`, `incident-runbook-templates`, `terraform-infrastructure`, `azure-networking`, `helm-chart-scaffolding`, `secrets-management`, `sql-optimization-patterns`, `agent-evaluation`. | **7.0 → 9.3 / 10** | Covers DevOps/Platform/Azure/CR/App-Team gaps without bulk bloat. |
 | **4. Two-Tier `/investigate` & HTML Report** | Single-tier Markdown-only; no docs/GitHub gate or shareable HTML page. | **Tier 1 Normal** (`≥ 80%` stops) → **Token Gate** (asks first!) → **Tier 2 Deep** (`devdocs.io` + vendor docs + GitHub issues) + zero-token `render_investigation_report.py` HTML + graceful SOP hook. | **6.5 → 9.5 / 10** | Stops wasting tokens on easy bugs; creates sleek shareable HTML on every incident. |
@@ -48,8 +48,11 @@ Career / Job Ops (Global): /w-job-hunt  ──▶  /w-job-apply  ──▶  /w-j
 
 - **Two-Tier Investigation + Instant HTML Report:**
   - Normal mode uses read-only local evidence and stops at `≥ 80%` confidence. If unresolved, it **asks before** running Deep mode (`https://devdocs.io/`, official vendor docs, GitHub issues).
-  - Generate an executive single-file HTML report (saved git-ignored in `.local_plans/reports/{YYYY-MM-DD}/`): `python .agents/scripts/render_investigation_report.py --json '<payload>'`.
+  - Generate an executive single-file HTML report (saved git-ignored in `.local_plans/reports/{YYYY-MM-DD}/`): `python .agents/scripts/render_investigation_report.py --input report.json` (`utf-8-sig` BOM-safe for Windows PowerShell 5.1; `--json '<payload>'` also supported in bash/zsh).
   - Asking for **"SOP"** automatically checks for your DevOps SRE SOP skill (and notes gracefully if it isn't installed on the current machine yet).
+- **Executable Plan Critic (`check_plan.py` + `plan-critic`):**
+  - Run `python .agents/scripts/check_plan.py <plan.md>` (`0` LLM tokens, BOM-safe) — blocks missing `Must-Preserve` / `Non-Goals` / `Rollback`, open `BLOCKER`s, and fake `10/10` with `0` probes.
+  - `/plan` auto-spawns read-only `plan-critic` (`Model: "flash"`, `max_rounds: 2`) on `Moderate`/`Heavy` plans; `/orchestrate` runs `check_plan.py` before modifying any file.
 - **Started Midway? Route to the Optimal First Step:**
   - Jumped straight to `/plan` → Run `/brainstorm` Step 0 (lock `Must-Preserve` + `Explicit Non-Goals`) first.
   - Jumped straight to `/enhance` on an unfamiliar codebase → Run `python .agents/scripts/repo_map.py .` first (~500-token skeleton).
@@ -61,6 +64,7 @@ Career / Job Ops (Global): /w-job-hunt  ──▶  /w-job-apply  ──▶  /w-j
   - `node .agents/hooks/sync-global-plugins.mjs --apply --clean-legacy` (makes all `70` skills & `14` `w-*` workflows live globally).
   - `.\.local_machine_bundle\00-main-machine-pack-bundle.ps1` (refreshes `local_machine_all_in_one.zip` + `local_machine_personal.zip`).
 - **One-Key Shortcut:** At any workflow handoff, reply **`A`** (approve), **`Y`**, or **`S`** (yes) to immediately start the recommended next workflow.
+- **Verified Status (`personal` @ `2026.8.31`):** `check:agents` (`0` err / `0` warn) · `check:antigravity` (PASS) · `test:toolkit` (`27/27`) · `test:antigravity` (`11/11`) · `deploy.yml` fork guard skips Dokploy when secrets are unset.
 
 ---
 
@@ -71,7 +75,7 @@ AG Kit installs a complete `.agents/` workspace contract. Antigravity is the sup
 | Capability | Production implementation |
 | --- | --- |
 | Rules and skill discovery | `.agents/rules/`, `.agents/skills/`, `.agents/workflows/` |
-| Specialist routing | 22 role definitions and intelligent-routing skills |
+| Specialist routing | 23 role definitions and intelligent-routing skills |
 | Persistent context | `.agents/memory/` and context-compression guidance |
 | Orchestration | `/coordinate`, `/orchestrate`, Antigravity `/agents` and `/tasks` |
 | MCP | Workspace config plus explicit, backup-aware sync helper |
