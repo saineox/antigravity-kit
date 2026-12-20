@@ -174,7 +174,7 @@ def main() -> int:
     args = parser.parse_args()
 
     try:
-        raw = Path(args.input).read_text("utf-8") if args.input else args.json_str
+        raw = Path(args.input).read_text("utf-8-sig") if args.input else args.json_str
         payload = json.loads(raw)
         if not isinstance(payload, dict):
             raise ValueError("[ERROR] [render_report] Root JSON must be an object")

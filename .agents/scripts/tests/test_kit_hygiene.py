@@ -128,6 +128,21 @@ class KitHygieneTests(unittest.TestCase):
         self.assertNotIn("<script src=", html_doc)
         with self.assertRaises(ValueError):
             render_investigation_report.render_html({"title": "Incomplete"})
+        with tempfile.TemporaryDirectory() as tmp:
+            bom_json = Path(tmp) / "bom.json"
+            bom_json.write_bytes(
+                b"\xef\xbb\xbf" + json.dumps({
+                    "title": "BOM Safe", "mode": "Normal", "summary": "PS 5.1 UTF-8 BOM",
+                    "root_cause": "None", "confidence": 100,
+                }).encode("utf-8")
+            )
+            out_html = Path(tmp) / "out.html"
+            proc = subprocess.run(
+                [sys.executable, str(SCRIPTS_DIR / "render_investigation_report.py"), "--input", str(bom_json), "--out-file", str(out_html)],
+                capture_output=True, text=True, timeout=10, check=False,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertTrue(out_html.is_file())
 
     def test_readme_counts_check_ignores_historical_columns(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
