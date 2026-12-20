@@ -1,7 +1,7 @@
 ---
 name: orchestrate
 description: Right-sized multi-agent SDLC orchestration with planning approval, parallel baseline/isolation, production-safe dual-side verification, and self-improvement capture.
-version: 1.4.0
+version: 1.5.0
 requires_agents: orchestrator
 requires_skills: parallel-agents, coordinator-mode, verify-changes
 artifact_outputs: task-graph, coordination-status, final-synthesis
@@ -36,7 +36,8 @@ See [ARCHITECTURE.md](../ARCHITECTURE.md) and [request-routing.md](../rules/requ
 ### Phase 1: Planning & Baseline (Sequential)
 1. Invoke `project-planner` (recall memory + `~/.gemini/config/SKILL_INDEX.md` + capture Pre-Edit Baseline + `Must-Preserve` invariants).
 2. Save reviewed plan to `.local_plans/plans/{YYYY-MM-DD}/{NNN}-{slug}.md` (fallback `{task-slug}.md`).
-3. **Checkpoint:** Report plan path and wait for `Approve plan? (Y/N)`. Never mutate files before approval.
+3. **Pre-Execution Plan Gate (`0` LLM tokens):** Run `python .agents/scripts/check_plan.py <plan-path>` before modifying any file. If it fails (missing invariants, fake `10/10` with `0` probes, or open `BLOCKER`), route back to `/plan` (`plan-critic`).
+4. **Checkpoint:** Report plan path and wait for `[A]` Approve / `[Y/S]` Yes. Never mutate files before approval.
 
 ### Phase 2: Execution & Domain Tie-Breaker
 1. **Baseline & Map (`flash`)** → **Write-Isolated (`Workspace: "share"` with `Off-Limits` & `Prod-Safe Sandbox`)** → **Parallel Dual-Side Verify (`flash`)**.

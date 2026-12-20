@@ -3,7 +3,7 @@ name: plan-writing
 description: Structured task planning with Shift-Left startup alignment, Vigilant Non-Goals (anti-bloat), Side-by-Side Comparative Matrix, Brownfield Preservation, Production Safety, zero-hallucination citations, and dual-side verification.
 when_to_use: "When creating structured task plans, breaking down features into tasks, or defining verification criteria. Use with /plan workflow."
 allowed-tools: Read, Glob, Grep
-version: 1.6.0
+version: 1.7.0
 ---
 
 # Plan Writing
@@ -72,6 +72,13 @@ version: 1.6.0
 
 ## Done When & Self-Improvement
 - [ ] [Primary acceptance criteria + regression lock test added]
+
+## Probes & Risks Caught (`check_plan.py` Required)
+| Severity | Finding / Pre-Mortem Failure Mode | Evidence (`file:line` / stdout) | Concrete Fix | Status |
+|---|---|---|---|---|
+| **HIGH \| MED** | [Realistic failure mode caught before coding] | [Observed `file:line` / probe] | [Fix baked into tasks] | `Fixed ✅` |
+
+- **Critic Score:** `X/10` (`check_plan.py`: `PASS`)
 ```
 
 ---

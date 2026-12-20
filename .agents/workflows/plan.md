@@ -1,7 +1,7 @@
 ---
 name: plan
-description: Create shift-left, live-aligned project plan using project-planner agent. No code writing - only plan file generation.
-version: 1.3.0
+description: Create shift-left, live-aligned project plan using project-planner, zero-token check_plan.py, and right-sized plan-critic review. No code writing - only plan file generation.
+version: 1.4.0
 requires_agents: project-planner
 requires_skills: plan-writing, plan-review, architecture
 artifact_outputs: implementation-plan
@@ -14,47 +14,33 @@ $ARGUMENTS
 ## Critical Rules
 
 1. **NO CODE WRITING** — Plan file only.
-2. **Shift-Left Startup Alignment (`project-planner`)** — Recall `.agents/memory/` + `~/.gemini/config/SKILL_INDEX.md`, capture live Pre-Edit Baseline, and cite ONLY verified `file:line` / outputs (tag gaps `[UNVERIFIED]`).
+2. **Shift-Left Startup Alignment (`project-planner`)** — Recall `.agents/memory/` + `~/.gemini/config/SKILL_INDEX.md`, capture live Pre-Edit Baseline, and cite ONLY verified `file:line` / stdout (tag gaps `[UNVERIFIED]`).
 3. **Plan Path** — Configured storage path first (`.local_plans/plans/{YYYY-MM-DD}/{NNN}-{slug}.md`), fallback `{task-slug}.md` in project root.
-4. **Critic Gate (`plan-review`)** — Run 10-point checklist, Adversarial Reality Check, `Preservation & Prod-Safety Gate`, and `Resource Profile` before presenting.
+4. **3-Layer Critic Gate (Right-Sized, Anti-Loop):**
+   - **L1 (Always, `0` LLM tokens):** Run `python .agents/scripts/check_plan.py <plan-path>`.
+   - **L2 (`Lightweight`, `1–3` files):** `project-planner` runs `plan-review` (`v1.6.0`, 3 live probes) inline.
+   - **L3 (`Moderate` / `Heavy`, `4+` files / shared scripts / infra):** Spawn independent read-only **`plan-critic`** agent (`Model: "flash"`, **`max_rounds: 2`** cap). Escalate to user if a `BLOCKER` survives 2 rounds.
 
 ## Task
 
-Invoke `project-planner` with:
-
-```text
-CONTEXT:
-- Request: $ARGUMENTS
-- Mode: PLANNING ONLY (no code)
-- Path: Configured plan-storage path first (fallback: {task-slug}.md)
-
-STEPS:
-1. Phase -1 & Phase 0: Memory/SKILL_INDEX recall, Pre-Edit Baseline & Socratic Gate
-2. Author plan via `plan-writing` (`Must-Preserve`, Prod Safety & Dual-Side Verify)
-3. Audit via `plan-review` (10-point + Reality Check + Preservation/Grounding Gate)
-4. Resolve Critic gaps, save plan, report exact path & Critic Score
-```
+1. Phase -1 & 0: Memory/SKILL_INDEX recall, Pre-Edit Baseline & Socratic Gate.
+2. Author plan via `plan-writing` (`v1.7.0`: `Must-Preserve`, `Explicit Non-Goals`, `Rollback`, `Probes & Risks Caught`).
+3. Run `check_plan.py <plan-path>` + right-sized `plan-review` / `plan-critic` pass.
+4. Resolve findings, save plan, and report path, Resource Profile, and Critic Score.
 
 ## Expected Output
 
 | Deliverable | Location |
 |---|---|
 | Plan File | Configured path or `{task-slug}.md` |
-| Baseline & Invariants | Inside plan (`Must-Preserve`, `Prod Safety`, `Rollback`) |
-| Tasks & Agents | Inside plan (`Dual-Side Verify` per task) |
-| Critic & Profile | Inside plan (`X/10`, `Lightweight/Moderate/Heavy`) |
+| Baseline, Invariants & Probes | Inside plan (`Must-Preserve`, `Non-Goals`, `Rollback`, `Probes & Risks Caught`) |
+| `check_plan.py` & Critic Score | `PASS` + `X/10` (`≤ 7/10` unprobed, `≤ 5/10` open `BLOCKER`) |
 
 ## After Planning
 
-Report path and wait for approval:
-
 ```text
 [OK] Plan reviewed & saved: <plan-path>
-Resource Profile: <Lightweight | Moderate | Heavy> | Critic: <X/10>
-
-Next steps:
-- Reply **"Approve"**, **"yes"**, or **"go", "s"** to immediately start `<recommended next workflow: /create | /enhance | /orchestrate>`
-- Or request revisions
+Resource Profile: <Lightweight | Moderate | Heavy> | Critic: <X/10> (check_plan.py: PASS)
 ```
 
 ---

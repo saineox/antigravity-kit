@@ -133,7 +133,7 @@
           "architecture": "^1.0.0",
           "brainstorming": "^1.5.0",
           "clean-code": "^2.2.0",
-          "plan-writing": "^1.6.0",
+          "plan-writing": "^1.7.0",
           "systematic-debugging": "^1.1.0"
         }
       },
@@ -269,7 +269,7 @@
           "lint-and-validate": "^1.0.0",
           "memory-system": "^1.2.0",
           "parallel-agents": "^1.0.0",
-          "plan-writing": "^1.6.0",
+          "plan-writing": "^1.7.0",
           "powershell-windows": "^1.1.0",
           "verify-changes": "^1.2.0"
         }
@@ -325,6 +325,22 @@
       ],
       "version": "1.0.0"
     },
+    "plan-critic": {
+      "model": "inherit",
+      "path": "agent/plan-critic.md",
+      "requires": {
+        "skills": {
+          "plan-review": "^1.6.0"
+        }
+      },
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "version": "1.0.0"
+    },
     "product-manager": {
       "model": "inherit",
       "path": "agent/product-manager.md",
@@ -332,7 +348,7 @@
         "skills": {
           "brainstorming": "^1.5.0",
           "clean-code": "^2.2.0",
-          "plan-writing": "^1.6.0"
+          "plan-writing": "^1.7.0"
         }
       },
       "tools": [
@@ -350,7 +366,7 @@
         "skills": {
           "brainstorming": "^1.5.0",
           "clean-code": "^2.2.0",
-          "plan-writing": "^1.6.0"
+          "plan-writing": "^1.7.0"
         }
       },
       "tools": [
@@ -369,8 +385,8 @@
           "app-builder": "^1.1.0",
           "brainstorming": "^1.5.0",
           "clean-code": "^2.2.0",
-          "plan-review": "^1.5.0",
-          "plan-writing": "^1.6.0"
+          "plan-review": "^1.6.0",
+          "plan-writing": "^1.7.0"
         }
       },
       "tools": [
@@ -1131,11 +1147,12 @@
       "allowedTools": [
         "Read",
         "Glob",
-        "Grep"
+        "Grep",
+        "Bash"
       ],
       "path": "skills/plan-review/SKILL.md",
       "scripts": [],
-      "version": "1.5.0"
+      "version": "1.6.0"
     },
     "plan-writing": {
       "allowedTools": [
@@ -1145,7 +1162,7 @@
       ],
       "path": "skills/plan-writing/SKILL.md",
       "scripts": [],
-      "version": "1.6.0"
+      "version": "1.7.0"
     },
     "powershell-windows": {
       "allowedTools": [
@@ -1541,7 +1558,7 @@
           "verify-changes"
         ]
       },
-      "version": "1.4.0"
+      "version": "1.5.0"
     },
     "plan": {
       "artifactOutputs": [
@@ -1558,7 +1575,7 @@
           "architecture"
         ]
       },
-      "version": "1.3.0"
+      "version": "1.4.0"
     },
     "preview": {
       "artifactOutputs": [

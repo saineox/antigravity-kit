@@ -1,7 +1,7 @@
 {
   "$schema": "schemas/manifest-lock.schema.json",
   "components": {
-    "ARCHITECTURE.md": "1d5ca50ed44e7e94a0cbd0de1580bfac8bdc45aca829803d1b71e7c71e8e6471",
+    "ARCHITECTURE.md": "f06639769749373a079ef1f8ed0cfe0290bbba3ca842204dad2a3cf239707dd7",
     "CHANGELOG.md": "83f90d01929e1b88e9fd0dbf6d8a2de2248f036b8658296052d0aa5fa0ed1b87",
     "README.md": "d6a29fbc3367f5ab5739f84bad71710879119d1b697b6a18943dcdad5e2ec654",
     "VERSION": "94bc11e2a5617c66e6d2f849e14be6579c44c90d0f985d80ce4dc96dff46fa94",
@@ -20,6 +20,7 @@
     "agent/orchestrator.md": "9248af44cf8bfbef61a3d510262c920f27a17c91a30846726fabb04de6e55e3a",
     "agent/penetration-tester.md": "842b8684209208fd03dbf181f8fe7b5e84933732fe3d4f1bd8bf18af338b67cb",
     "agent/performance-optimizer.md": "932e6ac2b3f1ecbdf230f9b2ea326208f1f829217ca5066cb46c6bfe5e44c873",
+    "agent/plan-critic.md": "650002a508ad9ec725dac0af44d4ee8e1665bde5210270d2d7637646d871eb3b",
     "agent/product-manager.md": "2ecae9a7a24f2001ca4f60a96731fede4987b43d6e15603fda1e24481fa86c79",
     "agent/product-owner.md": "229c881c9f6df95ce3d4f5b58e3abd4e1e5d3da600e8bbf9aad506bb1cdba34d",
     "agent/project-planner.md": "7fd2229590e27f3321f266f02e62874a9c018f0ef263158c62f972cb36103ffb",
@@ -59,6 +60,7 @@
     "schemas/memory.schema.json": "8592059e9efac4dda61a425c6dc8872aeb6d6ad24f389c16fe8cd010382bb53b",
     "scripts/README.md": "fe86574d67fb46cbb914944160575aed11bd4ef28c00e82e6689cd77f4c33c5b",
     "scripts/auto_preview.py": "1208d1f3d89472b397e580993578b75e33f64274e67904233539bcb9d6e48308",
+    "scripts/check_plan.py": "2d33d620837cbcb2c517fc8bf3d468389011ec984f8c3980b8d0b8416e4bf7d1",
     "scripts/checklist.py": "4f4583b494c6cccdb9f0e01bae333032e381fab9607b2b574dcbf84080864ec3",
     "scripts/component_registry.py": "fcc09d1ac49b457352d5ddc74153972fb3209bef03c3f6b4716ada82e16d5153",
     "scripts/dependency_graph.py": "2a92705a7830bbe6465c05def2fb8e1729c9ce167f02e05bc03985f76bfbfd9d",
@@ -67,7 +69,7 @@
     "scripts/render_investigation_report.py": "65cb26c7601857f4a715865c9ebe8c47643008ed0bed556c034847ea561b1a1c",
     "scripts/repo_map.py": "a7bdec6e6948080318e7478c59d5a6ccd6a8c22e411e0ba56acf795455ac7c13",
     "scripts/session_manager.py": "fcc9038f198448019a5e3ad124767b8bac032c33573d50431dcb5fed99904165",
-    "scripts/tests/test_kit_hygiene.py": "42ef67bf9002699d07fd7580f2b97d57fcceecd3da82f642e682280f40c89493",
+    "scripts/tests/test_kit_hygiene.py": "f9906fca51b14fd97e1d2b54c9a0126cc8473ffa5b620772138055e675b8c534",
     "scripts/tests/test_toolkit.py": "5d706db465bacbc3c495734e504d018346d45c5d6fc6bff584842f0d6e1c87cb",
     "scripts/validate_kit.py": "c5db5bb92687abb3ad1df8cd4afead416f3e57cdd4d9bc2314eef35b25b35c74",
     "scripts/validation_runner.py": "382463ab326c1978e76b45b45943ff99c60b04392e23aa46570e46359bff8664",
@@ -265,8 +267,8 @@
     "skills/performance-profiling/SKILL.md": "91bd2041ab8447ad6fc6fa16d4e0e414adc2ee38e4df6fd27f1810e4e982ca0c",
     "skills/performance-profiling/scripts/bundle_analyzer.py": "f626e41febb7f56ac68e3870e1b53f3c85560ee3d5ac5b720fdfb0fbb353eccc",
     "skills/performance-profiling/scripts/lighthouse_audit.py": "45157873f60d7649b2224f90ddef6caa9f0f02848ab2e62af6adefecb6741067",
-    "skills/plan-review/SKILL.md": "97984650472451f04d13e4a9f8c701f9a8d8b2abeae195a6844145d6a09ef589",
-    "skills/plan-writing/SKILL.md": "a75760abdef586eeb5dd30eb733ac102776f262f228411e56b9f73594769c165",
+    "skills/plan-review/SKILL.md": "505caa54880ad7385e5a8b87a9853e40fc5f52b42c7221bb95a67c1878f56257",
+    "skills/plan-writing/SKILL.md": "93259cffc87c45701bf9cf20fe773b5dc1d9ea7b0a9d12d4c99717c641c98867",
     "skills/powershell-windows/SKILL.md": "07225fd9a2bd1ccaf0468de8ab98b693b524341aebc15da12f0c9712dcdc707a",
     "skills/python-patterns/SKILL.md": "e7cf2b1ab220e7993b5838a5d65991343ac8af817312c098222e8ca429d77aa9",
     "skills/python-patterns/references/deep-guide.md": "87293a94c925d65876af6ca88992e63262f4c5028fe3389a2ef587e720473df9",
@@ -311,8 +313,8 @@
     "workflows/deploy.md": "0f33bbc447d08aebb4808df22a852349a98b81d72568863439e66cd4b4adcb14",
     "workflows/enhance.md": "d51d6b12a6f777764b8c37c118bd0ee0c7dfb5fdc4d0cc325dc967537f7f2497",
     "workflows/investigate.md": "765c9d0158721f16076b36b0e654b28b03dbafc6427721e263bdd039407a7d77",
-    "workflows/orchestrate.md": "da63542732ee0ddfebe422173091d1a456e17a933502d380431a9e7af16de43d",
-    "workflows/plan.md": "82d2763889a00f2fc7502e99cdf465ac1ad633f6004625a5d75dde8894f5ab7c",
+    "workflows/orchestrate.md": "c8f1dffd9e70a70df800501a348ce7aaef1161a81c809fdabeee2f76e4083987",
+    "workflows/plan.md": "647640f8ca99705b81ac3fad759cfca47c804884b731816d55c8cfeff6500746",
     "workflows/preview.md": "16f2055853ac84406ef9b6924d85106c3063048c93331dee6ea6fdef9cdf09fd",
     "workflows/remember.md": "848541fb4c281dc8c560153f15f1225235d59fe01a0a80638f69bba039e72e7f",
     "workflows/status.md": "eb48c2985da173cf7007ceada36840ec20105a81a0380ce836fc75064f42334f",
@@ -320,6 +322,6 @@
     "workflows/verify.md": "340ff393a3d45d8fcf0cfa06815c876104acf1ce0b62d5b332a75e018ec72a14"
   },
   "kitVersion": "2026.8.31",
-  "manifestSha256": "be37824b3493540bf68c6b3597a27615e052186352f2b757e45ba5a668409438",
+  "manifestSha256": "26fcd78a336803f90439ea9042b488ad313c7d87ff85b0b1ddeb57930edc9127",
   "schemaVersion": "1.0.0"
 }

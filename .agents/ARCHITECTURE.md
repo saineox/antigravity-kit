@@ -8,7 +8,7 @@
 
 AG Kit is a modular Antigravity workspace system consisting of:
 
-- **22 Specialist Agents** — role-based AI personas and orchestration roles;
+- **23 Specialist Agents** — role-based AI personas and orchestration roles;
 - **70 Skills** — domain knowledge modules with progressive conditional loading;
 - **14 Workflows** — slash-command procedures;
 - **6 Rules** — workspace routing, coding, design, safety, and quick-reference constraints;
@@ -51,7 +51,7 @@ Any managed change without registry regeneration fails validation and CI. Google
 ├── manifest.json             # Generated component registry
 ├── manifest.lock.json        # Generated integrity lock
 ├── DEPENDENCY_GRAPH.md       # Generated workflow → agent → skill graph
-├── agent/                    # 22 specialist role definitions
+├── agent/                    # 23 specialist role definitions
 ├── skills/                   # 70 progressive skills (L2 Slim Core + L3 references/)
 ├── workflows/                # 14 slash-command procedures
 ├── rules/                    # 6 workspace constraints
@@ -93,7 +93,7 @@ The Antigravity runtime files are included in the managed integrity lock beginni
 
 ---
 
-## 🤖 Agents (22)
+## 🤖 Agents (23)
 
 Specialist AI personas for different domains.
 
@@ -101,6 +101,7 @@ Specialist AI personas for different domains.
 | ------------------------ | -------------------------- | -------------------------------------------------------- |
 | `orchestrator`           | Multi-agent coordination   | parallel-agents, coordinator-mode, memory-system, context-compression, verify-changes |
 | `project-planner`        | Discovery, task planning   | brainstorming, plan-writing, architecture                |
+| `plan-critic`            | Read-only adversarial plan critic | plan-review (Pre-Mortem, 3 live probes, `check_plan.py`) |
 | `frontend-specialist`    | Web UI/UX                  | frontend-design, nextjs-react-expert, tailwind-patterns |
 | `backend-specialist`     | API, business logic        | api-patterns, nodejs-best-practices, database-design     |
 | `database-architect`     | Schema, SQL                | database-design                                          |
@@ -420,7 +421,7 @@ For command details and prerequisites, see [scripts/README.md](scripts/README.md
 
 | Metric              | Value                             |
 | ------------------- | --------------------------------- |
-| **Total Agents**    | 22 (1 major upgrade in 2026.5.13) |
+| **Total Agents**    | 23 (+1 `plan-critic` read-only reviewer) |
 | **Total Skills**    | 70                                |
 | **Total Workflows** | 14 (+3 new)                       |
 | **Toolkit Utilities** | 7 user-facing + 2 internal modules |

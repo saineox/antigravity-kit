@@ -12,6 +12,7 @@ AGENTS_DIR = SCRIPTS_DIR.parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import check_plan  # noqa: E402
 import import_skill  # noqa: E402
 import render_investigation_report  # noqa: E402
 import repo_map  # noqa: E402
@@ -143,6 +144,42 @@ class KitHygieneTests(unittest.TestCase):
             )
             self.assertEqual(proc.returncode, 0, proc.stderr)
             self.assertTrue(out_html.is_file())
+
+    def test_check_plan_validates_invariants_and_blocks_rubber_stamps(self) -> None:
+        good_plan = (
+            "# Demo Plan\n"
+            "## Must-Preserve\nKeep API (`app.py:10`).\n"
+            "## Explicit Non-Goals\nNOT Building UI.\n"
+            "## Rollback\ngit revert HEAD\n"
+            "## Probes & Risks Caught\n"
+            "| Severity | Finding | Evidence | Fix | Status |\n"
+            "| HIGH | BOM risk | `cli.py:12` [PROBED] | utf-8-sig | Fixed ✅ |\n"
+            "- **Critic Score:** `10/10`\n"
+        )
+        res_ok = check_plan.check_plan(good_plan)
+        self.assertTrue(res_ok["passed"], res_ok["errors"])
+
+        bad_fake_10 = (
+            "# Fake Plan\nMust-Preserve: x\nExplicit Non-Goals: y\nRollback: z\n"
+            "Probes: none\n- Critic Score: 10/10\n"
+        )
+        res_bad = check_plan.check_plan(bad_fake_10)
+        self.assertFalse(res_bad["passed"])
+        self.assertTrue(any("unprobed_high" in e for e in res_bad["errors"]))
+
+        open_blocker = good_plan.replace("Fixed ✅", "Open").replace("HIGH", "BLOCKER")
+        res_blk = check_plan.check_plan(open_blocker)
+        self.assertFalse(res_blk["passed"])
+        self.assertTrue(any("open_blocker" in e for e in res_blk["errors"]))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            bom_plan = Path(tmp) / "plan.md"
+            bom_plan.write_bytes(b"\xef\xbb\xbf" + good_plan.encode("utf-8"))
+            proc = subprocess.run(
+                [sys.executable, str(SCRIPTS_DIR / "check_plan.py"), str(bom_plan)],
+                capture_output=True, text=True, timeout=10, check=False,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
 
     def test_readme_counts_check_ignores_historical_columns(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,53 +1,56 @@
 ---
 name: plan-review
-description: Critique and review implementation plans using a 10-point checklist (including anti-bloat Non-Goals, behavioral preservation, production safety, anti-hallucination, and resource weight) before presenting them to the user.
-when_to_use: "Use immediately after generating a plan to review and improve it before presenting. NOT for reviewing code or PRs."
-allowed-tools: Read, Glob, Grep
-version: 1.5.0
+description: Evidence-first critic checklist (10-point + 3 live read-only probes + 4 bug classes + Pre-Mortem + check_plan.py + hard score caps) used inline on Lightweight plans or by the read-only plan-critic agent on Moderate/Heavy plans.
+when_to_use: "Use immediately after generating a plan to review and harden it before presenting. NOT for reviewing code or PRs."
+allowed-tools: Read, Glob, Grep, Bash
+version: 1.6.0
 ---
 
-# Plan Review (Critic Skill)
+# Plan Review (Evidence-First Critic Skill)
 
-Automatically critique and harden every plan before presenting it to the user.
+Automatically break and harden every plan **on paper** before editing a single file. Use `Bash` strictly for **read-only probes** (`--dry-run`, `Select-String`, `git status`, `check_plan.py`).
 
-## Review Protocol (10-Point Checklist)
+## Mandatory 3-Probe Reality Check (BEFORE Scoring)
 
-Score 1 point per passing criterion (`10/10` max):
+1. **Coupling & Version Probe:** Check `manifest.json` SemVer pins (`^x.y.z`), callers (`Grep` / `repo_map.py`), and coupled tests.
+2. **Bundled-Artifact Probe:** Verify any import/move/copy tool handles sibling `references/`, `assets/`, `resources/`, `scripts/` — not just the main file.
+3. **Edge & Platform Probe:** Check regex false-positives (historical tables/comments), destructive flag combos (`--bundle` + `--clean-legacy`), and Windows traps (PS 5.1 UTF-8 BOM → `utf-8-sig`, `D:` drive-letter `split(":")`, CRLF → LF lockfile hashes, `MAX_PATH`).
 
-1. **Scope Realism & Anti-Bloat:** `< 15` tasks per phase AND explicit `Non-Goals (NOT Building)` exclude unrequested files, UIs, wrappers, or v2 features ("no kitchen sink").
-2. **Agent Coverage:** All affected domains have right-sized owners (no idle agent spam).
-3. **Dual-Side & Prod-Safe Verification:** Concrete commands prove BOTH target changes AND non-regression of older/newer working behavior inside a safe isolated sandbox (`--dry-run`/temp/mock).
-4. **Security & Hygiene:** Auth/validation covered; zero secrets, PII, internal FQDNs, or NTFS-illegal `:` in filenames.
-5. **Edge Cases, Exceptions, Timeouts & Rollback:** Explicitly specifies exception handling (no silent catch/`Continue`), bounded timeouts (`no hang`), non-zero exit codes, resource cleanup, actionable error messages, and rollback.
-6. **Dependency & Behavioral Preservation:** File/caller dependencies mapped; Pre-Edit Baseline captured; `Must-Preserve & Off-Limits` invariants protect working behavior.
-7. **Tech Stack Consistency:** No conflicting libraries or breaking CLI/API defaults introduced.
-8. **Completeness & Startup Alignment:** Live memory/rules/skill-index aligned from Step 1; transposed comparative rationale (when choosing strategies) and done criteria.
-9. **Resource & Runtime Efficiency:** Slim Core (<200 lines where applicable), reuses OS/runtime built-ins, avoids heavyweight overhead.
-10. **Zero Duplicate Dependencies:** Zero redundant downloads or duplicate files/skills.
+Run zero-token linter on every plan file:
+```bash
+python .agents/scripts/check_plan.py <plan-path>
+```
 
-## Scoring Rubric
+## 10-Point Checklist (`10/10` max)
 
-- **0–4 (🔴 CRITICAL GAPS):** Do NOT present — rewrite first.
-- **5–7 (🟡 IMPROVEMENT NEEDED):** Fix gaps and note remaining risks before presenting.
-- **8–9 (🟢 GOOD):** Minor notes; present cleanly.
-- **10 (⭐ EXCELLENT):** Present ready for approval.
+1. **Scope Realism & Anti-Bloat:** `< 15` tasks per phase AND `Explicit Non-Goals (NOT Building)` exclude extras.
+2. **Agent Coverage:** Right-sized owners (no idle agent spam).
+3. **Dual-Side & Prod-Safe Verify:** Concrete isolated sandbox proof for target + older/newer working behavior.
+4. **Security & Hygiene:** Auth/validation covered; zero secrets, PII, internal FQDNs, or NTFS-illegal `:`.
+5. **Exceptions, Timeouts, Partial-Failure & Rollback:** Fail-fast catches, bounded `timeout=`, cleanup, clear `stderr`, atomic/clean rollback if Step N fails halfway.
+6. **Dependency & Preservation:** Pre-Edit Baseline, caller blast-radius, and `Must-Preserve` invariants locked.
+7. **Tech Stack & SemVer Consistency:** No conflicting libs, breaking CLI defaults, or `^x.y.z` pin breaks.
+8. **Completeness & Startup Alignment:** Memory/rules/skill-index recalled; transposed comparison table + done criteria.
+9. **Resource & Token Efficiency:** Slim Core (`SKILL.md ≤ 200`L, `rules ≤ 180`L, `workflows ≤ 200`L), stdlib-first.
+10. **Zero Duplicate Dependencies:** No redundant downloads, duplicate skills, or parallel wrappers.
 
-## Anti-Pattern & Anti-Hallucination Reject Rules
+## Hard Score Caps & Reject Rules
 
-Block `10/10` and force revision if ANY of these appear:
-
-- **"Silent / Hanging Error"** — Plans scripts/CLIs/services without explicit exception catches, native exit-code checks, bounded I/O timeouts, cleanup, or clear `[Step | Cause | Fix]` error messages.
-- **"Speculative / Unwanted Generation"** — Adds unrequested files, wrappers, dependencies, or features missing `Explicit Non-Goals (NOT Building)` justification.
-- **"Blind Brownfield Mutation"** — Edits existing code/scripts without Pre-Edit Baseline, caller map, or `Must-Preserve` invariants.
-- **"Ping-Pong / Tunnel-Vision Verify"** — Checks only the new/fixed function without re-verifying adjacent working functions.
-- **"Unsafe Production Verification"** — Plans to test new commands against live prod configs/DBs/state instead of `--dry-run`/temp sandbox.
-- **"Hallucinated / Unverified Claim"** — Cites uninspected paths, guessed CLI flags, or claims "baseline passes" without live session output (`[UNVERIFIED]` must be flagged).
-- **"Self-Grading Bias" (Adversarial Reality Check)** — Rubber-stamping without verifying live environment scripts, binaries, or SemVer/test contracts.
-- **"Kitchen Sink" / "Agent Spam" / "Dependency Bloat"** — Over-scoped PRs, unnecessary agents, or redundant external packages.
+- **0 live probes OR 0 named Pre-Mortem failure modes** → **cap `≤ 7/10`** (`PROVISIONAL`).
+- **Any `Open` `BLOCKER`** → **cap `≤ 5/10`** (blocks `/orchestrate`).
+- **Unresolved `[UNVERIFIED]` claim affecting safety/correctness** → flag **`HIGH`**; never rubber-stamp `10/10`.
+- **Escalation:** On `Moderate`/`Heavy` plans, invoke read-only `plan-critic` agent (`Model: "flash"`, **`max_rounds: 2`** cap).
+- **Reject Anti-Patterns:** *Silent/Hanging Error*, *Speculative Generation*, *Blind Brownfield Mutation*, *Tunnel-Vision Verify*, *Unsafe Prod Verify*, *Hallucinated Claim*, *Self-Grading Bias*.
 
 ## Output Verdict Format
 
-Always output alongside the reviewed plan:
-- **Critic Score:** `X/10`
+```markdown
+## Probes & Risks Caught
+| Severity | Finding / Pre-Mortem Failure Mode | Evidence (`file:line` / stdout) | Concrete Fix | Status |
+|---|---|---|---|---|
+| **BLOCKER \| HIGH \| MED** | ... | ... | ... | `Open` \| `Fixed ✅` \| `Mitigated ⚠️` |
+
+- **Critic Score:** `X/10` (`check_plan.py`: `PASS | FAIL`)
 - **Optimization Verdict:** `Lightweight ✅` | `Moderate ⚠️` | `Heavy ❌`
-- **Preservation, Prod-Safety & Grounding Gate:** `Confirmed ✅` | `Missing Baseline / Non-Goals / Prod Guard / Unverified Claims ❌`
+- **Preservation, Prod-Safety & Grounding Gate:** `Confirmed ✅` | `Missing ❌`
+```

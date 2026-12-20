@@ -23,7 +23,7 @@
 
 ## ✨ What's New in `personal` & `awesome-personal` (Verified Upgrade & Optimal Flows)
 
-> **End-Kit Live Inventory (`personal` @ `2026.8.31`):** **22** Specialist Agents · **70** Skills · **14** Workflows · **6** Rules *(plus private `~/.gemini/config/plugins/personal-career-ops/`: **4** `w-job-*` workflows & **7** `career-*` skills kept outside tracked public git)*.
+> **End-Kit Live Inventory (`personal` @ `2026.8.31`):** **23** Specialist Agents · **70** Skills · **14** Workflows · **6** Rules *(plus private `~/.gemini/config/plugins/personal-career-ops/`: **4** `w-job-*` workflows & **7** `career-*` skills kept outside tracked public git)*.
 
 ### 📊 Existing Kit vs. Upgraded Kit (Before → After)
 
@@ -36,6 +36,7 @@
 | **5. Crisp `[A / Y / S]` Handoffs** | Verbose multi-word handoff prompts across `14` workflows. | Standardized all `14/14` workflows & `request-routing.md` to **`Next: <cmd> — [A] Approve · [Y/S] Yes`**. | **7.0 → 9.5 / 10** | Clean one-letter control with fewer tokens per turn. |
 | **6. Safe Selective Importer & `--bundle` Sync** | `import_skill.py` copied `SKILL.md` only; `bundles.json` wasn't wired into sync. | `--with-deps` (symlink/traversal/2 MB/security guards) + `--list-bundles` / isolated `--bundle <name>`. | **6.5 → 9.5 / 10** | Safely pull future upgraded skills & sync curated packs without wiping others. |
 | **7. Broken Links, Security & Repo Map** | Dead `@[skills/typescript-expert]`, no static scan, no repo X-ray. | Inline `@[...]` check, static security scan (`allow-example` + `AG_KIT_BLOCK_TERMS`), `repo_map.py` (`rg`/`sg` + Python `ast`). | **6.0 → 9.5 / 10** | Catches dead links/leaks pre-commit and maps repos in ~500 tokens. |
+| **8. 3-Layer Plan Critic (`22 → 23` Agents)** | Passive checklist; planner graded its own homework. | `check_plan.py` (`0`-tok linter) + `plan-review` `1.6.0` + `plan-writing` `1.7.0` + read-only Pre-Mortem **`plan-critic`** agent (auto-gated in `/plan` & `/orchestrate`, `max_rounds: 2`). | **6.5 → 9.7 / 10** | Blocks fake `10/10`, missing invariants, & unprobed plans before editing code. |
 
 ### 🧭 Optimal Workflow & Midway-Entry Playbook (Minimal Tokens, 10x Output)
 
