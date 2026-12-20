@@ -75,3 +75,7 @@ RULES:
 /verify build passes after refactoring
 /verify the new component renders correctly
 ```
+
+## Next Step (Auto-Advance on Yes / Go / s)
+
+Ask 1 clear handoff prompt for `/deploy`. On **`yes`**, **`go`**, **`s`**, **`approve`**, or **`proceed`**, immediately announce and execute `/deploy` without asking the user to retype it.

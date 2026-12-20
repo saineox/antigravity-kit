@@ -66,3 +66,7 @@ This command adds features or makes updates to existing application.
 - Get approval for major changes
 - Warn on conflicting requests (e.g., "use Firebase" when project uses PostgreSQL)
 - Commit each change with git
+
+## Next Step (Auto-Advance on Yes / Go / s)
+
+Ask 1 clear handoff prompt for `/verify`. On **`yes`**, **`go`**, **`s`**, **`approve`**, or **`proceed`**, immediately announce and execute `/verify` without asking the user to retype it.

@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import ast
 import json
+import os
 import re
 import sys
 from dataclasses import dataclass
@@ -202,6 +203,29 @@ def validate_references(
                 line = text.count("\n", 0, match.start()) + 1
                 add(findings, "error", "reference.missing_script", path.relative_to(root), f"Referenced script does not exist: {match.group(1)}", line)
 
+    inline_ref_pattern = re.compile(r"@\[(skills|agent|workflows|rules)/([a-z0-9][a-z0-9_-]*)\]")
+    known_map = {
+        "skills": set(skills),
+        "agent": set(agents),
+        "workflows": set(workflows),
+        "rules": {p.stem for p in (root / "rules").glob("*.md")},
+    }
+    for md_dir in ("agent", "skills", "workflows", "rules"):
+        for path in (root / md_dir).rglob("*.md"):
+            text = path.read_text("utf-8", errors="replace")
+            for match in inline_ref_pattern.finditer(text):
+                kind, target_name = match.groups()
+                if target_name not in known_map[kind]:
+                    line = text.count("\n", 0, match.start()) + 1
+                    add(
+                        findings,
+                        "error",
+                        "reference.broken_inline_ref",
+                        path.relative_to(root),
+                        f"Broken inline reference @[{kind}/{target_name}]",
+                        line,
+                    )
+
 
 def validate_manifest(root: Path, findings: list[Finding]) -> None:
     manifest_path = root / "manifest.json"
@@ -334,6 +358,7 @@ def validate_architecture_counts(root: Path, findings: list[Finding]) -> None:
         "agents": len(list((root / "agent").glob("*.md"))),
         "skills": len(list((root / "skills").glob("*/SKILL.md"))),
         "workflows": len(list((root / "workflows").glob("*.md"))),
+        "rules": len(list((root / "rules").glob("*.md"))),
         "skill_scripts": len(list((root / "skills").glob("*/scripts/*.py"))),
     }
     patterns = {
@@ -349,6 +374,119 @@ def validate_architecture_counts(root: Path, findings: list[Finding]) -> None:
         elif int(match.group(1)) != actual[key]:
             add(findings, "error", "architecture.count_mismatch", Path("ARCHITECTURE.md"), f"{key}: documented {match.group(1)}, actual {actual[key]}")
 
+    prose_patterns = {
+        "agents": r"\b(\d+)\s+Specialist Agents\b",
+        "skills": r"\b(\d+)\s+Skills\b",
+        "workflows": r"\b(\d+)\s+Workflows\b",
+        "rules": r"\b(\d+)\s+Rules\b",
+    }
+    for key, pattern in prose_patterns.items():
+        match = re.search(pattern, text)
+        if match and int(match.group(1)) != actual[key]:
+            line = text.count("\n", 0, match.start()) + 1
+            add(
+                findings,
+                "error",
+                "architecture.prose_count_mismatch",
+                Path("ARCHITECTURE.md"),
+                f"Prose {key} count ({match.group(1)}) != actual ({actual[key]})",
+                line,
+            )
+
+    version_file = root / "VERSION"
+    if version_file.is_file():
+        kit_ver = version_file.read_text("utf-8").strip()
+        for match in re.finditer(r"(?:Capability Toolkit\s+—\s+|Managed Component Registry\s+\()(\d{4}\.\d+\.\d+)", text):
+            if match.group(1) != kit_ver:
+                line = text.count("\n", 0, match.start()) + 1
+                add(
+                    findings,
+                    "error",
+                    "architecture.version_drift",
+                    Path("ARCHITECTURE.md"),
+                    f"Documented version {match.group(1)} != VERSION {kit_ver}",
+                    line,
+                )
+
+
+SECURITY_PATTERNS: list[tuple[str, re.Pattern[str], str]] = [
+    (
+        "security.pipe_to_shell",
+        re.compile(r"\b(?:curl|wget)\b[^\n|]*\|\s*(?:ba)?sh\b|\biwr\b[^\n|]*\|\s*iex\b", re.IGNORECASE),
+        "Unsafe remote pipe-to-shell instruction detected; download and verify before executing",
+    ),
+    (
+        "security.hardcoded_secret",
+        re.compile(r"\b(?:sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})\b"),
+        "Possible hardcoded API key or token literal detected",
+    ),
+]
+
+
+def _extra_block_patterns() -> list[tuple[str, re.Pattern[str], str]]:
+    raw = os.environ.get("AG_KIT_BLOCK_TERMS", "").strip()
+    if not raw:
+        return []
+    terms = [re.escape(t.strip()) for t in raw.split(",") if t.strip()]
+    if not terms:
+        return []
+    return [(
+        "security.blocked_term",
+        re.compile(r"\b(?:" + "|".join(terms) + r")\b", re.IGNORECASE),
+        "Blocked custom/private term from AG_KIT_BLOCK_TERMS detected",
+    )]
+
+
+def validate_skill_security(root: Path, findings: list[Finding]) -> None:
+    allow_marker = "security-scan: allow-example"
+    patterns = SECURITY_PATTERNS + _extra_block_patterns()
+    for folder in ("agent", "skills", "workflows", "rules"):
+        for path in (root / folder).rglob("*.md"):
+            lines = path.read_text("utf-8", errors="replace").splitlines()
+            for idx, line_text in enumerate(lines, 1):
+                prev_line = lines[idx - 2] if idx >= 2 else ""
+                if allow_marker in line_text or allow_marker in prev_line:
+                    continue
+                for code, pattern, msg in patterns:
+                    if pattern.search(line_text):
+                        add(findings, "error", code, path.relative_to(root), msg, idx)
+
+
+def validate_token_budget(root: Path, findings: list[Finding]) -> None:
+    budgets: list[tuple[str, str, int]] = [
+        ("skills", "*/SKILL.md", 250),
+        ("rules", "*.md", 180),
+    ]
+    for folder, glob_pat, limit in budgets:
+        for path in (root / folder).glob(glob_pat):
+            line_count = len(path.read_text("utf-8", errors="replace").splitlines())
+            if line_count > limit:
+                add(
+                    findings,
+                    "warning",
+                    "budget.context_oversize",
+                    path.relative_to(root),
+                    f"{line_count} lines exceeds progressive-disclosure budget ({limit}); split details into references/",
+                )
+
+
+def validate_bundles(root: Path, skills: dict[str, dict[str, object]], findings: list[Finding]) -> None:
+    path = root / "bundles.json"
+    if not path.is_file():
+        return
+    try:
+        data = json.loads(path.read_text("utf-8"))
+    except json.JSONDecodeError as exc:
+        add(findings, "error", "bundles.invalid_json", Path("bundles.json"), str(exc))
+        return
+    for bundle_name, entry in (data.get("bundles") or {}).items():
+        for skill in entry.get("skills", []):
+            if skill not in skills:
+                add(findings, "error", "bundles.unknown_skill", Path("bundles.json"), f"Bundle {bundle_name!r} references missing skill: {skill}")
+    for alias, target in (data.get("aliases") or {}).items():
+        if target not in skills:
+            add(findings, "error", "bundles.unknown_alias_target", Path("bundles.json"), f"Alias {alias!r} targets missing skill: {target}")
+
 
 def validate(root: Path) -> list[Finding]:
     findings: list[Finding] = []
@@ -362,6 +500,9 @@ def validate(root: Path) -> list[Finding]:
     validate_memory(root, findings)
     validate_python(root, findings)
     validate_architecture_counts(root, findings)
+    validate_skill_security(root, findings)
+    validate_token_budget(root, findings)
+    validate_bundles(root, skills, findings)
     return findings
 
 

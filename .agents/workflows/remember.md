@@ -70,3 +70,7 @@ This will be available in future sessions.
 /remember The production server is at api.example.com:8080
 /remember I like concise responses with tables
 ```
+
+## Next Step (Auto-Advance on Yes / Go / s)
+
+Ask 1 clear handoff prompt for `/status`. On **`yes`**, **`go`**, **`s`**, **`approve`**, or **`proceed`**, immediately announce and execute `/status` without asking the user to retype it.

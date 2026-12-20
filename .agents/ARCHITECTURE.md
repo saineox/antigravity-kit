@@ -1,6 +1,6 @@
 # AG Kit Architecture
 
-> Antigravity-native AI Agent Capability Toolkit — 2026.7.26
+> Antigravity-native AI Agent Capability Toolkit — 2026.8.31
 
 ---
 
@@ -16,7 +16,7 @@ AG Kit is a modular Antigravity workspace system consisting of:
 
 ---
 
-## 🔐 Managed Component Registry (2026.7.26)
+## 🔐 Managed Component Registry (2026.8.31)
 
 AG Kit uses dual-track versioning:
 

@@ -92,3 +92,22 @@ When auto-applying an agent, inform the user:
 > Full Plan Mode (4-Phase) protocol lives in `code-rules.md`.
 
 ---
+
+## 🧭 Midway-Workflow Entry & Recovery (Started Mid-Task?)
+
+If a workload starts midway without its prerequisite gate, route to the optimal first step before mutating files:
+
+| Midway Entry Point | Missing Prerequisite | Optimal First Step |
+|---|---|---|
+| Jumped to `/plan` | No working baseline or non-goals | Run `/brainstorm` Step 0 (or inline baseline map) first |
+| Jumped to `/enhance` | No impact map or approved scope | Run `repo_map.py` / `/plan` (1–3 file fix may stay inline) |
+| Jumped to `/debug` | No root-cause evidence | Run read-only root-cause triage first, then fix (max 2 passes) |
+| Unfamiliar codebase | No symbol/dependency map | Run `python .agents/scripts/repo_map.py .` before reading files |
+
+---
+
+## ⚡ Auto-Advance Shortcut (`yes` / `go` / `s` / `approve`)
+
+Whenever a workflow ends by recommending a next workflow (e.g., `/plan`, `/orchestrate`, `/verify`, `/deploy`) and the user replies **`yes`**, **`go`**, **`s`**, **`approve`**, or **`proceed`**, immediately announce and execute that recommended next workflow without asking the user to retype it.
+
+---

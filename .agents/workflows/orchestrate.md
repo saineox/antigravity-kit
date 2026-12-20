@@ -244,3 +244,7 @@ Before completing orchestration, verify:
 ---
 
 **Begin orchestration now. Select 3+ agents, execute sequentially, run verification scripts, synthesize results.**
+
+## Next Step (Auto-Advance on Yes / Go / s)
+
+Ask 1 clear handoff prompt for `/verify`. On **`yes`**, **`go`**, **`s`**, **`approve`**, or **`proceed`**, immediately announce and execute `/verify` without asking the user to retype it.

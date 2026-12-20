@@ -179,3 +179,7 @@ Run `/deploy rollback` if needed.
 /deploy production
 /deploy rollback
 ```
+
+## Next Step (Auto-Advance on Yes / Go / s)
+
+Ask 1 clear handoff prompt for `/status`. On **`yes`**, **`go`**, **`s`**, **`approve`**, or **`proceed`**, immediately announce and execute `/status` without asking the user to retype it.
