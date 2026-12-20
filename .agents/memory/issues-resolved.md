@@ -1,7 +1,7 @@
 ---
 type: reference
 created: 2026-08-31
-updated: 2026-12-14
+updated: 2026-12-20
 ---
 
 # Issues Resolved
@@ -64,3 +64,15 @@ Each resolved issue follows this standard structure:
 - **Root Cause:** Restricted Windows networks block outbound OCSP/CRL revocation checks (`crl.*`/`ocsp.*`), causing PortableGit's default Windows `schannel` TLS backend to fail certificate-chain verification strictly.
 - **Fix:** Run `git -c http.sslBackend=openssl push origin personal` so Git uses PortableGit's bundled OpenSSL CA verification while keeping `http.sslVerify=true` intact (never disable `sslVerify`).
 - **Prevention Rule:** Use `git -c http.sslBackend=openssl ls-remote` / `push` on CRL-blocked Windows networks rather than bypassing TLS validation.
+
+## Issue 9: Windows PS 5.1 UTF-8 BOM, `-File` Comma-Array Join & `rg` Drive-Letter Split
+- **Symptom:** (a) Python CLI `--input` crashed with `Unexpected UTF-8 BOM`; (b) `powershell -File script.ps1 -OnlySkills "a","b"` passed `"a,b"` as one string; (c) `repo_map.py` split `D:\path:12:def f` on the drive-letter colon `D:`.
+- **Root Cause:** PS 5.1 `Set-Content -Encoding UTF8` prepends `\xef\xbb\xbf`; `-File` flattens arrays; `str.split(":", 2)` splits Windows drive letters.
+- **Fix:** Decode `--input` files with `utf-8-sig` (`render_investigation_report.py`, `check_plan.py`), split `$OnlySkills` on `,` in `00-main-machine-pack-bundle.ps1`, and match `rg` output with `re.compile(r"^(.+?):(\d+):(.*)$")` in `repo_map.py`.
+- **Prevention Rule:** Test Windows PS 5.1 CLI scripts end-to-end with BOM files, multi-value args, and absolute `D:\` paths.
+
+## Issue 10: Fork `Deploy to Dokploy` `Production` Deployment Failure
+- **Symptom:** GitHub Actions `Deploy to Dokploy` failed in 10s on every `main` push in `saineox/antigravity-kit` (run `44486616930`).
+- **Root Cause:** Fork repositories do not inherit upstream `vudovn/ag-kit` `DOKPLOY_*` secrets, and `.github/workflows/deploy.yml` invoked `@dokploy/cli` unconditionally.
+- **Fix:** Guarded `deploy.yml` to print `[SKIP]` and exit `0` when any of `DOKPLOY_AUTH_TOKEN`, `DOKPLOY_URL_RAW`, or `DOKPLOY_APPLICATION_ID` is empty (pushed to `awesome-personal` `cf38a55` and merged to `personal`).
+- **Prevention Rule:** Guard fork-inherited deployment workflows on required secrets before invoking deployment CLIs.
