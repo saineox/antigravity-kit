@@ -1,6 +1,6 @@
 # AG Kit Architecture
 
-> Antigravity-native AI Agent Capability Toolkit — 2026.7.26
+> Antigravity-native AI Agent Capability Toolkit — 2026.8.31
 
 ---
 
@@ -16,7 +16,7 @@ AG Kit is a modular Antigravity workspace system consisting of:
 
 ---
 
-## 🔐 Managed Component Registry (2026.7.26)
+## 🔐 Managed Component Registry (2026.8.31)
 
 AG Kit uses dual-track versioning:
 
@@ -53,7 +53,7 @@ Any managed change without registry regeneration fails validation and CI. Google
 ├── DEPENDENCY_GRAPH.md       # Generated workflow → agent → skill graph
 ├── agent/                    # 22 specialist role definitions
 ├── skills/                   # 62 progressive skills
-├── workflows/                # 13 slash-command procedures
+├── workflows/                # 14 slash-command procedures
 ├── rules/                    # 6 workspace constraints
 ├── memory/                   # Persistent project context
 ├── hooks/                    # Antigravity Doctor, policy, MCP, plugin, schemas, tests

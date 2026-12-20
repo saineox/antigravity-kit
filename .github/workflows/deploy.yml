@@ -33,6 +33,10 @@ jobs:
           DOKPLOY_APPLICATION_ID: ${{ secrets.DOKPLOY_APPLICATION_ID }}
         run: |
           set -euo pipefail
+          if [ -z "${DOKPLOY_AUTH_TOKEN:-}" ] || [ -z "${DOKPLOY_URL_RAW:-}" ] || [ -z "${DOKPLOY_APPLICATION_ID:-}" ]; then
+            echo "[SKIP] Dokploy secrets (DOKPLOY_TOKEN / DOKPLOY_URL / DOKPLOY_APPLICATION_ID) are not configured; skipping deploy."
+            exit 0
+          fi
           # Strip trailing slash from URL if present
           export DOKPLOY_URL="${DOKPLOY_URL_RAW%/}"
           npx --yes @dokploy/cli application deploy --applicationId "$DOKPLOY_APPLICATION_ID"

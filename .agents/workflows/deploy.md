@@ -186,3 +186,7 @@ Run `/deploy rollback` if needed.
 
 After deployment completes:
 → Run `/status` to monitor runtime health, task state, and release status.
+
+## Next Step (Auto-Advance on Yes / Go / s)
+
+Ask 1 clear handoff prompt for `/status`. On **`yes`**, **`go`**, **`s`**, **`approve`**, or **`proceed`**, immediately announce and execute `/status` without asking the user to retype it.

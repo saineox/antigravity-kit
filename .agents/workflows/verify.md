@@ -44,3 +44,7 @@ $ARGUMENTS
 
 - If verified cleanly: → Run `/deploy` for production pre-flight checks.
 - If regressions or failures occur: → Run `/investigate` (read-only) or `/debug` (`max_iterations: 2`).
+
+## Next Step (Auto-Advance on Yes / Go / s)
+
+Ask 1 clear handoff prompt for `/deploy`. On **`yes`**, **`go`**, **`s`**, **`approve`**, or **`proceed`**, immediately announce and execute `/deploy` without asking the user to retype it.

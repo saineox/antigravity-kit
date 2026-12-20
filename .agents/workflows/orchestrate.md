@@ -54,4 +54,4 @@ Before completing, verify with literal outputs: *(1)* plan approved, *(2)* Side 
 
 ## Next Step (Auto-Advance on `Yes` / `Go`)
 
-End by asking: **`"Run /verify or /deploy next?"`** — if the user replies `yes`, `go`, `proceed`, or `next`, immediately execute `/verify` (or `/deploy` once verified) without making them retype the command.
+End by asking: **`"Run /verify or /deploy next?"`** — if the user replies `yes`, `go`, `s`, `proceed`, or `next`, immediately execute `/verify` (or `/deploy` once verified) without making them retype the command.

@@ -118,3 +118,7 @@ No changes have been applied.
 
 - Approved to fix? → Hand off to `/debug` (Layers 2–3: Remediation + 2-pass Empirical Verification)
 - Needs architectural redesign? → `/brainstorm`
+
+## Next Step (Auto-Advance on Yes / Go / s)
+
+Ask 1 clear handoff prompt for `/debug`. On **`yes`**, **`go`**, **`s`**, **`approve`**, or **`proceed`**, immediately announce and execute `/debug` without asking the user to retype it.

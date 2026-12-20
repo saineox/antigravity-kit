@@ -53,10 +53,10 @@ Report path and wait for approval:
 Resource Profile: <Lightweight | Moderate | Heavy> | Critic: <X/10>
 
 Next steps:
-- Reply **"Approve"**, **"yes"**, or **"go"** to immediately start `<recommended next workflow: /create | /enhance | /orchestrate>`
+- Reply **"Approve"**, **"yes"**, or **"go", "s"** to immediately start `<recommended next workflow: /create | /enhance | /orchestrate>`
 - Or request revisions
 ```
 
 ## Next Step (Auto-Advance on `Yes` / `Go` / `Approve`)
 
-On an explicit affirmative (`Approve`, `yes`, `go`, `go ahead`, `proceed`, `start`), **immediately announce and execute `/orchestrate` (or `/create` / `/enhance`)** using this approved plan without making the user retype the command.
+On an explicit affirmative (`Approve`, `yes`, `go`, `s`, `go ahead`, `proceed`, `start`), **immediately announce and execute `/orchestrate` (or `/create` / `/enhance`)** using this approved plan without making the user retype the command.

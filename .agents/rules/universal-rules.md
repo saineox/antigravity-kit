@@ -31,3 +31,11 @@ When user's prompt is NOT in English:
 - **Infra/Safety**: 5-Phase Deployment. Verify secrets security.
 
 ---
+
+## 📖 README-Sync-on-Upgrade (Mandatory)
+
+Whenever AG Kit is updated or upgraded (new skills, workflows, scripts, rules, or architecture changes), **always update `README.md`** in the same change so users can immediately see:
+1. What changed (Before → After delta/table), and
+2. How to utilize the new/updated capabilities effectively.
+
+---

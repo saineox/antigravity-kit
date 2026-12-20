@@ -11,6 +11,7 @@
 ## Registration Methods
 
 - `subscription-manager register --org --activationkey` (preferred).
+<!-- security-scan: allow-example -->
 - `curl -s https://satellite.example.com/register | bash` (bootstrap).
 - Both require valid Activation Key, Organization, and Location.
 

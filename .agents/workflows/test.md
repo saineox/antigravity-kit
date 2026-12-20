@@ -154,3 +154,7 @@ describe('AuthService', () => {
 
 When all test suites and regressions pass:
 → Run `/deploy` to prepare release deployment with pre-flight checks.
+
+## Next Step (Auto-Advance on Yes / Go / s)
+
+Ask 1 clear handoff prompt for `/verify`. On **`yes`**, **`go`**, **`s`**, **`approve`**, or **`proceed`**, immediately announce and execute `/verify` without asking the user to retype it.

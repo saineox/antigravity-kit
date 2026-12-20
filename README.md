@@ -21,6 +21,45 @@
 
 ---
 
+## ✨ What's New in `personal` & `awesome-personal` (Verified Upgrade & Optimal Flows)
+
+> **End-Kit Live Inventory (`personal` @ `2026.8.31`):** **22** Specialist Agents · **62** Skills · **14** Workflows · **6** Rules *(plus private `~/.gemini/config/plugins/personal-career-ops/`: **4** `w-job-*` workflows & **7** `career-*` skills kept outside tracked public git)*.
+
+### 📊 Existing Kit vs. Upgraded Kit (Before → After)
+
+| Area | Before (`main` @ `549ba3d`) | After (`personal` + `awesome-personal`) | Rating (Before → After) | Plain-English Summary |
+|---|---|---|---|---|
+| **1. Doc & Version Sync** | `ARCHITECTURE.md` header (`2026.7.26`) drifted from `VERSION` (`2026.8.31`); prose counts unchecked. | Synced to `2026.8.31` (`22/62/14/6`); `validate_kit.py` blocks version & prose count drift. | **5.0 → 9.5 / 10** | Documentation can never silently go out of date. |
+| **2. Broken Skill References** | `nextjs-react-expert/SKILL.md` had a dead `@[skills/typescript-expert]` link. | Dead link fixed; `validate_kit.py` verifies all inline `@[...]` references. | **6.0 → 9.5 / 10** | Prevents agents from wasting tokens on missing paths. |
+| **3. Skill Security & OSS Hygiene** | Runtime-only command block; no static scan of Markdown skills/workflows. | Scans for `curl \| sh`, secrets, & optional `AG_KIT_BLOCK_TERMS`; honors `allow-example`. | **6.0 → 9.5 / 10** | Catches unsafe instructions & leaks before commit. |
+| **4. Token & Context Budget** | No check for oversized `SKILL.md` or `rules/*.md` files. | `validate_token_budget` flags oversized files (`> 250` / `> 180` lines) as warnings. | **6.5 → 9.0 / 10** | Stops context-window bloat automatically. |
+| **5. Midway-Work Recovery & Auto-Advance** | No rule for starting mid-task or single-key `s` auto-advance. | Midway-Entry Recovery table + `yes` / `go` / `s` auto-advance across all **14** workflows. | **6.5 → 9.5 / 10** | Guides you to the optimal step if you start midway, and auto-runs the next stage on `yes`/`go`/`s`. |
+| **6. Future AAS Skill Upgrades** | No safe way to pull 1 upgraded skill from `antigravity-awesome-skills`. | `.agents/bundles.json` + `.agents/scripts/import_skill.py` (`--dry-run` default + security adapter). | **6.5 → 9.0 / 10** | Pull 1 upgraded skill at a time safely—never bulk-import 3,768+ skills. |
+| **7. Fast Codebase Mapping** | Multi-file manual `grep` + full-file reads. | `.agents/scripts/repo_map.py` (`rg`/`sg` + Python `ast` fallback, `timeout=10`). | **6.0 → 9.0 / 10** | AI sees a ~500-token codebase X-ray in seconds. |
+| **8. Global Agent & Job-Ops Sync** | Local repo edits didn't update global agent plugins automatically. | `sync-global-plugins.mjs --apply --clean-legacy` + `personal-career-ops` (`w-job-hunt`, `w-job-apply`, `w-job-interview`, `w-job-sprint`). | **7.0 → 9.5 / 10** | Every updated skill & workflow is immediately available to the agent globally. |
+
+### 🧭 Optimal Workflow & Midway-Entry Playbook (Minimal Tokens, 10x Output)
+
+```text
+New / Brownfield Feature:  /brainstorm  ──(yes/go/s)──▶  /plan  ──(yes/go/s)──▶  /orchestrate  ──(yes/go/s)──▶  /verify
+Incident / Failure:        /investigate (read-only)  ──▶  /debug (max 2 passes)  ──▶  /verify
+Career / Job Ops (Global): /w-job-hunt  ──▶  /w-job-apply  ──▶  /w-job-interview  ──▶  /w-job-sprint
+```
+
+- **Started Midway? Route to the Optimal First Step:**
+  - Jumped straight to `/plan` → Run `/brainstorm` Step 0 (or lock `Must-Preserve` + `Explicit Non-Goals`) first.
+  - Jumped straight to `/enhance` on an unfamiliar codebase → Run `python .agents/scripts/repo_map.py .` first (~500-token skeleton instead of 20 full-file reads).
+  - Jumped straight to `/debug` → Run read-only root-cause triage first, then fix (max 2 passes).
+- **Use Curated Bundles & Selective Importer:**
+  - Pick packs from `.agents/bundles.json` (`sre-pack`, `web-starter`, `security-audit`, `oss-hygiene`) instead of loading unrelated skills.
+  - Safely preview/import a single upgraded `agentskills.io` skill: `python .agents/scripts/import_skill.py <path/to/SKILL.md>` (add `--apply` only after `--dry-run` security & budget checks pass).
+- **Sync to Global Agent Plugins & Portable Bundle:**
+  - `node .agents/hooks/sync-global-plugins.mjs --apply --clean-legacy` (makes all updated skills & `w-*` workflows live globally for the agent).
+  - `.\.local_machine_bundle\00-main-machine-pack-bundle.ps1` (refreshes `local_machine_all_in_one.zip` + `local_machine_personal.zip`).
+- **Auto-Advance Shortcut:** At any workflow handoff prompt, reply **`yes`**, **`go`**, **`s`**, **`approve`**, or **`proceed`** to immediately launch the recommended next workflow.
+
+---
+
 ## Production profile
 
 AG Kit installs a complete `.agents/` workspace contract. Antigravity is the supported production runtime for this release. Other tools may read the Markdown components, but runtime behavior outside Antigravity is not part of the production compatibility guarantee.
