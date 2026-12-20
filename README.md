@@ -62,7 +62,7 @@ Career / Job Ops (Global): /w-job-hunt  ──▶  /w-job-apply  ──▶  /w-j
   - Import 1 upgraded `agentskills.io` skill with bundled deps: `python .agents/scripts/import_skill.py <path/to/SKILL.md> --with-deps` (dry-run by default; add `--apply` after security & budget pass).
 - **Sync to Global Agent Plugins & Portable Bundle:**
   - `node .agents/hooks/sync-global-plugins.mjs --apply --clean-legacy` (makes all `70` skills & `14` `w-*` workflows live globally).
-  - `.\.local_machine_bundle\00-main-machine-pack-bundle.ps1` (refreshes `local_machine_all_in_one.zip` + `local_machine_personal.zip`).
+  - `.\.local_machine_bundle\00-main-machine-pack-bundle.ps1` (refreshes `local_machine_all_in_one.zip`, `local_machine_personal.zip`, **plus incremental `new_skills/` + `SKILL_INDEX.md` + `local_machine_new_skills.zip`** via SHA-256 delta or `-OnlySkills <name>`).
 - **One-Key Shortcut:** At any workflow handoff, reply **`A`** (approve), **`Y`**, or **`S`** (yes) to immediately start the recommended next workflow.
 - **Verified Status (`personal` @ `2026.8.31`):** `check:agents` (`0` err / `0` warn) · `check:antigravity` (PASS) · `test:toolkit` (`27/27`) · `test:antigravity` (`11/11`) · `deploy.yml` fork guard skips Dokploy when secrets are unset.
 
