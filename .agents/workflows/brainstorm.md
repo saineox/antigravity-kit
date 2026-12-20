@@ -69,8 +69,8 @@ $ARGUMENTS
 What direction would you like to explore?
 ```
 
-## 🔗 Next Step (Auto-Advance on `Yes` / `Go`)
+---
 
-After presenting options, ask 1 clear handoff prompt (e.g., `"Proceed with /plan for Option A?"`).
-- **If the user replies affirmatively (`yes`, `go`, `s`, `go ahead`, `proceed`, `start`, `next`, or selects an option confirming the handoff):** Immediately launch and execute `/plan <chosen option>` (carrying forward `Must-Preserve` + `Explicit Non-Goals` — never ask them to retype `/plan`).
-- **Manual overrides:** Run `/plan <chosen option>`, `/create <target>` (tiny specified greenfield only), `/enhance`, or `/orchestrate`.
+## Next Step (Auto-Advance on A / Y / S)
+
+Next: `/plan` — **`[A]` Approve · `[Y/S]` Yes** *(override: `/create`, `/enhance`, `/orchestrate`)*

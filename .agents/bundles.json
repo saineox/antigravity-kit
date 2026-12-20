@@ -3,47 +3,82 @@
   "compatibleWith": "agentic-awesome-skills/data/bundles.json",
   "bundles": {
     "sre-pack": {
-      "description": "Linux, bash, deployment, and systematic incident debugging",
+      "description": "Linux, bash, deployment, OpenShift, and systematic incident debugging",
       "skills": [
         "bash-linux",
         "server-management",
         "deployment-procedures",
         "systematic-debugging",
-        "powershell-windows"
+        "powershell-windows",
+        "openshift-platform",
+        "helm-chart-scaffolding",
+        "secrets-management"
+      ]
+    },
+    "cloud-iac": {
+      "description": "Azure networking, Terraform IaC, and multi-cloud platform engineering",
+      "skills": [
+        "terraform-infrastructure",
+        "azure-networking",
+        "helm-chart-scaffolding",
+        "secrets-management",
+        "deployment-procedures"
+      ]
+    },
+    "ops-cr": {
+      "description": "ITIL change requests, incident runbooks, and agent quality evaluation",
+      "skills": [
+        "itil-expert",
+        "incident-runbook-templates",
+        "systematic-debugging",
+        "verify-changes",
+        "agent-evaluation"
       ]
     },
     "web-starter": {
-      "description": "Modern web frontend, API, database, and testing essentials",
+      "description": "Modern web frontend, API, database, SQL tuning, and testing essentials",
       "skills": [
         "frontend-design",
         "nextjs-react-expert",
         "tailwind-patterns",
         "api-patterns",
         "database-design",
+        "sql-optimization-patterns",
         "testing-patterns"
       ]
     },
     "security-audit": {
-      "description": "Vulnerability scanning, red-team tactics, and verification",
+      "description": "Vulnerability scanning, secrets management, and red-team verification",
       "skills": [
         "vulnerability-scanner",
+        "secrets-management",
         "red-team-tactics",
         "code-review-checklist"
       ]
     },
     "oss-hygiene": {
-      "description": "Planning, clean code, linting, and reverse-engineering graph",
+      "description": "Planning, clean code, linting, evals, and reverse-engineering graph",
       "skills": [
         "brainstorming",
         "plan-writing",
         "clean-code",
         "lint-and-validate",
-        "code-review-graph"
+        "code-review-graph",
+        "agent-evaluation"
       ]
     }
   },
   "aliases": {
     "k8s": "server-management",
+    "helm": "helm-chart-scaffolding",
+    "tf": "terraform-infrastructure",
+    "azure": "azure-networking",
+    "itil": "itil-expert",
+    "cr": "itil-expert",
+    "runbook": "incident-runbook-templates",
+    "sql": "sql-optimization-patterns",
+    "secrets": "secrets-management",
+    "eval": "agent-evaluation",
     "debug": "systematic-debugging",
     "sec": "vulnerability-scanner",
     "react": "nextjs-react-expert",

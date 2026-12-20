@@ -52,6 +52,8 @@ python .agents/skills/lint-and-validate/scripts/lint_runner.py .
 
 Before completing, verify with literal outputs: *(1)* plan approved, *(2)* Side A (target) + Side B (existing older/newer working behavior) verified in a non-destructive sandbox, *(3)* `security_scan.py` & `lint_runner.py` passed, and *(4)* concise Orchestration Report covers agents, literal evidence, and any `[Local Memory]` / `[Central AG Kit]` self-improvement candidate.
 
-## Next Step (Auto-Advance on `Yes` / `Go`)
+---
 
-End by asking: **`"Run /verify or /deploy next?"`** — if the user replies `yes`, `go`, `s`, `proceed`, or `next`, immediately execute `/verify` (or `/deploy` once verified) without making them retype the command.
+## Next Step (Auto-Advance on A / Y / S)
+
+Next: `/verify` — **`[A]` Approve · `[Y/S]` Yes**

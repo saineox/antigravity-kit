@@ -9,7 +9,7 @@
 AG Kit is a modular Antigravity workspace system consisting of:
 
 - **22 Specialist Agents** — role-based AI personas and orchestration roles;
-- **62 Skills** — domain knowledge modules with progressive conditional loading;
+- **70 Skills** — domain knowledge modules with progressive conditional loading;
 - **14 Workflows** — slash-command procedures;
 - **6 Rules** — workspace routing, coding, design, safety, and quick-reference constraints;
 - **Antigravity runtime layer** — contract, native hook, MCP helper, plugin builder, Doctor, schemas, and tests.
@@ -52,7 +52,7 @@ Any managed change without registry regeneration fails validation and CI. Google
 ├── manifest.lock.json        # Generated integrity lock
 ├── DEPENDENCY_GRAPH.md       # Generated workflow → agent → skill graph
 ├── agent/                    # 22 specialist role definitions
-├── skills/                   # 62 progressive skills
+├── skills/                   # 70 progressive skills (L2 Slim Core + L3 references/)
 ├── workflows/                # 14 slash-command procedures
 ├── rules/                    # 6 workspace constraints
 ├── memory/                   # Persistent project context
@@ -421,7 +421,7 @@ For command details and prerequisites, see [scripts/README.md](scripts/README.md
 | Metric              | Value                             |
 | ------------------- | --------------------------------- |
 | **Total Agents**    | 22 (1 major upgrade in 2026.5.13) |
-| **Total Skills**    | 62                                |
+| **Total Skills**    | 70                                |
 | **Total Workflows** | 14 (+3 new)                       |
 | **Toolkit Utilities** | 7 user-facing + 2 internal modules |
 | **Antigravity Utilities** | 4 runtime utilities              |

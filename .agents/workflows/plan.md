@@ -57,6 +57,8 @@ Next steps:
 - Or request revisions
 ```
 
-## Next Step (Auto-Advance on `Yes` / `Go` / `Approve`)
+---
 
-On an explicit affirmative (`Approve`, `yes`, `go`, `s`, `go ahead`, `proceed`, `start`), **immediately announce and execute `/orchestrate` (or `/create` / `/enhance`)** using this approved plan without making the user retype the command.
+## Next Step (Auto-Advance on A / Y / S)
+
+Next: `/orchestrate` — **`[A]` Approve · `[Y/S]` Yes**

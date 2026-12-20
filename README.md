@@ -23,40 +23,43 @@
 
 ## ✨ What's New in `personal` & `awesome-personal` (Verified Upgrade & Optimal Flows)
 
-> **End-Kit Live Inventory (`personal` @ `2026.8.31`):** **22** Specialist Agents · **62** Skills · **14** Workflows · **6** Rules *(plus private `~/.gemini/config/plugins/personal-career-ops/`: **4** `w-job-*` workflows & **7** `career-*` skills kept outside tracked public git)*.
+> **End-Kit Live Inventory (`personal` @ `2026.8.31`):** **22** Specialist Agents · **70** Skills · **14** Workflows · **6** Rules *(plus private `~/.gemini/config/plugins/personal-career-ops/`: **4** `w-job-*` workflows & **7** `career-*` skills kept outside tracked public git)*.
 
 ### 📊 Existing Kit vs. Upgraded Kit (Before → After)
 
-| Area | Before (`main` @ `549ba3d`) | After (`personal` + `awesome-personal`) | Rating (Before → After) | Plain-English Summary |
+| Area | Before (`main` @ `549ba3d`) | After (`personal` Option B+ v2) | Rating (Before → After) | Plain-English Summary |
 |---|---|---|---|---|
-| **1. Doc & Version Sync** | `ARCHITECTURE.md` header (`2026.7.26`) drifted from `VERSION` (`2026.8.31`); prose counts unchecked. | Synced to `2026.8.31` (`22/62/14/6`); `validate_kit.py` blocks version & prose count drift. | **5.0 → 9.5 / 10** | Documentation can never silently go out of date. |
-| **2. Broken Skill References** | `nextjs-react-expert/SKILL.md` had a dead `@[skills/typescript-expert]` link. | Dead link fixed; `validate_kit.py` verifies all inline `@[...]` references. | **6.0 → 9.5 / 10** | Prevents agents from wasting tokens on missing paths. |
-| **3. Skill Security & OSS Hygiene** | Runtime-only command block; no static scan of Markdown skills/workflows. | Scans for `curl \| sh`, secrets, & optional `AG_KIT_BLOCK_TERMS`; honors `allow-example`. | **6.0 → 9.5 / 10** | Catches unsafe instructions & leaks before commit. |
-| **4. Token & Context Budget** | No check for oversized `SKILL.md` or `rules/*.md` files. | `validate_token_budget` flags oversized files (`> 250` / `> 180` lines) as warnings. | **6.5 → 9.0 / 10** | Stops context-window bloat automatically. |
-| **5. Midway-Work Recovery & Auto-Advance** | No rule for starting mid-task or single-key `s` auto-advance. | Midway-Entry Recovery table + `yes` / `go` / `s` auto-advance across all **14** workflows. | **6.5 → 9.5 / 10** | Guides you to the optimal step if you start midway, and auto-runs the next stage on `yes`/`go`/`s`. |
-| **6. Future AAS Skill Upgrades** | No safe way to pull 1 upgraded skill from `antigravity-awesome-skills`. | `.agents/bundles.json` + `.agents/scripts/import_skill.py` (`--dry-run` default + security adapter). | **6.5 → 9.0 / 10** | Pull 1 upgraded skill at a time safely—never bulk-import 3,768+ skills. |
-| **7. Fast Codebase Mapping** | Multi-file manual `grep` + full-file reads. | `.agents/scripts/repo_map.py` (`rg`/`sg` + Python `ast` fallback, `timeout=10`). | **6.0 → 9.0 / 10** | AI sees a ~500-token codebase X-ray in seconds. |
-| **8. Global Agent & Job-Ops Sync** | Local repo edits didn't update global agent plugins automatically. | `sync-global-plugins.mjs --apply --clean-legacy` + `personal-career-ops` (`w-job-hunt`, `w-job-apply`, `w-job-interview`, `w-job-sprint`). | **7.0 → 9.5 / 10** | Every updated skill & workflow is immediately available to the agent globally. |
+| **1. Doc & Version Sync** | `ARCHITECTURE.md` drifted; `README.md` counts unchecked. | Synced to `2026.8.31` (`22/70/14/6`); `validate_kit.py` enforces **both** `ARCHITECTURE.md` & canonical `README.md` line. | **5.0 → 9.5 / 10** | Docs & README can never silently go out of date. |
+| **2. L2+L3 Token Optimization** | `10` oversized `SKILL.md` files (`4,147`L / `176.9 KB`, `~44.2k` L2 tok; `frontend-design` = `1,222`L). | Split verbatim into `≤ 174`L Slim Core + `references/deep-guide.md` (`1,561`L / `58.6 KB`, **`-66.9%` L2 tokens**, **`0` warnings**). | **6.5 → 9.5 / 10** | Saves two-thirds of activation tokens with zero knowledge deleted. |
+| **3. Role-Tailored Skills (`62 → 70`)** | Gaps in Azure networking, Terraform, ITIL CRs, runbooks, Helm, secrets, SQL tuning, & agent evals. | Added **8 complete** AAS gems (w/ bundled `references/`, `assets/`, `scripts/`): `itil-expert`, `incident-runbook-templates`, `terraform-infrastructure`, `azure-networking`, `helm-chart-scaffolding`, `secrets-management`, `sql-optimization-patterns`, `agent-evaluation`. | **7.0 → 9.3 / 10** | Covers DevOps/Platform/Azure/CR/App-Team gaps without bulk bloat. |
+| **4. Two-Tier `/investigate` & HTML Report** | Single-tier Markdown-only; no docs/GitHub gate or shareable HTML page. | **Tier 1 Normal** (`≥ 80%` stops) → **Token Gate** (asks first!) → **Tier 2 Deep** (`devdocs.io` + vendor docs + GitHub issues) + zero-token `render_investigation_report.py` HTML + graceful SOP hook. | **6.5 → 9.5 / 10** | Stops wasting tokens on easy bugs; creates sleek shareable HTML on every incident. |
+| **5. Crisp `[A / Y / S]` Handoffs** | Verbose multi-word handoff prompts across `14` workflows. | Standardized all `14/14` workflows & `request-routing.md` to **`Next: <cmd> — [A] Approve · [Y/S] Yes`**. | **7.0 → 9.5 / 10** | Clean one-letter control with fewer tokens per turn. |
+| **6. Safe Selective Importer & `--bundle` Sync** | `import_skill.py` copied `SKILL.md` only; `bundles.json` wasn't wired into sync. | `--with-deps` (symlink/traversal/2 MB/security guards) + `--list-bundles` / isolated `--bundle <name>`. | **6.5 → 9.5 / 10** | Safely pull future upgraded skills & sync curated packs without wiping others. |
+| **7. Broken Links, Security & Repo Map** | Dead `@[skills/typescript-expert]`, no static scan, no repo X-ray. | Inline `@[...]` check, static security scan (`allow-example` + `AG_KIT_BLOCK_TERMS`), `repo_map.py` (`rg`/`sg` + Python `ast`). | **6.0 → 9.5 / 10** | Catches dead links/leaks pre-commit and maps repos in ~500 tokens. |
 
 ### 🧭 Optimal Workflow & Midway-Entry Playbook (Minimal Tokens, 10x Output)
 
 ```text
-New / Brownfield Feature:  /brainstorm  ──(yes/go/s)──▶  /plan  ──(yes/go/s)──▶  /orchestrate  ──(yes/go/s)──▶  /verify
-Incident / Failure:        /investigate (read-only)  ──▶  /debug (max 2 passes)  ──▶  /verify
+New / Brownfield Feature:  /brainstorm  ──[A/Y/S]──▶  /plan  ──[A/Y/S]──▶  /orchestrate  ──[A/Y/S]──▶  /verify
+Incident / Failure:        /investigate (Normal → Gate → Deep)  ──[A/Y/S]──▶  /debug (max 2)  ──[A/Y/S]──▶  /verify
 Career / Job Ops (Global): /w-job-hunt  ──▶  /w-job-apply  ──▶  /w-job-interview  ──▶  /w-job-sprint
 ```
 
+- **Two-Tier Investigation + Instant HTML Report:**
+  - Normal mode uses read-only local evidence and stops at `≥ 80%` confidence. If unresolved, it **asks before** running Deep mode (`https://devdocs.io/`, official vendor docs, GitHub issues).
+  - Generate an executive single-file HTML report (saved git-ignored in `.local_plans/reports/{YYYY-MM-DD}/`): `python .agents/scripts/render_investigation_report.py --json '<payload>'`.
+  - Asking for **"SOP"** automatically checks for your DevOps SRE SOP skill (and notes gracefully if it isn't installed on the current machine yet).
 - **Started Midway? Route to the Optimal First Step:**
-  - Jumped straight to `/plan` → Run `/brainstorm` Step 0 (or lock `Must-Preserve` + `Explicit Non-Goals`) first.
-  - Jumped straight to `/enhance` on an unfamiliar codebase → Run `python .agents/scripts/repo_map.py .` first (~500-token skeleton instead of 20 full-file reads).
-  - Jumped straight to `/debug` → Run read-only root-cause triage first, then fix (max 2 passes).
+  - Jumped straight to `/plan` → Run `/brainstorm` Step 0 (lock `Must-Preserve` + `Explicit Non-Goals`) first.
+  - Jumped straight to `/enhance` on an unfamiliar codebase → Run `python .agents/scripts/repo_map.py .` first (~500-token skeleton).
+  - Jumped straight to `/debug` → Run read-only `/investigate` first, then fix (max 2 passes).
 - **Use Curated Bundles & Selective Importer:**
-  - Pick packs from `.agents/bundles.json` (`sre-pack`, `web-starter`, `security-audit`, `oss-hygiene`) instead of loading unrelated skills.
-  - Safely preview/import a single upgraded `agentskills.io` skill: `python .agents/scripts/import_skill.py <path/to/SKILL.md>` (add `--apply` only after `--dry-run` security & budget checks pass).
+  - List or install isolated packs from `.agents/bundles.json` (`sre-pack`, `cloud-iac`, `ops-cr`, `web-starter`, `security-audit`, `oss-hygiene`): `node .agents/hooks/sync-global-plugins.mjs --list-bundles` / `--bundle cloud-iac --check`.
+  - Import 1 upgraded `agentskills.io` skill with bundled deps: `python .agents/scripts/import_skill.py <path/to/SKILL.md> --with-deps` (dry-run by default; add `--apply` after security & budget pass).
 - **Sync to Global Agent Plugins & Portable Bundle:**
-  - `node .agents/hooks/sync-global-plugins.mjs --apply --clean-legacy` (makes all updated skills & `w-*` workflows live globally for the agent).
+  - `node .agents/hooks/sync-global-plugins.mjs --apply --clean-legacy` (makes all `70` skills & `14` `w-*` workflows live globally).
   - `.\.local_machine_bundle\00-main-machine-pack-bundle.ps1` (refreshes `local_machine_all_in_one.zip` + `local_machine_personal.zip`).
-- **Auto-Advance Shortcut:** At any workflow handoff prompt, reply **`yes`**, **`go`**, **`s`**, **`approve`**, or **`proceed`** to immediately launch the recommended next workflow.
+- **One-Key Shortcut:** At any workflow handoff, reply **`A`** (approve), **`Y`**, or **`S`** (yes) to immediately start the recommended next workflow.
 
 ---
 

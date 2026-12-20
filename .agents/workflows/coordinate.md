@@ -38,10 +38,8 @@ $ARGUMENTS
 - **Verification:** [commands run & PASS/FAIL]
 ```
 
-## Next Step
+---
 
-Run `/verify` to validate implementation changes across domains before release.
+## Next Step (Auto-Advance on A / Y / S)
 
-## Next Step (Auto-Advance on Yes / Go / s)
-
-Ask 1 clear handoff prompt for `/verify`. On **`yes`**, **`go`**, **`s`**, **`approve`**, or **`proceed`**, immediately announce and execute `/verify` without asking the user to retype it.
+Next: `/verify` — **`[A]` Approve · `[Y/S]` Yes**

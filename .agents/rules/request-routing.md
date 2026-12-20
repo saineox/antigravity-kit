@@ -151,8 +151,8 @@ If a workload starts midway without its prerequisite gate, route to the optimal 
 
 ---
 
-## ⚡ Auto-Advance Shortcut (`yes` / `go` / `s` / `approve`)
+## ⚡ Auto-Advance Shortcut (`[A]` / `[Y]` / `[S]`)
 
-Whenever a workflow ends by recommending a next workflow (e.g., `/plan`, `/orchestrate`, `/verify`, `/deploy`) and the user replies **`yes`**, **`go`**, **`s`**, **`approve`**, or **`proceed`**, immediately announce and execute that recommended next workflow without asking the user to retype it.
+Every workflow handoff ends with **`Next: <cmd> — [A] Approve · [Y/S] Yes`**. On **`A`** (approve), **`Y`**, or **`S`** (yes) — plus legacy `yes`/`go`/`approve`/`proceed` — immediately announce and run that recommended next workflow without asking the user to retype it.
 
 ---

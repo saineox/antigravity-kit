@@ -568,6 +568,16 @@
   },
   "schemaVersion": "1.0.0",
   "skills": {
+    "agent-evaluation": {
+      "allowedTools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "path": "skills/agent-evaluation/SKILL.md",
+      "scripts": [],
+      "version": "1.0.0"
+    },
     "ansible-automation": {
       "allowedTools": [
         "Read",
@@ -614,6 +624,16 @@
         "Grep"
       ],
       "path": "skills/architecture/SKILL.md",
+      "scripts": [],
+      "version": "1.0.0"
+    },
+    "azure-networking": {
+      "allowedTools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "path": "skills/azure-networking/SKILL.md",
       "scripts": [],
       "version": "1.0.0"
     },
@@ -865,6 +885,16 @@
       "scripts": [],
       "version": "1.0.0"
     },
+    "helm-chart-scaffolding": {
+      "allowedTools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "path": "skills/helm-chart-scaffolding/SKILL.md",
+      "scripts": [],
+      "version": "1.0.0"
+    },
     "i18n-localization": {
       "allowedTools": [
         "Read",
@@ -877,6 +907,16 @@
       ],
       "version": "1.0.0"
     },
+    "incident-runbook-templates": {
+      "allowedTools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "path": "skills/incident-runbook-templates/SKILL.md",
+      "scripts": [],
+      "version": "1.0.0"
+    },
     "intelligent-routing": {
       "allowedTools": [
         "Read",
@@ -886,6 +926,16 @@
       "path": "skills/intelligent-routing/SKILL.md",
       "scripts": [],
       "version": "1.1.0"
+    },
+    "itil-expert": {
+      "allowedTools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "path": "skills/itil-expert/SKILL.md",
+      "scripts": [],
+      "version": "1.0.0"
     },
     "jenkins-pipeline": {
       "allowedTools": [
@@ -1156,6 +1206,16 @@
       "scripts": [],
       "version": "1.0.0"
     },
+    "secrets-management": {
+      "allowedTools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "path": "skills/secrets-management/SKILL.md",
+      "scripts": [],
+      "version": "1.0.0"
+    },
     "seo-fundamentals": {
       "allowedTools": [
         "Read",
@@ -1204,6 +1264,16 @@
       "scripts": [],
       "version": "1.2.0"
     },
+    "sql-optimization-patterns": {
+      "allowedTools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "path": "skills/sql-optimization-patterns/SKILL.md",
+      "scripts": [],
+      "version": "1.0.0"
+    },
     "systematic-debugging": {
       "allowedTools": [
         "Read",
@@ -1236,6 +1306,16 @@
         "Bash"
       ],
       "path": "skills/tdd-workflow/SKILL.md",
+      "scripts": [],
+      "version": "1.0.0"
+    },
+    "terraform-infrastructure": {
+      "allowedTools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "path": "skills/terraform-infrastructure/SKILL.md",
       "scripts": [],
       "version": "1.0.0"
     },
@@ -1442,7 +1522,7 @@
           "systematic-debugging"
         ]
       },
-      "version": "1.1.0"
+      "version": "2.0.0"
     },
     "orchestrate": {
       "artifactOutputs": [

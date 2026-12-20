@@ -43,10 +43,8 @@ $ARGUMENTS
 /create fastapi service with health check and pytest suite
 ```
 
-## 🔗 Next Step
+---
 
-→ Run `/verify` (or `/test`) to prove runtime behavior and safety before `/deploy`.
+## Next Step (Auto-Advance on A / Y / S)
 
-## Next Step (Auto-Advance on Yes / Go / s)
-
-Ask 1 clear handoff prompt for `/verify`. On **`yes`**, **`go`**, **`s`**, **`approve`**, or **`proceed`**, immediately announce and execute `/verify` without asking the user to retype it.
+Next: `/verify` — **`[A]` Approve · `[Y/S]` Yes**

@@ -174,3 +174,16 @@ test('global plugin sync mirrors .local_plans/skills into personal-local-skills 
     fs.rmSync(temporary, {recursive: true, force: true});
   }
 });
+
+test('sync-global-plugins supports --list-bundles and rejects --bundle with --clean-legacy', () => {
+  const listRes = spawnSync(process.execPath, [path.join(root, '.agents/hooks/sync-global-plugins.mjs'), '--list-bundles'], {
+    encoding: 'utf8'
+  });
+  assert.equal(listRes.status, 0);
+  assert.match(listRes.stdout, /sre-pack/);
+  assert.match(listRes.stdout, /cloud-iac/);
+  const unsafeRes = spawnSync(process.execPath, [path.join(root, '.agents/hooks/sync-global-plugins.mjs'), '--bundle', 'sre-pack', '--clean-legacy'], {
+    encoding: 'utf8'
+  });
+  assert.notEqual(unsafeRes.status, 0);
+});

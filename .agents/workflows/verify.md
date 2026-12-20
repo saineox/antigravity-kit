@@ -40,11 +40,8 @@ $ARGUMENTS
 - **Self-Improvement Candidate:** `[None | [Local Memory / Central Skill]: 1-line lesson + test lock]`
 ```
 
-## 🔗 Next Step
+---
 
-- If verified cleanly: → Run `/deploy` for production pre-flight checks.
-- If regressions or failures occur: → Run `/investigate` (read-only) or `/debug` (`max_iterations: 2`).
+## Next Step (Auto-Advance on A / Y / S)
 
-## Next Step (Auto-Advance on Yes / Go / s)
-
-Ask 1 clear handoff prompt for `/deploy`. On **`yes`**, **`go`**, **`s`**, **`approve`**, or **`proceed`**, immediately announce and execute `/deploy` without asking the user to retype it.
+Next: `/deploy` — **`[A]` Approve · `[Y/S]` Yes**

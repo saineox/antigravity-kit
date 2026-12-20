@@ -40,6 +40,8 @@ Summary: <1-line insight or skill improvement>
 Sync Status: <Local only | Staged proposal | Pending / Synced via SKILL_INDEX.md>
 ```
 
-## Next Step (Auto-Advance on Yes / Go / s)
+---
 
-Ask 1 clear handoff prompt for `/status`. On **`yes`**, **`go`**, **`s`**, **`approve`**, or **`proceed`**, immediately announce and execute `/status` without asking the user to retype it.
+## Next Step (Auto-Advance on A / Y / S)
+
+Next: `/status` — **`[A]` Approve · `[Y/S]` Yes**

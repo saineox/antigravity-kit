@@ -47,10 +47,8 @@ $ARGUMENTS
 - If improvement opportunities appear in unrelated functions, **report them read-only**—do not disturb working code without approval.
 - Keep atomic git checkpoints so rollback via `git revert` is instant.
 
-## 🔗 Next Step
+---
 
-→ Run `/verify` (or `/test`) for full integration proof before `/deploy`.
+## Next Step (Auto-Advance on A / Y / S)
 
-## Next Step (Auto-Advance on Yes / Go / s)
-
-Ask 1 clear handoff prompt for `/verify`. On **`yes`**, **`go`**, **`s`**, **`approve`**, or **`proceed`**, immediately announce and execute `/verify` without asking the user to retype it.
+Next: `/verify` — **`[A]` Approve · `[Y/S]` Yes**

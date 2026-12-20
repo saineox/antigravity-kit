@@ -87,6 +87,8 @@ function parseArgs(argv) {
     root: process.cwd(),
     target: path.join(os.homedir(), '.gemini', 'config', 'plugins'),
     pack: 'all',
+    bundle: null,
+    listBundles: false,
     workflowPrefix: 'w-',
     cleanLegacy: false,
     apply: false,
@@ -100,6 +102,8 @@ function parseArgs(argv) {
       options.apply = true;
       if (arg === '--export') options.isExport = true;
     } else if (arg === '--pack') options.pack = argv[++i];
+    else if (arg === '--bundle') options.bundle = argv[++i];
+    else if (arg === '--list-bundles') options.listBundles = true;
     else if (arg === '--workflow-prefix') options.workflowPrefix = argv[++i] ?? '';
     else if (arg === '--clean-legacy') options.cleanLegacy = true;
     else if (arg === '--apply') options.apply = true;
@@ -109,7 +113,17 @@ function parseArgs(argv) {
   if (!['all', ...Object.keys(PLUGIN_PACKS)].includes(options.pack)) {
     throw new Error(`--pack must be one of: all, ${Object.keys(PLUGIN_PACKS).join(', ')}`);
   }
+  if (options.bundle && options.cleanLegacy) {
+    throw new Error('--bundle cannot be combined with --clean-legacy (prevents wiping unrelated global packs)');
+  }
   return options;
+}
+
+export function loadBundles(root) {
+  const file = path.join(root, '.agents', 'bundles.json');
+  if (!fs.existsSync(file)) return {bundles: {}, aliases: {}};
+  const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+  return {bundles: data.bundles || {}, aliases: data.aliases || {}};
 }
 
 /** Read version string from YAML frontmatter when present. */
@@ -368,6 +382,59 @@ export function applyPluginSync(plan) {
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   try {
     const options = parseArgs(process.argv.slice(2));
+    if (options.listBundles) {
+      const {bundles, aliases} = loadBundles(options.root);
+      const names = Object.keys(bundles);
+      console.log(`Available bundles (${names.length}):`);
+      for (const name of names) {
+        const b = bundles[name];
+        console.log(`- ${name}: ${(b.skills || []).join(', ')} (${b.description || ''})`);
+      }
+      console.log(`Aliases (${Object.keys(aliases).length}): ${Object.entries(aliases).map(([k, v]) => `${k}->${v}`).join(', ')}`);
+      process.exit(0);
+    }
+    if (options.bundle) {
+      const {bundles} = loadBundles(options.root);
+      const spec = bundles[options.bundle];
+      if (!spec) {
+        throw new Error(`Unknown bundle '${options.bundle}'. Available: ${Object.keys(bundles).join(', ')}`);
+      }
+      const skillsRoot = path.join(options.root, '.agents', 'skills');
+      const included = (spec.skills || []).filter(s => fs.existsSync(path.join(skillsRoot, s, 'SKILL.md')));
+      const missing = (spec.skills || []).filter(s => !included.includes(s));
+      const dest = path.join(options.target, `personal-bundle-${options.bundle}`);
+      console.log(`Bundle: ${options.bundle} -> ${dest}`);
+      console.log(`- personal-bundle-${options.bundle}: ${included.length} skill(s) [${included.join(', ')}]`);
+      if (missing.length) console.log(`  skipped unavailable: ${missing.join(', ')}`);
+      if (options.apply) {
+        const plan = {
+          root: options.root,
+          target: options.target,
+          skillsRoot,
+          workflowsRoot: path.join(options.root, '.agents', 'workflows'),
+          localSkillsRoot: path.join(options.root, '.local_plans', 'skills'),
+          cleanLegacy: false,
+          isExport: true,
+          packs: [{
+            key: options.bundle,
+            id: `personal-bundle-${options.bundle}`,
+            sourceType: 'skills',
+            workflowPrefix: '',
+            description: spec.description || `Curated AG Kit bundle: ${options.bundle}`,
+            destination: dest,
+            included,
+            exported: included,
+            entriesMeta: [],
+            missing
+          }]
+        };
+        applyPluginSync(plan);
+        console.log(`Synced isolated bundle personal-bundle-${options.bundle} (other packs untouched).`);
+      } else {
+        console.log('Check only. Run with --bundle <name> --apply to install isolated bundle.');
+      }
+      process.exit(0);
+    }
     const plan = planPluginSync(options);
     console.log(`Source skills: ${plan.skillsRoot}`);
     console.log(`Target plugins: ${plan.target}`);

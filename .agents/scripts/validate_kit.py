@@ -456,6 +456,7 @@ def validate_token_budget(root: Path, findings: list[Finding]) -> None:
     budgets: list[tuple[str, str, int]] = [
         ("skills", "*/SKILL.md", 250),
         ("rules", "*.md", 180),
+        ("workflows", "*.md", 200),
     ]
     for folder, glob_pat, limit in budgets:
         for path in (root / folder).glob(glob_pat):
@@ -468,6 +469,36 @@ def validate_token_budget(root: Path, findings: list[Finding]) -> None:
                     path.relative_to(root),
                     f"{line_count} lines exceeds progressive-disclosure budget ({limit}); split details into references/",
                 )
+
+
+def validate_readme_counts(root: Path, findings: list[Finding]) -> None:
+    readme = root.parent / "README.md"
+    if not readme.is_file():
+        return
+    text = readme.read_text("utf-8", errors="replace")
+    match = re.search(
+        r"\*\*End-Kit Live Inventory[^*]*\*\*\s*\*\*(\d+)\*\*\s*Specialist Agents\s*·\s*\*\*(\d+)\*\*\s*Skills\s*·\s*\*\*(\d+)\*\*\s*Workflows\s*·\s*\*\*(\d+)\*\*\s*Rules",
+        text,
+    )
+    if not match:
+        return
+    actual = (
+        len(list((root / "agent").glob("*.md"))),
+        len(list((root / "skills").glob("*/SKILL.md"))),
+        len(list((root / "workflows").glob("*.md"))),
+        len(list((root / "rules").glob("*.md"))),
+    )
+    doc = tuple(int(match.group(i)) for i in range(1, 5))
+    if doc != actual:
+        line = text.count("\n", 0, match.start()) + 1
+        add(
+            findings,
+            "error",
+            "readme.count_mismatch",
+            Path("../README.md"),
+            f"End-Kit Live Inventory {doc} (agents, skills, workflows, rules) != actual {actual}",
+            line,
+        )
 
 
 def validate_bundles(root: Path, skills: dict[str, dict[str, object]], findings: list[Finding]) -> None:
@@ -503,6 +534,7 @@ def validate(root: Path) -> list[Finding]:
     validate_skill_security(root, findings)
     validate_token_budget(root, findings)
     validate_bundles(root, skills, findings)
+    validate_readme_counts(root, findings)
     return findings
 
 
