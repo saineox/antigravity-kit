@@ -19,6 +19,7 @@
 - [project] Incremental bundle delta in .local_machine_bundle/new_skills/ + SKILL_INDEX.md (03-install-new-skills) → tech-decisions.md
 - [project] 3-layer plan critic: check_plan.py + plan-review 1.6.0 + read-only plan-critic (max_rounds: 2) → tech-decisions.md
 - [project] Two-Tier /investigate (Normal -> gate -> Deep devdocs.io/GH) + zero-CDN HTML report + SOP hook → tech-decisions.md
+- [project] openshift-virt-portworx: 3-tier RBAC (ro-diag PX exec), dual jump/local, backup-first RW → tech-decisions.md
 - [project] Keep immutable SOP v2 snapshot in 03-master-sop-v2/ alongside v3.0.0 SOPs & v1.1.0 URL router → tech-decisions.md
 - [project] Store workspace local skill backups in .local_plans/skills/ & auto-sync to personal-local-skills → tech-decisions.md
 - [project] Private career-ops plugin & SOPs stay outside tracked repo in personal-career-ops & .local_plans/ → tech-decisions.md
@@ -33,3 +34,4 @@
 - [reference] Escape % in argparse help=, use @file for Boolean CLI args in PS 5.1, avoid goog* names → issues-resolved.md
 - [reference] Git Windows Schannel CERT_TRUST_REVOCATION_STATUS_UNKNOWN fixed via -c http.sslBackend=openssl → issues-resolved.md
 - [reference] PS 5.1 UTF-8 BOM (use utf-8-sig), -File comma array split, rg Windows D: split regex → issues-resolved.md
+- [reference] PS 5.1 BOM-less .ps1 em-dash parse crash (use ASCII --) & Select-String $? trap → issues-resolved.md

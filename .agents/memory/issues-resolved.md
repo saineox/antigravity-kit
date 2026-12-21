@@ -1,7 +1,7 @@
 ---
 type: reference
 created: 2026-08-31
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # Issues Resolved
@@ -76,3 +76,9 @@ Each resolved issue follows this standard structure:
 - **Root Cause:** Fork repositories do not inherit upstream `vudovn/ag-kit` `DOKPLOY_*` secrets, and `.github/workflows/deploy.yml` invoked `@dokploy/cli` unconditionally.
 - **Fix:** Guarded `deploy.yml` to print `[SKIP]` and exit `0` when any of `DOKPLOY_AUTH_TOKEN`, `DOKPLOY_URL_RAW`, or `DOKPLOY_APPLICATION_ID` is empty (pushed to `awesome-personal` `cf38a55` and merged to `personal`).
 - **Prevention Rule:** Guard fork-inherited deployment workflows on required secrets before invoking deployment CLIs.
+
+## Issue 11: Windows PS 5.1 BOM-less `.ps1` Em-Dash Parse Crash & `Select-String` `$?` Trap
+- **Symptom:** Running `00-main-machine-pack-bundle.ps1` failed with `ParserError: Unexpected token 'skills'` on line `302` (`â€"` mojibake), and `git diff --cached | Select-String ...; if ($?)` falsely triggered on zero matches.
+- **Root Cause:** PowerShell 5.1 parses UTF-8 `.ps1` files without BOM as Windows-1252, turning UTF-8 em-dash (`\xe2\x80\x94`) into a closing smart quote (`”`); separately, `Select-String` returns `$? = True` even when zero lines match.
+- **Fix:** Replaced non-ASCII em-dash with pure ASCII `--` in `00-main-machine-pack-bundle.ps1:302`, and captured hits via `$hits = ... | Select-String ...; if ($hits)`.
+- **Prevention Rule:** Keep `.ps1` scripts pure ASCII (or UTF-8 with BOM), and always test `Select-String` output with `if ($hits)` rather than `if ($?)`.

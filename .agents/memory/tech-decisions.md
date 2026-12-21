@@ -1,7 +1,7 @@
 ---
 type: project
 created: 2026-07-18
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # Technical Decisions
@@ -22,3 +22,4 @@ updated: 2026-12-20
 - Two-Tier `/investigate`: Tier 1 `Normal` (local read-only, stops at `>= 80%` confidence) -> Token Gate (asks before web search) -> Tier 2 `Deep` (`https://devdocs.io/` / official vendor docs / GitHub issues) + zero-CDN `render_investigation_report.py` HTML (`.local_plans/reports/`) + graceful placeholder hook for DevOps SRE SOP skill.
 - Incremental portable bundle delta: `00-main-machine-pack-bundle.ps1` Step 4/4 maintains `.local_machine_bundle/new_skills/` + `local_machine_new_skills.zip` + `SKILL_INDEX.md` (SHA-256 tracked in `.last_bundle_manifest.json`, `-OnlySkills` override) paired with additive `03-target-machine-install-new-skills.ps1`, keeping `all-in-one` and `personal-only` zips intact.
 - Standardize workflow handoffs to crisp **`Next: <cmd> — [A] Approve · [Y/S] Yes`** across all `14/14` workflows and `request-routing.md`.
+- `openshift-virt-portworx` skill (`personal` @ `23` agents / `71` skills / `14` workflows / `6` rules, commit `1d573b2`): Slim Core + 5 Tier-2 refs + strictly read-only `scripts/px-virt-triage.sh` (`copy-paste`/`local`/`jump`, `MSYS_NO_PATHCONV=1`, pod-discovery `oc exec` for `/opt/pwx/bin/pxctl`, `/tmp/px-virt-backup-*` `0700`, `run_ro_cmd`). Split OpenShift RBAC into 3 tiers because `cluster-reader` cannot run `oc exec` or `oc debug node`: use least-privilege `ro-diag` (`cluster-reader` + `pods/exec` in `<px-namespace>`) for read-only triage and keep `rw-admin` backup-first + approval-gated (copy-paste default).
