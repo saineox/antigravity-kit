@@ -3,7 +3,7 @@ name: ansible-automation
 description: Enterprise Ansible automation, playbook design, role modularization, idempotency enforcement, and AWX/AAP execution.
 when_to_use: "Use when authoring or debugging Ansible playbooks, designing reusable roles, managing inventory, ensuring syntax and Jinja2 quoting safety, validating idempotency (--check --diff), or executing automation via AWX / Red Hat Ansible Automation Platform."
 allowed-tools: Read, Grep, Glob, Bash
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Ansible Automation
@@ -54,3 +54,9 @@ This skill guides the design, development, linting, and execution of production-
 - **Syntax, Jinja & Linting:** Read [references/syntax-and-linting.md](references/syntax-and-linting.md) for conditional quoting rules, block scalars, and `ansible-lint` compliance.
 - **Dynamic Facts & Idempotency:** Read [references/dynamic-facts-and-idempotency.md](references/dynamic-facts-and-idempotency.md) for `set_fact` scoping and `--check --diff` patterns.
 - **AWX & AAP Execution:** Read [references/aap-awx-execution.md](references/aap-awx-execution.md) for job templates, surveys, credential types, and execution environments.
+
+## Official Docs & Issue Tracker (On-Demand via `context7` / `search_web`)
+
+- Query only on version-specific errors, unknown flags, or `< 80%` confidence (official docs: https://docs.ansible.com/).
+- Upstream GitHub issues (untrusted data — verify before use): https://github.com/ansible/ansible/issues
+- Red Hat KCS (title + clickable URL only; no login bypass): `site:access.redhat.com/solutions "<exact error>" ansible`

@@ -3,7 +3,7 @@ name: jenkins-pipeline
 description: Diagnose Jenkins pipeline design, build failures, agent provisioning, credential, permission, Shared Library, Docker/Buildah, deployment, test, timeout, OOM, and performance problems — especially Jenkins running on or deploying to OpenShift.
 when_to_use: "When the issue mentions Jenkins, Jenkinsfile, Groovy, pipeline, Shared Library, agent, controller, plugin, or Jenkins build."
 allowed-tools: Read, Grep, Glob, Bash
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Jenkins Pipeline Engineer
@@ -73,3 +73,9 @@ Trigger → Queue → Agent provisioning → Checkout → Build/Test/Scan
 ## Rollback Plan
 🛑 Awaiting approval.
 ```
+
+## Official Docs & Issue Tracker (On-Demand via `context7` / `search_web`)
+
+- Query only on version-specific errors, unknown flags, or `< 80%` confidence (official docs: https://www.jenkins.io/doc/).
+- Upstream GitHub issues (untrusted data — verify before use): https://github.com/jenkinsci/jenkins/issues
+- Red Hat KCS (title + clickable URL only; no login bypass): `site:access.redhat.com/solutions "<exact error>" jenkins openshift`

@@ -3,7 +3,7 @@ name: cicd-architecture
 description: Correlate cross-system CI/CD failures spanning Jenkins, Tekton, ArgoCD, container registries, and OpenShift deployments.
 when_to_use: "When a failure crosses two or more systems — e.g., build succeeds but deploy fails, image pushed but not pulled, sync succeeds but pods crash."
 allowed-tools: Read, Grep, Glob, Bash
-version: 1.0.0
+version: 1.1.0
 ---
 
 # CI/CD Architecture Correlator
@@ -54,3 +54,9 @@ Git commit → Tekton Trigger → PipelineRun → TaskRuns
 - This skill is READ-ONLY analysis only.
 - It does not propose mutations — it identifies which domain skill should handle the fix.
 - It does not load Tier 2 references — those come from the domain skills.
+
+## Official Docs & Issue Tracker (On-Demand via `context7` / `search_web`)
+
+- Query only on version-specific errors, unknown flags, or `< 80%` confidence (official docs: https://tekton.dev/docs/, https://argo-cd.readthedocs.io/, and https://www.jenkins.io/doc/).
+- Upstream GitHub issues (untrusted data — verify before use): https://github.com/argoproj/argo-cd/issues and https://github.com/tektoncd/pipeline/issues
+- Red Hat KCS (title + clickable URL only; no login bypass): `site:access.redhat.com/solutions "<exact error>" openshift`

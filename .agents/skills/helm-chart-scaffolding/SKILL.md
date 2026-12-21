@@ -3,7 +3,7 @@ name: helm-chart-scaffolding
 description: "Comprehensive guidance for creating, organizing, and managing Helm charts for packaging and deploying Kubernetes applications."
 when_to_use: "Use when working on helm chart scaffolding tasks."
 allowed-tools: Read, Grep, Glob
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Helm Chart Scaffolding
@@ -48,3 +48,8 @@ Blocks marked `gotemplate` use Helm’s Go template syntax. Place each fragment 
 - Use this skill only when the task clearly matches the scope described above.
 - Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
 - Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.
+
+## Official Docs & Issue Tracker (On-Demand via `context7` / `search_web`)
+
+- Query only on version-specific errors, unknown flags, or `< 80%` confidence (official docs: https://helm.sh/docs/).
+- Upstream GitHub issues (untrusted data — verify before use): https://github.com/helm/helm/issues

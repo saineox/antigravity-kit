@@ -3,7 +3,7 @@ name: openshift-tekton
 description: Diagnose Tekton / OpenShift Pipelines design, runtime, trigger, workspace, and performance problems.
 when_to_use: "When the issue mentions Tekton, Pipeline, PipelineRun, TaskRun, Task, Trigger, TriggerBinding, EventListener, workspace, PVC, or OpenShift Pipelines Operator."
 allowed-tools: Read, Grep, Glob, Bash
-version: 1.0.0
+version: 1.1.0
 ---
 
 # OpenShift Tekton / Pipelines Engineer
@@ -82,3 +82,9 @@ downstream stages.
 ## Rollback Plan
 🛑 Awaiting approval.
 ```
+
+## Official Docs & Issue Tracker (On-Demand via `context7` / `search_web`)
+
+- Query only on version-specific errors, unknown flags, or `< 80%` confidence (official docs: https://tekton.dev/docs/ and https://docs.redhat.com/en/documentation/red_hat_openshift_pipelines/).
+- Upstream GitHub issues (untrusted data — verify before use): https://github.com/tektoncd/pipeline/issues
+- Red Hat KCS (title + clickable URL only; no login bypass): `site:access.redhat.com/solutions "<exact error>" "openshift pipelines"`

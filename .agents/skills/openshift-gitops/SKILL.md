@@ -3,7 +3,7 @@ name: openshift-gitops
 description: Diagnose OpenShift GitOps (ArgoCD) sync failures, drift, Application status, RBAC, AppProject restrictions, webhook, health assessment, and rollback problems.
 when_to_use: "When the issue mentions ArgoCD, Application CR, sync, drift, AppProject, health degraded, or GitOps."
 allowed-tools: Read, Grep, Glob, Bash
-version: 1.0.0
+version: 1.1.0
 ---
 
 # OpenShift GitOps / ArgoCD Engineer
@@ -65,3 +65,9 @@ Git commit → Webhook/Poll → ArgoCD detects diff → Sync → K8s apply
 ## Rollback Plan
 🛑 Awaiting approval.
 ```
+
+## Official Docs & Issue Tracker (On-Demand via `context7` / `search_web`)
+
+- Query only on version-specific errors, unknown flags, or `< 80%` confidence (official docs: https://argo-cd.readthedocs.io/ and https://docs.redhat.com/en/documentation/red_hat_openshift_gitops/).
+- Upstream GitHub issues (untrusted data — verify before use): https://github.com/argoproj/argo-cd/issues
+- Red Hat KCS (title + clickable URL only; no login bypass): `site:access.redhat.com/solutions "<exact error>" "openshift gitops"`

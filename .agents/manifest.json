@@ -526,7 +526,7 @@
       "path": "rules/universal-rules.md",
       "priority": "P0",
       "trigger": "always_on",
-      "version": "1.0.0"
+      "version": "1.1.0"
     }
   },
   "runtimes": {
@@ -603,7 +603,7 @@
       ],
       "path": "skills/ansible-automation/SKILL.md",
       "scripts": [],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "api-patterns": {
       "allowedTools": [
@@ -651,7 +651,7 @@
       ],
       "path": "skills/azure-networking/SKILL.md",
       "scripts": [],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "bash-linux": {
       "allowedTools": [
@@ -721,7 +721,7 @@
       ],
       "path": "skills/cicd-architecture/SKILL.md",
       "scripts": [],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "clean-code": {
       "allowedTools": [
@@ -909,7 +909,7 @@
       ],
       "path": "skills/helm-chart-scaffolding/SKILL.md",
       "scripts": [],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "i18n-localization": {
       "allowedTools": [
@@ -962,7 +962,7 @@
       ],
       "path": "skills/jenkins-pipeline/SKILL.md",
       "scripts": [],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "kvm-linux-virtualization": {
       "allowedTools": [
@@ -973,7 +973,7 @@
       ],
       "path": "skills/kvm-linux-virtualization/SKILL.md",
       "scripts": [],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "lint-and-validate": {
       "allowedTools": [
@@ -998,7 +998,7 @@
       ],
       "path": "skills/linux-virtualization-correlator/SKILL.md",
       "scripts": [],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "mcp-builder": {
       "allowedTools": [
@@ -1073,7 +1073,7 @@
       ],
       "path": "skills/openshift-ansible/SKILL.md",
       "scripts": [],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "openshift-gitops": {
       "allowedTools": [
@@ -1084,7 +1084,7 @@
       ],
       "path": "skills/openshift-gitops/SKILL.md",
       "scripts": [],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "openshift-gpu": {
       "allowedTools": [
@@ -1095,7 +1095,7 @@
       ],
       "path": "skills/openshift-gpu/SKILL.md",
       "scripts": [],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "openshift-platform": {
       "allowedTools": [
@@ -1106,7 +1106,7 @@
       ],
       "path": "skills/openshift-platform/SKILL.md",
       "scripts": [],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "openshift-tekton": {
       "allowedTools": [
@@ -1117,7 +1117,7 @@
       ],
       "path": "skills/openshift-tekton/SKILL.md",
       "scripts": [],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "openshift-virt-portworx": {
       "allowedTools": [
@@ -1219,7 +1219,7 @@
       ],
       "path": "skills/redhat-satellite-lifecycle/SKILL.md",
       "scripts": [],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "rust-pro": {
       "allowedTools": [
@@ -1345,7 +1345,7 @@
       ],
       "path": "skills/terraform-infrastructure/SKILL.md",
       "scripts": [],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "testing-patterns": {
       "allowedTools": [
@@ -1550,7 +1550,7 @@
           "systematic-debugging"
         ]
       },
-      "version": "2.0.0"
+      "version": "2.1.0"
     },
     "orchestrate": {
       "artifactOutputs": [

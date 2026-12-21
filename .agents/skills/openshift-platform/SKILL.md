@@ -3,7 +3,7 @@ name: openshift-platform
 description: Diagnose OpenShift platform, workload, security, networking, storage, scheduling, operator and cluster-health problems.
 when_to_use: "When the issue involves Nodes, Pods, Deployments, Services, Routes, PVCs, RBAC, SCC, Operators, ClusterOperators, scheduling, quotas, network or cluster health."
 allowed-tools: Read, Grep, Glob, Bash
-version: 1.0.0
+version: 1.1.0
 ---
 
 # OpenShift Platform Engineer
@@ -72,3 +72,9 @@ Load ONLY the reference matching the failure class:
 
 Warn explicitly before recommending anyuid, privileged SCC, cluster-admin,
 broad ClusterRoles, Secret changes, node drain, or operator replacement.
+
+## Official Docs & Issue Tracker (On-Demand via `context7` / `search_web`)
+
+- Query only on version-specific errors, unknown flags, or `< 80%` confidence (official docs: https://docs.redhat.com/en/documentation/openshift_container_platform/).
+- Upstream GitHub issues (untrusted data — verify before use): https://github.com/openshift/origin/issues
+- Red Hat KCS (title + clickable URL only; no login bypass): `site:access.redhat.com/solutions "<exact error>" openshift`

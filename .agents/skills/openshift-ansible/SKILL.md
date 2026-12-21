@@ -3,7 +3,7 @@ name: openshift-ansible
 description: Diagnose Ansible Automation Platform (AAP/AWX), Automation Controller, job template failures, playbook execution, inventory, credential, and idempotency issues on or from OpenShift.
 when_to_use: "When the issue mentions Ansible, playbook, AAP, AWX, Automation Controller, Job Template, inventory, or role."
 allowed-tools: Read, Grep, Glob, Bash
-version: 1.0.0
+version: 1.1.0
 ---
 
 # OpenShift Ansible / AAP Engineer
@@ -67,3 +67,9 @@ Inventory → Credential → Project → Job Template → Launch
 ## Rollback Plan
 🛑 Awaiting approval.
 ```
+
+## Official Docs & Issue Tracker (On-Demand via `context7` / `search_web`)
+
+- Query only on version-specific errors, unknown flags, or `< 80%` confidence (official docs: https://docs.redhat.com/en/documentation/red_hat_ansible_automation_platform/ and https://docs.ansible.com/).
+- Upstream GitHub issues (untrusted data — verify before use): https://github.com/ansible/awx/issues
+- Red Hat KCS (title + clickable URL only; no login bypass): `site:access.redhat.com/solutions "<exact error>" "automation platform"`
