@@ -3,7 +3,7 @@ name: sql-optimization-patterns
 description: "Diagnose slow SQL with query plans, preserve query results, and verify indexing or query changes against representative data."
 when_to_use: "Use when working on sql optimization patterns tasks."
 allowed-tools: Read, Grep, Glob
-version: 1.0.0
+version: 1.1.0
 ---
 
 # SQL Optimization Patterns
@@ -46,3 +46,7 @@ Diagnose slow SQL with query plans, preserve query results, and verify indexing 
 ## Worked example
 
 The playbook includes an executable SQLite batch-loading example with bound values and an empty-input case. The repository test exercises it alongside pagination ties and aggregation equivalence. SQLite correctness checks do not establish PostgreSQL performance or production safety.
+
+## Official Docs & Bug Archive (On-Demand — Tier-2 Deep Only)
+
+- PostgreSQL official docs (`context7` / web): https://www.postgresql.org/docs/ · `pgsql-bugs` archive: https://www.postgresql.org/list/pgsql-bugs/

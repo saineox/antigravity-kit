@@ -3,7 +3,7 @@ name: openshift-gpu
 description: Diagnose NVIDIA GPU Operator installation, upgrade, driver, runtime, device plugin, GPU scheduling, MIG, time-slicing, validation and workload issues on OpenShift.
 when_to_use: "When the problem mentions GPU, NVIDIA, ClusterPolicy, NFD, nvidia.com/gpu, device plugin, DCGM, MIG, time-slicing, or CUDA."
 allowed-tools: Read, Grep, Glob, Bash
-version: 1.1.0
+version: 1.2.0
 ---
 
 # OpenShift GPU / NVIDIA Engineer
@@ -82,4 +82,4 @@ Node HW → NFD → GPU Operator → ClusterPolicy → Driver DaemonSet
 
 - Query only on version-specific errors, unknown flags, or `< 80%` confidence (official docs: https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/ and https://docs.redhat.com/en/documentation/openshift_container_platform/).
 - Upstream GitHub issues (untrusted data — verify before use): https://github.com/NVIDIA/gpu-operator/issues
-- Red Hat KCS (title + clickable URL only; no login bypass): `site:access.redhat.com/solutions "<exact error>" "gpu operator"`
+- Vendor case portals (link-only if gated): NVIDIA Enterprise Support · Red Hat KCS (`site:access.redhat.com/solutions "<exact error>" "gpu operator"`)

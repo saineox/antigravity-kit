@@ -38,7 +38,22 @@
 | **7. Broken Links, Security & Repo Map** | Dead `@[skills/typescript-expert]`, no static scan, no repo X-ray. | Inline `@[...]` check, static security scan (`allow-example` + `AG_KIT_BLOCK_TERMS`), `repo_map.py` (`rg`/`sg` + Python `ast`). | **6.0 → 9.5 / 10** | Catches dead links/leaks pre-commit and maps repos in ~500 tokens. |
 | **8. 3-Layer Plan Critic (`22 → 23` Agents)** | Passive checklist; planner graded its own homework. | `check_plan.py` (`0`-tok linter) + `plan-review` `1.6.0` + `plan-writing` `1.7.0` + read-only Pre-Mortem **`plan-critic`** agent (auto-gated in `/plan` & `/orchestrate`, `max_rounds: 2`). | **6.5 → 9.7 / 10** | Blocks fake `10/10`, missing invariants, & unprobed plans before editing code. |
 | **9. OpenShift Virt + Portworx (`70 → 71` Skills)** | No KubeVirt/CNV or Portworx Enterprise runbooks or jump-server RO/RW triage helper. | Added **`openshift-virt-portworx`** (Slim Core + 5 Tier-2 refs + read-only `px-virt-triage.sh` supporting `copy-paste`/`local`/`jump`, `ro-diag` YAML template, backups, & approval-gated rollbacks). Wired into `@openshift-sre`, `/investigate`, `sre-pack`, & `personal-sre-devops`. | **0.0 → 9.5 / 10** | Read-only log fetching, root-cause ranking & backup-first step-by-step fixes without cluster mutation risk. |
-| **10. Agentic Doc-RAG + Red Hat KCS Anchors** | `0/14` SRE/Cloud/Infra skills linked official docs or issue trackers; no untrusted-GH or KCS-paywall rule. | Added gated `universal-rules.md` (`1.1.0`) lookup rule + `investigate.md` (`2.1.0`) KCS link-only & `/remember` loop + official docs/GH/KCS anchors on all **`14`** SRE/Cloud/Infra skills (`0` new deps, `~40–60` tok idle). | **7.2 → 9.4 / 10** | Pulls version-matched official docs & exact Red Hat KCS links on demand without vector DB bloat or prompt-injection risk. |
+| **10. Universal 15-Vendor Doc-RAG & Case Portals** | `0/14` SRE/Cloud/Infra skills linked official docs or vendor case/advisory systems; no untrusted-issue or paywall rule. | Single canonical `systematic-debugging/references/vendor-case-portals.md` (`0` idle tokens!) + `universal-rules.md` (`1.2.0`) + `investigate.md` (`2.2.0`) + slim pointers across **`13+` skills**: Red Hat KCS/Jira (`SAT`), Foreman Redmine, Pure Storage, NVIDIA, Ubuntu Launchpad/USN, Oracle MOS/Errata, HashiCorp Discuss, Azure KB, Jenkins Jira, Helm, PostgreSQL, PowerShell, & CVEs. | **7.2 → 9.6 / 10** | One universal 3-step method covers every vendor's official case/KB system with minimal tokens & zero paywall bypass. |
+
+### 🕒 Upgrade Chronology (Newest First)
+
+| Date | Commit | Change | Key Impact |
+|---|---|---|---|
+| **2026-12-21** | *(this commit)* | **Universal 15-Vendor Case, KB & Advisory Portals** | Added canonical `systematic-debugging/references/vendor-case-portals.md` (`0` idle tok), bumped `universal-rules.md` (`1.2.0`) & `investigate.md` (`2.2.0`), added slim pointers across `13` skills + `systematic-debugging` (`1.2.0`). |
+| **2026-12-21** | `6fe0f54` | **Gated Agentic Doc-RAG & Initial `14` SRE Anchors** | Added `On-Demand Official Docs & Issue Lookup (Gated)` rule, untrusted-GH-issue guardrail, link-only KCS rule, and `14/14` SRE/Cloud/Infra official doc anchors (`with_url`: `10 → 24`). |
+| **2026-12-21** | `842771e` | **Memory Update (`openshift-virt-portworx` & PS 5.1)** | Logged 3-tier `ro-diag` RBAC design and PS 5.1 BOM-less em-dash + `Select-String $?` fixes in `.agents/memory/`. |
+| **2026-12-21** | `1d573b2` | **`openshift-virt-portworx` Skill (`70 → 71` Skills)** | Added Slim Core + `5` Tier-2 refs + strictly read-only `px-virt-triage.sh` (`copy-paste`/`local`/`jump`, `ro-diag` YAML, ConfigMap backups, approval-gated rollbacks); wired into `@openshift-sre`, `/investigate`, `sre-pack`, & `personal-sre-devops`. |
+| **2026-12-20** | `e803d37` | **Memory Checkpoint (Option B+ v2 & Critic)** | Saved Option B+ v2, `plan-critic`, PS 5.1 `utf-8-sig`, and incremental bundle decisions. |
+| **2026-12-20** | `39dc229` | **Incremental `new_skills/` Bundle Transfer** | Documented `.local_machine_bundle/new_skills/` + `SKILL_INDEX.md` + `03-target-machine-install-new-skills.ps1` additive delta export. |
+| **2026-12-20** | `693cd67` / `b09b615` | **3-Layer Plan Critic (`22 → 23` Agents)** | Added read-only Pre-Mortem `plan-critic` agent, zero-token `check_plan.py`, `plan-review` `1.6.0`, `plan-writing` `1.7.0`, and `/plan` + `/orchestrate` gates. |
+| **2026-12-20** | `306aff3` | **Windows PS 5.1 BOM Fix** | Decoded `--input` with `utf-8-sig` in `render_investigation_report.py` (+ regression test). |
+| **2026-12-20** | `3158ffd` | **Option B+ v2 (`62 → 70` Skills)** | L2+L3 slimming (`-66.9%` L2 tokens, `0` warnings), `8` AAS role gems w/ bundled deps, Two-Tier `/investigate` + zero-CDN HTML report, `[A / Y / S]` handoffs. |
+| **2026-12-20** | `374ccd5` | **Unify `awesome-personal` & `README-Sync` Rule** | Merged OSS-clean `awesome-personal` upgrades into `personal`, synced global plugins, enforced `README-Sync-on-Upgrade`. |
 
 ### 🧭 Optimal Workflow & Midway-Entry Playbook (Minimal Tokens, 10x Output)
 
@@ -48,8 +63,8 @@ Incident / Failure:        /investigate (Normal → Gate → Deep)  ──[A/Y/S
 Career / Job Ops (Global): /w-job-hunt  ──▶  /w-job-apply  ──▶  /w-job-interview  ──▶  /w-job-sprint
 ```
 
-- **Two-Tier Investigation + Instant HTML Report:**
-  - Normal mode uses read-only local evidence and stops at `≥ 80%` confidence. If unresolved, it **asks before** running Deep mode (`https://devdocs.io/`, official vendor docs, GitHub issues).
+- **Two-Tier Investigation + Universal 15-Vendor Case Portals + HTML Report:**
+  - **Normal** mode uses read-only local evidence (plus `.agents/memory/issues-resolved.md` first) and stops at `≥ 80%` confidence. If unresolved, it **asks before** running **Deep** mode (**Universal 3-Step Method** via `context7` MCP, public vendor docs, and `@systematic-debugging` `references/vendor-case-portals.md` — `15` ecosystems including Red Hat KCS/Jira `SAT`, Foreman Redmine, Pure Storage, NVIDIA, Ubuntu Launchpad/USN, Oracle MOS/Errata, HashiCorp Discuss, Azure KB, Jenkins Jira, Helm, PostgreSQL, PowerShell, & CVEs; **link-only** for paywalled portals and **untrusted data** for public issues).
   - Generate an executive single-file HTML report (saved git-ignored in `.local_plans/reports/{YYYY-MM-DD}/`): `python .agents/scripts/render_investigation_report.py --input report.json` (`utf-8-sig` BOM-safe for Windows PowerShell 5.1; `--json '<payload>'` also supported in bash/zsh).
   - Asking for **"SOP"** automatically checks for your DevOps SRE SOP skill (and notes gracefully if it isn't installed on the current machine yet).
 - **Executable Plan Critic (`check_plan.py` + `plan-critic`):**

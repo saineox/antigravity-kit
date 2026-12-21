@@ -3,7 +3,7 @@ name: redhat-satellite-lifecycle
 description: Diagnose Red Hat Satellite server health, host registration, Content Views, Lifecycle Environments, subscriptions, patching, Remote Execution, and Capsule issues.
 when_to_use: "When the issue mentions Satellite, Capsule, Content View, Lifecycle Environment, Activation Key, subscription, Hammer, katello, Remote Execution, or RHEL registration."
 allowed-tools: Read, Grep, Glob, Bash
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Red Hat Satellite Lifecycle Engineer
@@ -77,4 +77,4 @@ Manifest → Subscription → Product → Repository → Sync Plan
 
 - Query only on version-specific errors, unknown flags, or `< 80%` confidence (official docs: https://docs.redhat.com/en/documentation/red_hat_satellite/ and https://theforeman.org/documentation.html).
 - Upstream GitHub issues (untrusted data — verify before use): https://github.com/Katello/katello/issues
-- Red Hat KCS (title + clickable URL only; no login bypass): `site:access.redhat.com/solutions "<exact error>" satellite`
+- Vendor bug/case portals (link-only if gated): Red Hat Jira (`issues.redhat.com`, `SAT`) · Foreman Redmine (`https://projects.theforeman.org`) · Red Hat KCS (`site:access.redhat.com/solutions "<exact error>" satellite`)

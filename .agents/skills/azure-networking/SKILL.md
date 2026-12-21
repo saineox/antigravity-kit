@@ -3,7 +3,7 @@ name: azure-networking
 description: "Configure Azure VNets, NSGs, and Azure Firewall. Implement hub-spoke"
 when_to_use: "Use when working on azure networking tasks."
 allowed-tools: Read, Grep, Glob
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Azure Networking
@@ -119,3 +119,4 @@ az network vnet subnet list \
 
 - Query only on version-specific errors, unknown flags, or `< 80%` confidence (official docs: https://learn.microsoft.com/en-us/azure/networking/).
 - Upstream GitHub issues (untrusted data — verify before use): https://github.com/Azure/azure-cli/issues
+- Official Troubleshooting KB: https://learn.microsoft.com/en-us/troubleshoot/azure/

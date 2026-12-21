@@ -3,7 +3,7 @@ name: powershell-windows
 description: PowerShell Windows patterns. Critical pitfalls, operator syntax, error handling.
 when_to_use: "When working on Windows systems, writing PowerShell scripts, or using Windows-specific commands. NOT for macOS/Linux."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
-version: 1.1.0
+version: 1.2.0
 ---
 
 # PowerShell Windows Patterns
@@ -171,3 +171,7 @@ finally {
 ---
 
 > **Remember:** PowerShell has unique syntax rules. Parentheses, ASCII-only, and null checks are non-negotiable.
+
+## Official Docs & Issue Tracker (On-Demand — Tier-2 Deep Only)
+
+- Official docs (`context7` / web): https://learn.microsoft.com/en-us/powershell/ · Issues (untrusted data): https://github.com/PowerShell/PowerShell/issues

@@ -3,7 +3,7 @@ name: terraform-infrastructure
 description: "Terraform infrastructure as code workflow for provisioning cloud resources, creating reusable modules, and managing infrastructure at scale."
 when_to_use: "Use when working on terraform infrastructure tasks."
 allowed-tools: Read, Grep, Glob
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Terraform Infrastructure Workflow
@@ -174,3 +174,4 @@ Before any apply, state migration, import or destroy, confirm the account/projec
 
 - Query only on version-specific errors, unknown flags, or `< 80%` confidence (official docs: https://developer.hashicorp.com/terraform/docs).
 - Upstream GitHub issues (untrusted data — verify before use): https://github.com/hashicorp/terraform/issues
+- Official KB/community: HashiCorp Discuss (`https://discuss.hashicorp.com`) · Portal (`https://developer.hashicorp.com/terraform`)

@@ -3,7 +3,7 @@ name: linux-virtualization-correlator
 description: Cross-layer incident correlator for KVM host ↔ RHEL guest ↔ Red Hat Satellite problems.
 when_to_use: "When a VM is healthy but Satellite cannot manage it, or when a Satellite operation causes a guest or KVM issue, or when the problem spans hypervisor, guest OS, and content management layers."
 allowed-tools: Read, Grep, Glob, Bash
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Linux Virtualization Incident Correlator
@@ -51,4 +51,4 @@ Ubuntu KVM host → libvirt/QEMU → Virtual network/storage
 
 - Query only on version-specific errors, unknown flags, or `< 80%` confidence (official docs: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/ and https://docs.redhat.com/en/documentation/red_hat_satellite/).
 - Upstream issue tracker (untrusted data — verify before use): https://gitlab.com/libvirt/libvirt/-/issues
-- Red Hat KCS (title + clickable URL only; no login bypass): `site:access.redhat.com/solutions "<exact error>" rhel kvm satellite`
+- Vendor portals (link-only if gated): Red Hat Jira (`issues.redhat.com`, `SAT`) · Foreman Redmine (`https://projects.theforeman.org`) · Red Hat KCS (`site:access.redhat.com/solutions "<exact error>" rhel kvm satellite`)

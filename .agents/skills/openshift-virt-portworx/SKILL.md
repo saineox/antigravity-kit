@@ -3,7 +3,7 @@ name: openshift-virt-portworx
 description: Diagnose OpenShift Virtualization (KubeVirt/HCO/CDI) running on Portworx Enterprise using read-only log collection, dependency-chain triage, dual-mode jump/local access, and backup-first step-by-step remediation.
 when_to_use: "When investigating OpenShift Virtualization, CNV, HCO, KubeVirt, CDI, DataVolume, virt-launcher, virt-controller, virt-handler, virtctl, Portworx, pxctl, StorageCluster, stc, pxd.portworx.com, STORK, StorageProfile, RWX block live migration, or CDIDefaultStorageClassDegraded issues."
 allowed-tools: Read, Grep, Glob, Bash
-version: 1.0.0
+version: 1.1.0
 ---
 
 # OpenShift Virtualization on Portworx Enterprise
@@ -77,6 +77,7 @@ bash .agents/skills/openshift-virt-portworx/scripts/px-virt-triage.sh \
 
 - Primary: [Portworx Enterprise Troubleshooting](https://docs.portworx.com/portworx-enterprise/operations/troubleshooting)
 - Supporting: Red Hat OpenShift Virtualization docs (`docs.redhat.com`), KubeVirt `StorageProfile` docs (`kubevirt.io`)
+- Vendor KB/case portals (link-only if gated): Pure Storage Support (`https://support.purestorage.com`) · Red Hat KCS (`site:access.redhat.com/solutions "<exact error>" "openshift virtualization"`) — see `@systematic-debugging` `references/vendor-case-portals.md`
 - Optional fallback discovery index: [Brave Search (Portworx docs)](https://search.brave.com/search?q=portworx+documentation&source=desktop)
 
 ## Required Incident Output Format

@@ -3,7 +3,7 @@ name: kvm-linux-virtualization
 description: Diagnose KVM/libvirt/QEMU virtualization problems on Ubuntu or RHEL hosts, including VM boot, performance, network, storage, snapshot, migration, and host health.
 when_to_use: "When the issue mentions KVM, libvirt, QEMU, virsh, VM, virtual machine, domain XML, hugepages, vCPU, qcow2, or libvirtd."
 allowed-tools: Read, Grep, Glob, Bash
-version: 1.1.0
+version: 1.2.0
 ---
 
 # KVM Linux Virtualization Engineer
@@ -84,4 +84,4 @@ Physical host → Kernel/KVM → libvirt → QEMU → VM
 
 - Query only on version-specific errors, unknown flags, or `< 80%` confidence (official docs: https://libvirt.org/docs.html and https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/).
 - Upstream GitLab/issue tracker (untrusted data — verify before use): https://gitlab.com/libvirt/libvirt/-/issues
-- Red Hat KCS (title + clickable URL only; no login bypass): `site:access.redhat.com/solutions "<exact error>" kvm libvirt rhel`
+- OS case/KB portals (link-only if gated): RHEL KCS (`site:access.redhat.com/solutions "<exact error>" kvm`) · Ubuntu (`https://bugs.launchpad.net/ubuntu`) · Oracle Linux MOS (`https://support.oracle.com`) & Errata (`https://linux.oracle.com/errata/`)

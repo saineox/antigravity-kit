@@ -13,7 +13,7 @@
           "lint-and-validate": "^1.0.0",
           "mcp-builder": "^1.0.0",
           "nodejs-best-practices": "^1.1.0",
-          "powershell-windows": "^1.1.0",
+          "powershell-windows": "^1.2.0",
           "python-patterns": "^1.1.0",
           "rust-pro": "^1.0.0"
         }
@@ -72,7 +72,7 @@
       "requires": {
         "skills": {
           "clean-code": "^2.2.0",
-          "systematic-debugging": "^1.1.0"
+          "systematic-debugging": "^1.2.0"
         }
       },
       "tools": [
@@ -92,8 +92,8 @@
           "bash-linux": "^1.3.0",
           "clean-code": "^2.2.0",
           "deployment-procedures": "^1.1.0",
-          "powershell-windows": "^1.1.0",
-          "server-management": "^1.1.0"
+          "powershell-windows": "^1.2.0",
+          "server-management": "^1.2.0"
         }
       },
       "tools": [
@@ -134,7 +134,7 @@
           "brainstorming": "^1.5.0",
           "clean-code": "^2.2.0",
           "plan-writing": "^1.7.0",
-          "systematic-debugging": "^1.1.0"
+          "systematic-debugging": "^1.2.0"
         }
       },
       "tools": [
@@ -198,8 +198,8 @@
         "skills": {
           "bash-linux": "^1.3.0",
           "clean-code": "^2.2.0",
-          "server-management": "^1.1.0",
-          "systematic-debugging": "^1.1.0"
+          "server-management": "^1.2.0",
+          "systematic-debugging": "^1.2.0"
         }
       },
       "tools": [
@@ -240,8 +240,8 @@
           "bash-linux": "^1.3.0",
           "clean-code": "^2.2.0",
           "deployment-procedures": "^1.1.0",
-          "server-management": "^1.1.0",
-          "systematic-debugging": "^1.1.0"
+          "server-management": "^1.2.0",
+          "systematic-debugging": "^1.2.0"
         }
       },
       "tools": [
@@ -270,7 +270,7 @@
           "memory-system": "^1.2.0",
           "parallel-agents": "^1.0.0",
           "plan-writing": "^1.7.0",
-          "powershell-windows": "^1.1.0",
+          "powershell-windows": "^1.2.0",
           "verify-changes": "^1.2.0"
         }
       },
@@ -293,7 +293,7 @@
           "api-patterns": "^1.0.0",
           "clean-code": "^2.2.0",
           "red-team-tactics": "^1.0.0",
-          "vulnerability-scanner": "^1.0.0"
+          "vulnerability-scanner": "^1.1.0"
         }
       },
       "tools": [
@@ -427,7 +427,7 @@
           "api-patterns": "^1.0.0",
           "clean-code": "^2.2.0",
           "red-team-tactics": "^1.0.0",
-          "vulnerability-scanner": "^1.0.0"
+          "vulnerability-scanner": "^1.1.0"
         }
       },
       "tools": [
@@ -526,7 +526,7 @@
       "path": "rules/universal-rules.md",
       "priority": "P0",
       "trigger": "always_on",
-      "version": "1.1.0"
+      "version": "1.2.0"
     }
   },
   "runtimes": {
@@ -651,7 +651,7 @@
       ],
       "path": "skills/azure-networking/SKILL.md",
       "scripts": [],
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     "bash-linux": {
       "allowedTools": [
@@ -909,7 +909,7 @@
       ],
       "path": "skills/helm-chart-scaffolding/SKILL.md",
       "scripts": [],
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     "i18n-localization": {
       "allowedTools": [
@@ -962,7 +962,7 @@
       ],
       "path": "skills/jenkins-pipeline/SKILL.md",
       "scripts": [],
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     "kvm-linux-virtualization": {
       "allowedTools": [
@@ -973,7 +973,7 @@
       ],
       "path": "skills/kvm-linux-virtualization/SKILL.md",
       "scripts": [],
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     "lint-and-validate": {
       "allowedTools": [
@@ -998,7 +998,7 @@
       ],
       "path": "skills/linux-virtualization-correlator/SKILL.md",
       "scripts": [],
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     "mcp-builder": {
       "allowedTools": [
@@ -1095,7 +1095,7 @@
       ],
       "path": "skills/openshift-gpu/SKILL.md",
       "scripts": [],
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     "openshift-platform": {
       "allowedTools": [
@@ -1128,7 +1128,7 @@
       ],
       "path": "skills/openshift-virt-portworx/SKILL.md",
       "scripts": [],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "parallel-agents": {
       "allowedTools": [
@@ -1186,7 +1186,7 @@
       ],
       "path": "skills/powershell-windows/SKILL.md",
       "scripts": [],
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     "python-patterns": {
       "allowedTools": [
@@ -1219,7 +1219,7 @@
       ],
       "path": "skills/redhat-satellite-lifecycle/SKILL.md",
       "scripts": [],
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     "rust-pro": {
       "allowedTools": [
@@ -1267,7 +1267,7 @@
       ],
       "path": "skills/server-management/SKILL.md",
       "scripts": [],
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     "simplify-code": {
       "allowedTools": [
@@ -1300,7 +1300,7 @@
       ],
       "path": "skills/sql-optimization-patterns/SKILL.md",
       "scripts": [],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "systematic-debugging": {
       "allowedTools": [
@@ -1310,7 +1310,7 @@
       ],
       "path": "skills/systematic-debugging/SKILL.md",
       "scripts": [],
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     "tailwind-patterns": {
       "allowedTools": [
@@ -1345,7 +1345,7 @@
       ],
       "path": "skills/terraform-infrastructure/SKILL.md",
       "scripts": [],
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     "testing-patterns": {
       "allowedTools": [
@@ -1385,7 +1385,7 @@
         "skills/vulnerability-scanner/scripts/dependency_analyzer.py",
         "skills/vulnerability-scanner/scripts/security_scan.py"
       ],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "web-design-guidelines": {
       "allowedTools": [
@@ -1550,7 +1550,7 @@
           "systematic-debugging"
         ]
       },
-      "version": "2.1.0"
+      "version": "2.2.0"
     },
     "orchestrate": {
       "artifactOutputs": [
