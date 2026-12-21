@@ -11,6 +11,7 @@
         "systematic-debugging",
         "powershell-windows",
         "openshift-platform",
+        "openshift-virt-portworx",
         "helm-chart-scaffolding",
         "secrets-management"
       ]
@@ -85,6 +86,10 @@
     "next": "nextjs-react-expert",
     "ast": "code-review-graph",
     "plan": "plan-writing",
-    "ps": "powershell-windows"
+    "ps": "powershell-windows",
+    "px": "openshift-virt-portworx",
+    "portworx": "openshift-virt-portworx",
+    "kubevirt": "openshift-virt-portworx",
+    "ocpv": "openshift-virt-portworx"
   }
 }

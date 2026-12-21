@@ -19,7 +19,7 @@ $ARGUMENTS
 
 1. **Triage Signal & Route Specialist:**
    - App/UI/Code → `@debugger` + `systematic-debugging` | API/DB → `@backend-specialist`
-   - OpenShift/K8s → `@openshift-sre` + `openshift-platform` | KVM/RHEL/Satellite → `@linux-infra-sre`
+   - OpenShift/K8s → `@openshift-sre` + `openshift-platform` (CNV/KubeVirt/CDI/Portworx/STORK → `openshift-virt-portworx`) | KVM/RHEL/Satellite → `@linux-infra-sre`
    - CI/CD/GitOps → `@devops-engineer` + `cicd-architecture` | Azure/Ports/Terraform → `azure-networking` / `terraform-infrastructure`
 2. **Read-Only Local Evidence:** Exact failing stage/pod/exit code, recent changes (`git log -n 5`), resource/scheduling state, and upstream/downstream health.
 3. **Root Cause (Confidence %) & Effectiveness % Matrix:** Rank 1–3 hypotheses strictly from observed evidence. Score solutions by *root-cause elimination + regression safety + durability*.

@@ -22,6 +22,7 @@ Classify incoming issues and isolate the root domain:
 | Signal Keywords | Domain / Target Area |
 |----------------|----------------------|
 | Node, Pod, Deployment, Service, Route, PVC, SCC, RBAC, Operator, CrashLoop, OOM, cluster | Core OpenShift & Kubernetes Platform |
+| Virtualization, CNV, HCO, KubeVirt, CDI, DataVolume, virt-launcher, virtctl, Portworx, pxctl, StorageCluster, stc, pxd.portworx.com, STORK, StorageProfile, CDIDefaultStorageClassDegraded | OpenShift Virtualization on Portworx (`openshift-virt-portworx`) |
 | GPU, NVIDIA, ClusterPolicy, NFD, nvidia.com/gpu, DCGM, MIG, CUDA | OpenShift GPU Operator & Hardware Acceleration |
 | ArgoCD, Application CR, sync, drift, AppProject, GitOps, health degraded | OpenShift GitOps & ArgoCD |
 | Ansible, playbook, AAP, AWX, Automation Controller, Job Template, role | Automation Controller & Ansible |

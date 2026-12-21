@@ -1,7 +1,7 @@
 {
   "$schema": "schemas/manifest-lock.schema.json",
   "components": {
-    "ARCHITECTURE.md": "f06639769749373a079ef1f8ed0cfe0290bbba3ca842204dad2a3cf239707dd7",
+    "ARCHITECTURE.md": "09166a1f159cec172559f62a60fe96f8ff60e4bf39a8cea7db29e8c69fc46d3f",
     "CHANGELOG.md": "83f90d01929e1b88e9fd0dbf6d8a2de2248f036b8658296052d0aa5fa0ed1b87",
     "README.md": "d6a29fbc3367f5ab5739f84bad71710879119d1b697b6a18943dcdad5e2ec654",
     "VERSION": "94bc11e2a5617c66e6d2f849e14be6579c44c90d0f985d80ce4dc96dff46fa94",
@@ -16,7 +16,7 @@
     "agent/game-developer.md": "dcf76d9bc8d220bb801094eed091255118b7aff9203a8a7b98e10128030dcfd8",
     "agent/linux-infra-sre.md": "0b36b2806bf1679f0010842af6f1492529c99ecad8972672a5e98d4d2ad968bc",
     "agent/mobile-developer.md": "cf9d2ebc6015dc3e2aab092711b111a22cb822e36b3f12d4e351818ecfab6677",
-    "agent/openshift-sre.md": "ccdbe0c232ba75750c3b34013e249deca49e91c5c6f3fb8626b395c5be891b14",
+    "agent/openshift-sre.md": "12a0bbd833767e6bf363d4403c3b22d99f062a42d890379aa8a0a9d3f21d4e57",
     "agent/orchestrator.md": "9248af44cf8bfbef61a3d510262c920f27a17c91a30846726fabb04de6e55e3a",
     "agent/penetration-tester.md": "842b8684209208fd03dbf181f8fe7b5e84933732fe3d4f1bd8bf18af338b67cb",
     "agent/performance-optimizer.md": "932e6ac2b3f1ecbdf230f9b2ea326208f1f829217ca5066cb46c6bfe5e44c873",
@@ -37,7 +37,7 @@
     "hooks/build-plugin.mjs": "165e6ea00aade2549a69be8a91224dc11dca2faedd4a8050585726497a9d72e6",
     "hooks/plugin/GEMINI.md": "017407591ab6d1f301c9c679c98d10057ed1e11268cea121ca3ff71a823b05c2",
     "hooks/plugin/gemini-extension.template.json": "cf6e333575fa642ff2b7715edeb5a46d2c8ee0a08b761fadc123e7bb5c13192c",
-    "hooks/sync-global-plugins.mjs": "0e5d1ff406b41131c6e8a19b8ba178ad2ef6db1cccfeacf0e42364c6d7191ede",
+    "hooks/sync-global-plugins.mjs": "ef16e2b82db371f1d483c3200db0dbc99018d77df6fdf773c6128ba355c24689",
     "hooks/sync-mcp.mjs": "b56963054f34cf56b63ef9bc0e4c7cedd88a49b808c682a5341e61b8ec5db05f",
     "hooks/tests/antigravity.test.mjs": "fd96a7eec6d6613f4c6e968c3c9b3a46d09284cb639ed5dca253439f6a6e00cc",
     "hooks/validate-tool-call.mjs": "b8de82a492df5902ebd9c9b3eec1bc1f9976e804a51d5e984e00ce5e908e3cac",
@@ -263,6 +263,13 @@
     "skills/openshift-tekton/references/runtime-diagnosis.md": "74675feb666c88c046324070b934f01ea4cfcf406b7ec812546e78ba539e2f7b",
     "skills/openshift-tekton/references/trigger.md": "c6961bf1d1de7dab51d46d57ba7e05bc5da34349ea11cbaa92836943666faddf",
     "skills/openshift-tekton/references/workspace.md": "ed0ca7b3d626215218bda1b59f48e21181e9b8c37db8826c677f57d1bca2caec",
+    "skills/openshift-virt-portworx/SKILL.md": "227eb865552bf3cdcaeba9d9e430f1cad7e813a45364062f95667bcb7803668a",
+    "skills/openshift-virt-portworx/references/access-and-rbac.md": "2b6724596fb65596de64792c3c4052306172b348ce1f0cfbacf26b37f42c773a",
+    "skills/openshift-virt-portworx/references/node-kernel-diags.md": "703d162f1638d91b7906d38e761d9886ec3e3565ce95bd959b4169130f13fcba",
+    "skills/openshift-virt-portworx/references/portworx-cluster-health.md": "175c620f22f052489e7d9b623d1198e16da80a0e54477619c10023cf623a3da3",
+    "skills/openshift-virt-portworx/references/remediation-rollbacks.md": "40081f888bf19aca74e8928936286971e4658dcdce6971e66706c34bf2602e6a",
+    "skills/openshift-virt-portworx/references/vm-cdi-migration.md": "903f0c38eba2a906183cc32acf995e030c8c8aabf10aa6905dcd2db40ce188d4",
+    "skills/openshift-virt-portworx/scripts/px-virt-triage.sh": "c76fdd71ff165850205bc5f2f7dc323edb6307aac60cab7e91bd6f8e5c891fcf",
     "skills/parallel-agents/SKILL.md": "f61769e3ba2298d8311bdf75b2a69c0138640422255ed9449286c10e224e7892",
     "skills/performance-profiling/SKILL.md": "91bd2041ab8447ad6fc6fa16d4e0e414adc2ee38e4df6fd27f1810e4e982ca0c",
     "skills/performance-profiling/scripts/bundle_analyzer.py": "f626e41febb7f56ac68e3870e1b53f3c85560ee3d5ac5b720fdfb0fbb353eccc",
@@ -312,7 +319,7 @@
     "workflows/debug.md": "832d93bb1961f70809013ac155fa914887fe5001d68236b5f23977afe1948e74",
     "workflows/deploy.md": "0f33bbc447d08aebb4808df22a852349a98b81d72568863439e66cd4b4adcb14",
     "workflows/enhance.md": "d51d6b12a6f777764b8c37c118bd0ee0c7dfb5fdc4d0cc325dc967537f7f2497",
-    "workflows/investigate.md": "765c9d0158721f16076b36b0e654b28b03dbafc6427721e263bdd039407a7d77",
+    "workflows/investigate.md": "60282fc0c9b6636d4006d690d778cea522500d5fdb4264e5023cfe5fdaae0137",
     "workflows/orchestrate.md": "c8f1dffd9e70a70df800501a348ce7aaef1161a81c809fdabeee2f76e4083987",
     "workflows/plan.md": "647640f8ca99705b81ac3fad759cfca47c804884b731816d55c8cfeff6500746",
     "workflows/preview.md": "16f2055853ac84406ef9b6924d85106c3063048c93331dee6ea6fdef9cdf09fd",
@@ -322,6 +329,6 @@
     "workflows/verify.md": "340ff393a3d45d8fcf0cfa06815c876104acf1ce0b62d5b332a75e018ec72a14"
   },
   "kitVersion": "2026.8.31",
-  "manifestSha256": "26fcd78a336803f90439ea9042b488ad313c7d87ff85b0b1ddeb57930edc9127",
+  "manifestSha256": "97ee61b2e2f0af8c17c061240e792bd03caf23514525f6b0f17500633e51bb25",
   "schemaVersion": "1.0.0"
 }

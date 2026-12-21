@@ -37,6 +37,7 @@ export const PLUGIN_PACKS = {
       'openshift-platform',
       'openshift-gitops',
       'openshift-gpu',
+      'openshift-virt-portworx',
       'openshift-ansible',
       'openshift-tekton',
       'jenkins-pipeline',

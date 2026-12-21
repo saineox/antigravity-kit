@@ -9,7 +9,7 @@
 AG Kit is a modular Antigravity workspace system consisting of:
 
 - **23 Specialist Agents** — role-based AI personas and orchestration roles;
-- **70 Skills** — domain knowledge modules with progressive conditional loading;
+- **71 Skills** — domain knowledge modules with progressive conditional loading;
 - **14 Workflows** — slash-command procedures;
 - **6 Rules** — workspace routing, coding, design, safety, and quick-reference constraints;
 - **Antigravity runtime layer** — contract, native hook, MCP helper, plugin builder, Doctor, schemas, and tests.
@@ -52,7 +52,7 @@ Any managed change without registry regeneration fails validation and CI. Google
 ├── manifest.lock.json        # Generated integrity lock
 ├── DEPENDENCY_GRAPH.md       # Generated workflow → agent → skill graph
 ├── agent/                    # 23 specialist role definitions
-├── skills/                   # 70 progressive skills (L2 Slim Core + L3 references/)
+├── skills/                   # 71 progressive skills (L2 Slim Core + L3 references/)
 ├── workflows/                # 14 slash-command procedures
 ├── rules/                    # 6 workspace constraints
 ├── memory/                   # Persistent project context
@@ -135,6 +135,7 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 | -------------------- | ------------------------------------------------------ |
 | `openshift-platform` | OpenShift & K8s cluster, operator, and workload triage |
 | `openshift-gpu`      | NVIDIA GPU Operator, MIG slicing, and DCGM monitoring  |
+| `openshift-virt-portworx` | OpenShift Virt (KubeVirt/HCO/CDI) on Portworx Enterprise, jump/local RO/RW RBAC, read-only triage helper |
 | `openshift-gitops`   | ArgoCD sync drift, Application CR, and GitOps workflows|
 | `openshift-ansible`  | Ansible Automation Platform (AAP/AWX) and playbooks    |
 
@@ -422,7 +423,7 @@ For command details and prerequisites, see [scripts/README.md](scripts/README.md
 | Metric              | Value                             |
 | ------------------- | --------------------------------- |
 | **Total Agents**    | 23 (+1 `plan-critic` read-only reviewer) |
-| **Total Skills**    | 70                                |
+| **Total Skills**    | 71                                |
 | **Total Workflows** | 14 (+3 new)                       |
 | **Toolkit Utilities** | 7 user-facing + 2 internal modules |
 | **Antigravity Utilities** | 4 runtime utilities              |
