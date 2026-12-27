@@ -1,7 +1,7 @@
 ---
 name: plan
 description: Create shift-left, live-aligned project plan using project-planner, zero-token check_plan.py, and right-sized plan-critic review. No code writing - only plan file generation.
-version: 1.4.0
+version: 1.5.0
 requires_agents: project-planner
 requires_skills: plan-writing, plan-review, architecture
 artifact_outputs: implementation-plan
@@ -24,7 +24,7 @@ $ARGUMENTS
 ## Task
 
 1. Phase -1 & 0: Memory/SKILL_INDEX recall, Pre-Edit Baseline & Socratic Gate.
-2. Author plan via `plan-writing` (`v1.7.0`: `Must-Preserve`, `Explicit Non-Goals`, `Rollback`, `Probes & Risks Caught`).
+2. Author plan via `plan-writing` (`v1.8.0`: `Must-Preserve`, `Explicit Non-Goals`, `Rollback`, `Probes & Risks Caught`). **If planning a website, UI, dashboard, landing page, or mobile/desktop interface**, automatically apply `flawless-ui-ux` (`direction` + `structure` + `craft` + `anti-slop`) + `design-spec` directly from the brief (do **not** pause for manual `init`).
 3. Run `check_plan.py <plan-path>` + right-sized `plan-review` / `plan-critic` pass.
 4. Resolve findings, save plan, and report path, Resource Profile, and Critic Score.
 

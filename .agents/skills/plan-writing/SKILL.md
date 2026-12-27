@@ -3,7 +3,7 @@ name: plan-writing
 description: Structured task planning with Shift-Left startup alignment, Vigilant Non-Goals (anti-bloat), Side-by-Side Comparative Matrix, Brownfield Preservation, Production Safety, zero-hallucination citations, and dual-side verification.
 when_to_use: "When creating structured task plans, breaking down features into tasks, or defining verification criteria. Use with /plan workflow."
 allowed-tools: Read, Glob, Grep
-version: 1.7.0
+version: 1.8.0
 ---
 
 # Plan Writing
@@ -18,6 +18,7 @@ version: 1.7.0
 2. **Capture Pre-Edit Baseline:** Inspect live files/tests and record exact baseline status (commands + pass/fail counts) before planning edits.
 3. **Vigilant Intent & Non-Goals Lock:** Distill 1 sharp objective AND explicitly list **`Explicit Non-Goals (NOT Building)`** (unrequested files, UIs, wrappers, deps, or refactors) so AI hits Attempt #1 without generating extras.
 4. **Evidence-or-Unknown Rule:** Cite ONLY observed `file:line` paths, symbols, and flags verified in-session. Tag anything uninspected `[UNVERIFIED — inspect before edit]` — never guess.
+5. **UI / Website Planning Auto-Route:** When planning any website, landing page, dashboard, or web/mobile/desktop UI, automatically apply `flawless-ui-ux` (`direction`, `structure`, `craft`, `anti-slop`) and `design-spec` directly from the brief/repo — **never** pause for manual `flawless-ui-ux init` first.
 
 ---
 

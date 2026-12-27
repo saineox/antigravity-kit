@@ -3,7 +3,7 @@ name: flawless-ui-ux
 description: Initialize product context through a guided conversation, then create, redesign, refine, or review web, native mobile, and desktop interfaces with product-specific design and usable interactions.
 when_to_use: "When creating, redesigning, refining, or reviewing product UI/UX — public pages, dashboards/operational screens, tables, charts, forms, states, copy, reading surfaces, collections, or native/desktop interfaces. Supports `init` for persistent product context."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
-version: 3.0.0
+version: 3.1.0
 ---
 
 # Flawless UI/UX
@@ -18,7 +18,7 @@ Use the requested platform and stack, preserving appropriate navigation, input, 
 
 `init` is a conversation inside the coding agent: in Codex, `$flawless-ui-ux init`; in other hosts, invoke this skill with `init` or ask it to initialize product context. Read [Initialization](references/init.md), inspect the project, confirm material product knowledge with the user, and record it. An explicit init ends with the product record; it does not design or implement an interface.
 
-Before creating a whole interface or broadly redesigning one, recover its product context. A relevant, filled product record supplies continuity; a missing record or an unfilled template routes through Initialization. Retain the original request and resume it after confirmation and persistence, without repeating discovery. Do not force onboarding for a local component extension, focused refinement, or review. Use the existing implementation and available context within that task's scope.
+Before creating a whole interface or broadly redesigning one, recover its product context. A relevant, filled product record supplies continuity. **Do NOT block planning or website design waiting for manual `init`:** when no `.flawless-ui-ux/product.md` exists, infer product context directly from the user's request and inspected project files, proceed immediately with `references/direction.md`, `references/structure.md`, `references/craft.md`, and `references/anti-slop.md`, and ask at most 1–3 focused questions *only* if core audience, offer, or brand constraints genuinely diverge. Retain explicit `init` only when the user asks for standalone product onboarding. Do not force onboarding for a local component extension, focused refinement, or review. Use the existing implementation and available context within that task's scope.
 
 ## Establish the intervention
 

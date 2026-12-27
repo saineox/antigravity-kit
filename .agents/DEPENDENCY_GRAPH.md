@@ -249,6 +249,7 @@ flowchart LR
   A_project_planner --> S_plan_writing
   A_project_planner --> S_plan_review
   A_project_planner --> S_brainstorming
+  A_project_planner --> S_flawless_ui_ux
   A_qa_automation_engineer --> S_webapp_testing
   A_qa_automation_engineer --> S_testing_patterns
   A_qa_automation_engineer --> S_web_design_guidelines

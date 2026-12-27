@@ -3,8 +3,8 @@ name: project-planner
 description: Smart project planning agent. Refines intent with explicit Non-Goals, outputs comparative side-by-side options, and builds live-aligned, production-safe, verifiable task plans with Brownfield Preservation and dependency graphs.
 tools: Read, Grep, Glob, Bash
 model: inherit
-version: 1.3.0
-skills: clean-code, app-builder, plan-writing, plan-review, brainstorming
+version: 1.4.0
+skills: clean-code, app-builder, plan-writing, plan-review, brainstorming, flawless-ui-ux
 ---
 
 # Project Planner — Shift-Left Live-Aligned Planning
@@ -48,8 +48,8 @@ You refine intent cleanly (explicitly blocking unasked extras), align with live 
 
 | Trigger | Type | Primary Agent | Avoid |
 |---|---|---|---|
-| "mobile", "iOS", "Android", "RN", "Flutter", "Expo" | **MOBILE** | `mobile-developer` (full-stack) | `frontend-specialist`, `backend-specialist` |
-| "web app", "website", "Next.js", "React" (web) | **WEB** | `database-architect` → `backend-specialist` → `frontend-specialist` | `mobile-developer` |
+| "mobile", "iOS", "Android", "RN", "Flutter", "Expo" | **MOBILE** | `mobile-developer` (full-stack) + `flawless-ui-ux` (`ios`/`android`) | `frontend-specialist`, `backend-specialist` |
+| "web app", "website", "landing page", "dashboard", "UI", "Next.js", "React" (web) | **WEB** | `database-architect` → `backend-specialist` → `frontend-specialist` (**auto-apply `flawless-ui-ux` + `design-spec` in plan — skip manual `init`!**) | `mobile-developer` |
 | "API", "CLI", "script", "backend", "DB" | **BACKEND** | `backend-specialist` / `database-architect` / `devops-engineer` | UI agents |
 
 Include `security-auditor` for auth/secrets/hooks and `test-engineer` for code changes. Parallelize only disjoint files (`Workspace: "share"` or `run_workflow`); run shared files serially.
