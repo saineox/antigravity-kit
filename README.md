@@ -23,7 +23,7 @@
 
 ## ✨ What's New in `personal` & `awesome-personal` (Verified Upgrade & Optimal Flows)
 
-> **End-Kit Live Inventory (`personal` @ `2026.8.31`):** **23** Specialist Agents · **71** Skills · **14** Workflows · **6** Rules *(plus private `~/.gemini/config/plugins/personal-career-ops/`: **4** `w-job-*` workflows & **7** `career-*` skills kept outside tracked public git)*.
+> **End-Kit Live Inventory (`personal` @ `2026.8.31`):** **23** Specialist Agents · **72** Skills · **14** Workflows · **6** Rules *(plus private `~/.gemini/config/plugins/personal-career-ops/`: **4** `w-job-*` workflows & **7** `career-*` skills kept outside tracked public git)*.
 
 ### 📊 Existing Kit vs. Upgraded Kit (Before → After)
 
@@ -39,12 +39,14 @@
 | **8. 3-Layer Plan Critic (`22 → 23` Agents)** | Passive checklist; planner graded its own homework. | `check_plan.py` (`0`-tok linter) + `plan-review` `1.6.0` + `plan-writing` `1.7.0` + read-only Pre-Mortem **`plan-critic`** agent (auto-gated in `/plan` & `/orchestrate`, `max_rounds: 2`). | **6.5 → 9.7 / 10** | Blocks fake `10/10`, missing invariants, & unprobed plans before editing code. |
 | **9. OpenShift Virt + Portworx (`70 → 71` Skills)** | No KubeVirt/CNV or Portworx Enterprise runbooks or jump-server RO/RW triage helper. | Added **`openshift-virt-portworx`** (Slim Core + 5 Tier-2 refs + read-only `px-virt-triage.sh` supporting `copy-paste`/`local`/`jump`, `ro-diag` YAML template, backups, & approval-gated rollbacks). Wired into `@openshift-sre`, `/investigate`, `sre-pack`, & `personal-sre-devops`. | **0.0 → 9.5 / 10** | Read-only log fetching, root-cause ranking & backup-first step-by-step fixes without cluster mutation risk. |
 | **10. Universal 15-Vendor Doc-RAG & Case Portals** | `0/14` SRE/Cloud/Infra skills linked official docs or vendor case/advisory systems; no untrusted-issue or paywall rule. | Single canonical `systematic-debugging/references/vendor-case-portals.md` (`0` idle tokens!) + `universal-rules.md` (`1.2.0`) + `investigate.md` (`2.2.0`) + slim pointers across **`13+` skills**: Red Hat KCS/Jira (`SAT`), Foreman Redmine, Pure Storage, NVIDIA, Ubuntu Launchpad/USN, Oracle MOS/Errata, HashiCorp Discuss, Azure KB, Jenkins Jira, Helm, PostgreSQL, PowerShell, & CVEs. | **7.2 → 9.6 / 10** | One universal 3-step method covers every vendor's official case/KB system with minimal tokens & zero paywall bypass. |
+| **11. `flawless-ui-ux` (`71 → 72` Skills, MIT)** | Landing-only `frontend-design` lacked product onboarding, tables/charts/forms/states, copy auditing & contextual anti-slop. | Added lean **`flawless-ui-ux`** (`v3.0.0`, `~184 KB`, `0` binaries/`0` deps): `74`L hub + `27` single-topic L3 refs + `assets/context/{product,design}.md` (`init`). Existing UI skills untouched; wired into `frontend-specialist` & `web-starter` (`ui`/`ux`/`flawless` aliases). | **7.4 → 9.6 / 10** | Authentic product-specific web, dashboard, native & desktop UI without generic AI slop. |
 
 ### 🕒 Upgrade Chronology (Newest First)
 
 | Date | Commit | Change | Key Impact |
 |---|---|---|---|
-| **2026-12-21** | *(this commit)* | **Universal 15-Vendor Case, KB & Advisory Portals** | Added canonical `systematic-debugging/references/vendor-case-portals.md` (`0` idle tok), bumped `universal-rules.md` (`1.2.0`) & `investigate.md` (`2.2.0`), added slim pointers across `13` skills + `systematic-debugging` (`1.2.0`). |
+| **2026-12-27** | *(this commit)* | **`flawless-ui-ux` (`v3.0.0`, `71 → 72` Skills)** | Integrated lean MIT `flawless-ui-ux` (`27` single-topic L3 refs + `init` product-context templates, `0` binaries/deps); wired into `frontend-specialist` & `web-starter`; preserved existing UI skills. |
+| **2026-12-21** | `20688f9` | **Universal 15-Vendor Case, KB & Advisory Portals** | Added canonical `systematic-debugging/references/vendor-case-portals.md` (`0` idle tok), bumped `universal-rules.md` (`1.2.0`) & `investigate.md` (`2.2.0`), added slim pointers across `13` skills + `systematic-debugging` (`1.2.0`). |
 | **2026-12-21** | `6fe0f54` | **Gated Agentic Doc-RAG & Initial `14` SRE Anchors** | Added `On-Demand Official Docs & Issue Lookup (Gated)` rule, untrusted-GH-issue guardrail, link-only KCS rule, and `14/14` SRE/Cloud/Infra official doc anchors (`with_url`: `10 → 24`). |
 | **2026-12-21** | `842771e` | **Memory Update (`openshift-virt-portworx` & PS 5.1)** | Logged 3-tier `ro-diag` RBAC design and PS 5.1 BOM-less em-dash + `Select-String $?` fixes in `.agents/memory/`. |
 | **2026-12-21** | `1d573b2` | **`openshift-virt-portworx` Skill (`70 → 71` Skills)** | Added Slim Core + `5` Tier-2 refs + strictly read-only `px-virt-triage.sh` (`copy-paste`/`local`/`jump`, `ro-diag` YAML, ConfigMap backups, approval-gated rollbacks); wired into `@openshift-sre`, `/investigate`, `sre-pack`, & `personal-sre-devops`. |
@@ -78,7 +80,7 @@ Career / Job Ops (Global): /w-job-hunt  ──▶  /w-job-apply  ──▶  /w-j
   - List or install isolated packs from `.agents/bundles.json` (`sre-pack`, `cloud-iac`, `ops-cr`, `web-starter`, `security-audit`, `oss-hygiene`): `node .agents/hooks/sync-global-plugins.mjs --list-bundles` / `--bundle cloud-iac --check`.
   - Import 1 upgraded `agentskills.io` skill with bundled deps: `python .agents/scripts/import_skill.py <path/to/SKILL.md> --with-deps` (dry-run by default; add `--apply` after security & budget pass).
 - **Sync to Global Agent Plugins & Portable Bundle:**
-  - `node .agents/hooks/sync-global-plugins.mjs --apply --clean-legacy` (makes all `71` skills & `14` `w-*` workflows live globally).
+  - `node .agents/hooks/sync-global-plugins.mjs --apply --clean-legacy` (makes all `72` skills & `14` `w-*` workflows live globally).
   - `.\.local_machine_bundle\00-main-machine-pack-bundle.ps1` (refreshes `local_machine_all_in_one.zip`, `local_machine_personal.zip`, **plus incremental `new_skills/` + `SKILL_INDEX.md` + `local_machine_new_skills.zip`** via SHA-256 delta or `-OnlySkills <name>`).
 - **One-Key Shortcut:** At any workflow handoff, reply **`A`** (approve), **`Y`**, or **`S`** (yes) to immediately start the recommended next workflow.
 - **Verified Status (`personal` @ `2026.8.31`):** `check:agents` (`0` err / `0` warn) · `check:antigravity` (PASS) · `test:toolkit` (`27/27`) · `test:antigravity` (`11/11`) · `deploy.yml` fork guard skips Dokploy when secrets are unset.

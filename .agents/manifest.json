@@ -154,6 +154,7 @@
         "skills": {
           "clean-code": "^2.2.0",
           "design-spec": "^1.0.0",
+          "flawless-ui-ux": "^3.0.0",
           "frontend-architecture": "^1.0.0",
           "frontend-design": "^1.0.0",
           "lint-and-validate": "^1.0.0",
@@ -824,6 +825,19 @@
       "path": "skills/documentation-templates/SKILL.md",
       "scripts": [],
       "version": "1.0.0"
+    },
+    "flawless-ui-ux": {
+      "allowedTools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Glob",
+        "Grep",
+        "Bash"
+      ],
+      "path": "skills/flawless-ui-ux/SKILL.md",
+      "scripts": [],
+      "version": "3.0.0"
     },
     "frontend-architecture": {
       "allowedTools": [

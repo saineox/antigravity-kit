@@ -40,6 +40,7 @@
       "description": "Modern web frontend, API, database, SQL tuning, and testing essentials",
       "skills": [
         "frontend-design",
+        "flawless-ui-ux",
         "nextjs-react-expert",
         "tailwind-patterns",
         "api-patterns",
@@ -90,6 +91,9 @@
     "px": "openshift-virt-portworx",
     "portworx": "openshift-virt-portworx",
     "kubevirt": "openshift-virt-portworx",
-    "ocpv": "openshift-virt-portworx"
+    "ocpv": "openshift-virt-portworx",
+    "ui": "flawless-ui-ux",
+    "ux": "flawless-ui-ux",
+    "flawless": "flawless-ui-ux"
   }
 }
